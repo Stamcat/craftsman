@@ -1,6 +1,7 @@
 export { Accordion } from "./Accordion/Accordion";
 export { Avatar, AvatarGroup } from "./Avatar/Avatar";
 export { Breadcrumb } from "./Breadcrumb/Breadcrumb";
+export { Bubble, BubbleGroup } from "./Bubble/Bubble";
 export { Button } from "./Button/Button";
 export { Input } from "./Input/Input";
 export { InputPassword } from "./InputPassword/InputPassword";

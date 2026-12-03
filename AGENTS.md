@@ -16,6 +16,7 @@ Use these imports:
 import { Accordion } from "@stamcat/craftsman/Accordion";
 import { Avatar } from "@stamcat/craftsman/Avatar";
 import { Breadcrumb } from "@stamcat/craftsman/Breadcrumb";
+import { Bubble } from "@stamcat/craftsman/Bubble";
 import { Button } from "@stamcat/craftsman/Button";
 import { Carousel } from "@stamcat/craftsman/Carousel";
 import { Checkbox } from "@stamcat/craftsman/Checkbox";

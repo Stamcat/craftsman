@@ -127,3 +127,10 @@ export type AvatarStatus = z.infer<typeof AvatarStatus>;
 export const TagType = z.enum(["default", "info", "success", "warning", "error", "outline"]);
 export type TagType = z.infer<typeof TagType>;
 
+export const BubbleVariant = z.enum(["default", "secondary", "muted", "tinted", "outline", "ghost", "destructive"]);
+export type BubbleVariant = z.infer<typeof BubbleVariant>;
+
+export const BubbleAlign = z.enum(["start", "end"]);
+export type BubbleAlign = z.infer<typeof BubbleAlign>;
+
+
