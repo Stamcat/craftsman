@@ -207,6 +207,11 @@
         font-size: #{u.width("text", 0.75)};
         color: var(--red600);
     }
+    .input-description {
+        margin-top: #{u.width("gutter", 0.25)};
+        font-size: #{u.width("text", 0.75)};
+        color: var(--gray500);
+    }
     .input-view-toggle {
         padding: 0;
         display: inline-flex;

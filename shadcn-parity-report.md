@@ -1,10 +1,10 @@
 # shadcn/ui parity report
 
-Generated: 2026-12-03T22:27:37.034Z
+Generated: 2026-12-03T23:14:16.449Z
 
-Coverage: 27/65 shadcn components (42%)
+Coverage: 28/65 shadcn components (43%)
 
-## Implemented (27)
+## Implemented (28)
 
 - accordion
 - alert
@@ -23,6 +23,7 @@ Coverage: 27/65 shadcn components (42%)
 - drawer
 - dropdown-menu
 - input
+- input-otp
 - pagination
 - popover
 - progress
@@ -34,12 +35,9 @@ Coverage: 27/65 shadcn components (42%)
 - textarea
 - tooltip
 
-## Missing (23)
+## Missing (20)
 
 - collapsible
-- field
-- hover-card
-- input-otp
 - marker
 - menubar
 - message
@@ -60,7 +58,7 @@ Coverage: 27/65 shadcn components (42%)
 - toggle-group
 - trace
 
-## Won't build (15)
+## Won't build (17)
 
 - alert-dialog — use modal
 - aspect-ratio — No need as this is just a css property declaring aspect-ratio
@@ -71,7 +69,9 @@ Coverage: 27/65 shadcn components (42%)
 - code-block — We will build this if we have a valid need for it that can't be solved by using <code>
 - direction — We implemented this and added it to ThemeProvider
 - empty — Deferring until a real-world usecase for this is identified
+- field — Already handled with InputWrapper, now exposed directly - see Input/AGENTS.md
 - form — We don't need it because we already handle this functionality
+- hover-card — It's just a tooltip
 - input-group — Already handled with input wrapper
 - item — HTML div handles this functionality
 - kbd — Deferring until a real-world usecase for this is identified

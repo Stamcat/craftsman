@@ -9,6 +9,11 @@ export { ContextMenu } from "./ContextMenu/ContextMenu";
 export { Command } from "./Command/Command";
 export { Dropdown } from "./Dropdown/Dropdown";
 export { Input } from "./Input/Input";
+// Multi-identifier export line (intentionally): keeps InputWrapper out of buildPackage's single-identifier
+// subpath auto-detection, since its real file lives at Input/InputWrapper.tsx, not InputWrapper/InputWrapper.tsx.
+// Its subpath export is wired manually in exports.ts instead — see PACKAGE_EXPORTS["./InputWrapper"].
+export { InputWrapper, type InputWrapperProps, type LabeledInput } from "./Input/InputWrapper";
+export { InputOTP } from "./InputOTP/InputOTP";
 export { InputPassword } from "./InputPassword/InputPassword";
 export { Loader } from "./Loader/Loader";
 export { RadioButton } from "./RadioButton/RadioButton";

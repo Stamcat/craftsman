@@ -32,7 +32,11 @@ export type LabeledInput = {
     width?: string;
 };
 
-export type InputWrapperProps = React.ComponentProps<"input" | "textarea" | "select"> & LabeledInput;
+export type InputWrapperProps = React.ComponentProps<"input" | "textarea" | "select"> &
+    LabeledInput & {
+        /** Optional helper text rendered below the control, alongside (not instead of) `error`. For non-error guidance, e.g. "Must be at least 8 characters." */
+        description?: React.ReactNode;
+    };
 
 /**
  * For accessibility, we recommend using assigning an ID to every Input element.
@@ -43,6 +47,7 @@ export const InputWrapper: React.FC<InputWrapperProps> = ({
     labelPosition = "top",
     required = false,
     error,
+    description,
     className,
     style,
     children,
@@ -54,6 +59,7 @@ export const InputWrapper: React.FC<InputWrapperProps> = ({
     width,
 }) => {
     const isControlled = value !== undefined;
+    const isInvalid = !isEmpty(error);
     const [uncontrolledHasInput, setUncontrolledHasInput] = useState(!isEmpty(defaultValue));
     const hasInput = isControlled ? !isEmpty(value) : uncontrolledHasInput;
 
@@ -71,6 +77,7 @@ export const InputWrapper: React.FC<InputWrapperProps> = ({
             data-label-position={labelPosition}
             data-required={required}
             data-has-input={hasInput}
+            data-invalid={isInvalid}
             className={clsx("input-wrapper", className)}
             style={{ ...style, ...(width ? ({ "--input-width": width } as React.CSSProperties) : undefined) }}
             onInput={handleFieldInput}
@@ -84,7 +91,8 @@ export const InputWrapper: React.FC<InputWrapperProps> = ({
                 )}
                 {children}
             </label>
-            {!isEmpty(error) && <div className="input-error">{error}</div>}
+            {!isEmpty(description) && <div className="input-description">{description}</div>}
+            {isInvalid && <div className="input-error">{error}</div>}
         </div>
     );
 };

@@ -1,0 +1,38 @@
+@use "../../styles/utilities/_functions" as u;
+
+@layer cf-component {
+    .input-otp {
+        display: inline-block;
+    }
+
+    .input-otp__boxes {
+        display: inline-flex;
+        gap: #{u.width("gutter", 0.5)};
+        margin: 0;
+        padding: 0;
+        border: 0;
+        min-width: 0;
+    }
+
+    .input-otp__box {
+        width: #{u.width("gutter", 2.5)};
+        height: #{u.width("gutter", 2.5)};
+        padding: 0;
+        text-align: center;
+        font-size: #{u.width("text", 1.25)};
+        font-variant-numeric: tabular-nums;
+
+        &--filled {
+            border-color: #{u.color("gray500")};
+        }
+
+        &:focus {
+            border-color: #{u.color("blue600")};
+            box-shadow: 0 0 0 2px #{u.color("blue100")};
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+    }
+}

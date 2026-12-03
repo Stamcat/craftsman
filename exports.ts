@@ -35,4 +35,11 @@ export const PACKAGE_EXPORTS = {
     [`./${EXPORTS.Styles}/global/components`]: {
         default: `./src/${EXPORTS.Styles}/global/components/_index.scss`,
     },
+    // Manual entry: InputWrapper's real file lives at components/Input/InputWrapper.tsx (not a matching
+    // InputWrapper/InputWrapper.tsx folder), so it's exempt from buildPackage's auto subpath detection
+    // (see the comment above its export line in components/index.ts) and wired here instead.
+    [`./InputWrapper`]: {
+        types: `./src/${EXPORTS.Components}/Input/InputWrapper.d.ts`,
+        default: `./src/${EXPORTS.Components}/Input/InputWrapper.esm.js`,
+    },
 } as const;

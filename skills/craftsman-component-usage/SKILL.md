@@ -27,6 +27,8 @@ import { Dropdown } from "@stamcat/craftsman/Dropdown";
 import { DatePicker } from "@stamcat/craftsman/DatePicker";
 import { DateRangePicker } from "@stamcat/craftsman/DateRangePicker";
 import { Input } from "@stamcat/craftsman/Input";
+import { InputWrapper } from "@stamcat/craftsman/InputWrapper";
+import { InputOTP } from "@stamcat/craftsman/InputOTP";
 import { InputNumber } from "@stamcat/craftsman/InputNumber";
 import { InputPassword } from "@stamcat/craftsman/InputPassword";
 import { InputPhone } from "@stamcat/craftsman/InputPhone";
@@ -109,6 +111,8 @@ Each entry links to the `AGENTS.md` co-located with that component's source for 
 | Command | [../../src/components/Command/AGENTS.md](../../src/components/Command/AGENTS.md) |
 | Dropdown | [../../src/components/Dropdown/AGENTS.md](../../src/components/Dropdown/AGENTS.md) |
 | Input | [../../src/components/Input/AGENTS.md](../../src/components/Input/AGENTS.md) |
+| InputWrapper | [../../src/components/Input/AGENTS.md](../../src/components/Input/AGENTS.md) |
+| InputOTP | [../../src/components/InputOTP/AGENTS.md](../../src/components/InputOTP/AGENTS.md) |
 | InputPassword | [../../src/components/InputPassword/AGENTS.md](../../src/components/InputPassword/AGENTS.md) |
 | Checkbox | [../../src/components/Checkbox/AGENTS.md](../../src/components/Checkbox/AGENTS.md) |
 | RadioButton | [../../src/components/RadioButton/AGENTS.md](../../src/components/RadioButton/AGENTS.md) |

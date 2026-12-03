@@ -34,6 +34,8 @@ import { DatePicker } from "@stamcat/craftsman/DatePicker";
 import { DateRangePicker } from "@stamcat/craftsman/DateRangePicker";
 import { Drawer } from "@stamcat/craftsman/Drawer";
 import { Input } from "@stamcat/craftsman/Input";
+import { InputWrapper } from "@stamcat/craftsman/InputWrapper";
+import { InputOTP } from "@stamcat/craftsman/InputOTP";
 import { InputNumber } from "@stamcat/craftsman/InputNumber";
 import { InputPassword } from "@stamcat/craftsman/InputPassword";
 import { InputPhone } from "@stamcat/craftsman/InputPhone";
