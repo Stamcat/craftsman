@@ -18,7 +18,12 @@ export const IconStripe = ({ width = 40, ...props }: SVGIconProps) => (
 		c17.9,0,34.2-14.4,34.2-46.1C335.1,83.4,318.6,67.6,301.1,67.6z M295.1,136.5c-5.9,0-9.4-2.1-11.8-4.7l-0.1-37.1
 		c2.6-2.9,6.2-4.9,11.9-4.9c9.1,0,15.4,10.2,15.4,23.3C310.5,126.5,304.3,136.5,295.1,136.5z"
         />
-        <polygon fill="#635bff" fillRule="evenodd" clipRule="evenodd" points="223.8,61.7 248.9,56.3 248.9,36 223.8,41.3" />
+        <polygon
+            fill="#635bff"
+            fillRule="evenodd"
+            clipRule="evenodd"
+            points="223.8,61.7 248.9,56.3 248.9,36 223.8,41.3"
+        />
         <rect fill="#635bff" fillRule="evenodd" clipRule="evenodd" x="223.8" y="69.3" width="25.1" height="87.5" />
         <path
             fill="#635bff"

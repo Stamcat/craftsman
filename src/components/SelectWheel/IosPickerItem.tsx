@@ -10,6 +10,9 @@ const PERSPECTIVE = 1000;
 const WHEEL_SCALE = PERSPECTIVE / (PERSPECTIVE - WHEEL_RADIUS * 2);
 const SCENE_PADDING = 6;
 
+// eslint-disable-next-line @typescript-eslint/no-empty-function -- shared no-op cleanup for effects that have nothing to tear down yet
+const noop = () => {};
+
 export type IosPickerItemProps = {
     loop?: boolean;
     label: string;
@@ -25,7 +28,17 @@ export type IosPickerItemProps = {
 };
 
 export const IosPickerItem = (props: IosPickerItemProps) => {
-    const { slideCount, perspective, label, loop = false, offset = 0, slides, selectedIndex, onSelect, disabled } = props;
+    const {
+        slideCount,
+        perspective,
+        label,
+        loop = false,
+        offset = 0,
+        slides,
+        selectedIndex,
+        onSelect,
+        disabled,
+    } = props;
     const [emblaRef, emblaApi] = useEmblaCarousel({
         loop,
         axis: "y",
@@ -35,25 +48,27 @@ export const IosPickerItem = (props: IosPickerItemProps) => {
     const rootNodeRef = useRef<HTMLDivElement>(null);
     // stable ref so onSelect changes don't re-run the event effect
     const onSelectRef = useRef(onSelect);
-    useLayoutEffect(() => { onSelectRef.current = onSelect; });
+    useLayoutEffect(() => {
+        onSelectRef.current = onSelect;
+    });
     const totalRadius = slideCount * WHEEL_ITEM_RADIUS;
     const rotationOffset = loop ? 0 : WHEEL_ITEM_RADIUS;
 
     const rotateWheel = useCallback(
-        (emblaApi: EmblaCarouselType) => {
+        (api: EmblaCarouselType) => {
             const rotation = slideCount * WHEEL_ITEM_RADIUS - rotationOffset;
-            const wheelRotation = rotation * emblaApi.scrollProgress();
-            setContainerStyles(emblaApi, wheelRotation);
-            emblaApi.slideNodes().forEach((_, index) => {
-                setSlideStyles(emblaApi, index, loop, slideCount, totalRadius);
+            const wheelRotation = rotation * api.scrollProgress();
+            setContainerStyles(api, wheelRotation);
+            api.slideNodes().forEach((_, index) => {
+                setSlideStyles(api, index, loop, slideCount, totalRadius);
             });
         },
-        [loop, slideCount, rotationOffset, totalRadius]
+        [loop, slideCount, rotationOffset, totalRadius],
     );
 
     useEffect(() => {
         if (!emblaApi) {
-            return () => {};
+            return noop;
         }
         const handleSelect = (api: EmblaCarouselType) => onSelectRef.current?.(api.selectedScrollSnap());
         emblaApi.on("pointerUp", snapOnPointerUp);
@@ -73,13 +88,19 @@ export const IosPickerItem = (props: IosPickerItemProps) => {
     }, [emblaApi, rotateWheel]);
 
     useEffect(() => {
-        if (!emblaApi || selectedIndex === undefined) { return; }
-        if (emblaApi.selectedScrollSnap() === selectedIndex) { return; }
+        if (!emblaApi || selectedIndex === undefined) {
+            return;
+        }
+        if (emblaApi.selectedScrollSnap() === selectedIndex) {
+            return;
+        }
         emblaApi.scrollTo(selectedIndex);
     }, [emblaApi, selectedIndex]);
 
     useEffect(() => {
-        if (!emblaApi || disabled) { return () => { }; }
+        if (!emblaApi || disabled) {
+            return noop;
+        }
         const node = emblaApi.rootNode();
         let accumulated = 0;
 
@@ -105,7 +126,9 @@ export const IosPickerItem = (props: IosPickerItemProps) => {
         const scene = rootNodeRef.current;
         const viewport = scene?.querySelector<HTMLDivElement>(".ios-picker__viewport");
         const sampleSlide = scene?.querySelector<HTMLDivElement>(".ios-picker__slide");
-        if (!scene || !viewport || !sampleSlide) { return; }
+        if (!scene || !viewport || !sampleSlide) {
+            return;
+        }
 
         const measurer = document.createElement("span");
         measurer.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;";
@@ -124,7 +147,9 @@ export const IosPickerItem = (props: IosPickerItemProps) => {
     }, [slideCount, slides, offset]);
 
     const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-        if (disabled || !emblaApi) { return; }
+        if (disabled || !emblaApi) {
+            return;
+        }
         if (e.key === "ArrowUp") {
             e.preventDefault();
             emblaApi.scrollPrev();
@@ -147,13 +172,9 @@ export const IosPickerItem = (props: IosPickerItemProps) => {
             aria-valuenow={currentIndex}
             aria-valuetext={currentValueText}
             tabIndex={disabled ? -1 : 0}
-            onKeyDown={onKeyDown}
-        >
+            onKeyDown={onKeyDown}>
             <div className="ios-picker__scene" ref={rootNodeRef}>
-                <div
-                    className={`ios-picker__viewport ios-picker__viewport--perspective-${perspective}`}
-                    ref={emblaRef}
-                >
+                <div className={`ios-picker__viewport ios-picker__viewport--perspective-${perspective}`} ref={emblaRef}>
                     <div className="ios-picker__container">
                         {Array.from({ length: slideCount }, (_, index) => (
                             <div className="ios-picker__slide" key={index}>

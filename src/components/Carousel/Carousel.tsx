@@ -10,6 +10,9 @@ import clsx from "clsx";
 import type { CarouselPageType } from "../../utilities/types";
 import { Pagination } from "../Pagination/Pagination";
 
+// eslint-disable-next-line @typescript-eslint/no-empty-function -- shared no-op cleanup for effects/callbacks that have nothing to tear down yet
+const noop = () => {};
+
 export type CarouselProps = Omit<EmblaOptionsType, "slides"> & {
     slides?: React.ReactNode[];
     className?: string;
@@ -41,7 +44,7 @@ export const Carousel: React.FC<CarouselProps> = (props) => {
     const scrollEvent = useCallback(
         (onChange: () => void) => {
             if (!emblaApi) {
-                return () => { };
+                return noop;
             }
             emblaApi.on("select", onChange).on("reInit", onChange);
             return () => {
@@ -97,10 +100,20 @@ export const Carousel: React.FC<CarouselProps> = (props) => {
             <div className="carousel__controls">
                 {buttons && (
                     <div className="carousel__buttons">
-                        <Button variant="text" onClick={onPressPrev} disabled={!canPrev} name="prev" aria-label="Previous slide">
+                        <Button
+                            variant="text"
+                            onClick={onPressPrev}
+                            disabled={!canPrev}
+                            name="prev"
+                            aria-label="Previous slide">
                             <FaAngleLeft size={24} aria-hidden="true" className="carousel__chevron" />
                         </Button>
-                        <Button variant="text" onClick={onPressNext} disabled={!canNext} name="next" aria-label="Next slide">
+                        <Button
+                            variant="text"
+                            onClick={onPressNext}
+                            disabled={!canNext}
+                            name="next"
+                            aria-label="Next slide">
                             <FaAngleRight size={24} aria-hidden="true" className="carousel__chevron" />
                         </Button>
                     </div>
@@ -115,9 +128,12 @@ export const Carousel: React.FC<CarouselProps> = (props) => {
                                     onClick={onPressIdx}
                                     key={`dot-${idx}`}
                                     aria-label={`Go to slide ${idx + 1}`}
-                                    aria-current={currentIndex === idx ? "true" : undefined}
-                                >
-                                    {currentIndex === idx ? <FaCircle size={16} aria-hidden="true" /> : <FaRegCircle size={16} aria-hidden="true" />}
+                                    aria-current={currentIndex === idx ? "true" : undefined}>
+                                    {currentIndex === idx ? (
+                                        <FaCircle size={16} aria-hidden="true" />
+                                    ) : (
+                                        <FaRegCircle size={16} aria-hidden="true" />
+                                    )}
                                 </Button>
                             );
                         })}

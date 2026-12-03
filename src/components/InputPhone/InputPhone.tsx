@@ -6,9 +6,10 @@ import { InputWrapper, type LabeledInput } from "../Input/InputWrapper";
 import { PhoneInput, type PhoneInputProps, type PhoneInputRefType } from "react-international-phone";
 import "./InputPhone.scss";
 
-export type InputProps = PhoneInputProps & LabeledInput & {
-    id?: string;
-};
+export type InputProps = PhoneInputProps &
+    LabeledInput & {
+        id?: string;
+    };
 
 /**
  * This component implements react-international-phone, which relies on i18n to automatically format phone number inputs based on country.
@@ -42,14 +43,17 @@ export const InputPhone: React.FC<InputProps> = ({
     };
 
     return (
-        <InputWrapper id={inputId} className={clsx("inputPhone", className)} label={label} labelPosition={labelPosition} error={error} required={required} style={style} width={width} onLabelClick={handleLabelClick}>
-            <PhoneInput
-                defaultCountry={defaultCountry}
-                inputStyle={inputStyle}
-                {...props}
-                ref={phoneInputRef}
-            />
+        <InputWrapper
+            id={inputId}
+            className={clsx("inputPhone", className)}
+            label={label}
+            labelPosition={labelPosition}
+            error={error}
+            required={required}
+            style={style}
+            width={width}
+            onLabelClick={handleLabelClick}>
+            <PhoneInput defaultCountry={defaultCountry} inputStyle={inputStyle} {...props} ref={phoneInputRef} />
         </InputWrapper>
-    )
-
+    );
 };

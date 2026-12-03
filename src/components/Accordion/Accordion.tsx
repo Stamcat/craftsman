@@ -111,14 +111,15 @@ export const Accordion: React.FC<AccordionProps> = ({
                             <button
                                 type="button"
                                 id={headerId}
-                                ref={(el) => { triggerRefs.current[index] = el; }}
+                                ref={(el) => {
+                                    triggerRefs.current[index] = el;
+                                }}
                                 className="accordion-trigger"
                                 aria-expanded={isOpen}
                                 aria-controls={panelId}
                                 disabled={item.disabled}
                                 onClick={() => onToggle(itemId)}
-                                onKeyDown={(e) => onKeyDown(e, index)}
-                            >
+                                onKeyDown={(e) => onKeyDown(e, index)}>
                                 <>{item.header}</>
                                 <FaAngleUp aria-hidden="true" />
                             </button>

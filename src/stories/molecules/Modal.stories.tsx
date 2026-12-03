@@ -1,8 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import React from "react";
 import { Modal, type ModalType } from "../../components/Modal/Modal";
 import { Button } from "../../components/Button/Button";
-
 
 const ButtonSet: React.FC = () => {
     return (
@@ -16,9 +15,7 @@ const LongContent: React.FC = () => {
     return (
         <>
             <h4>Long Text is long</h4>
-            <p>
-                You may have to adjust your browser height & remove storybook controls to see this render properly.
-            </p>
+            <p>You may have to adjust your browser height & remove storybook controls to see this render properly.</p>
             <p>
                 This is currently not yet implemented, it is a planned feature enhancement. Button set is fixed to the
                 bottom of the modal. When the content runs too long, the modal will scroll, leaving the button set will
@@ -47,8 +44,8 @@ const meta: Meta<typeof Modal> = {
             options: ["dialog", "panel"],
         },
         visible: {
-            control: "boolean"
-        }
+            control: "boolean",
+        },
     },
     parameters: {
         // height (not iframeHeight) applies to inline stories too, keeping theme propagation from the Docs page

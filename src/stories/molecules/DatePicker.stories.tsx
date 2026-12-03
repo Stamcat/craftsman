@@ -9,7 +9,11 @@ const meta: Meta<typeof DatePicker> = {
     component: DatePicker,
     tags: ["autodocs"],
     decorators: [
-        (Story) => <div style={{ minHeight: "400px" }}><Story /></div>,
+        (Story) => (
+            <div style={{ minHeight: "400px" }}>
+                <Story />
+            </div>
+        ),
     ],
     parameters: {
         layout: "padded",
@@ -61,7 +65,15 @@ export const Required: Story = {
 
 const WithErrorMessageStory = (args: React.ComponentProps<typeof DatePicker>) => {
     const [value, setValue] = useState<DatePickerProps["value"]>(null);
-    return <DatePicker {...args} label="Appointment Date" error="Please select a valid date." value={value} onChange={setValue} />;
+    return (
+        <DatePicker
+            {...args}
+            label="Appointment Date"
+            error="Please select a valid date."
+            value={value}
+            onChange={setValue}
+        />
+    );
 };
 
 export const WithErrorMessage: Story = {
@@ -101,13 +113,12 @@ export const CustomWidth: Story = {
     parameters: {
         docs: {
             description: {
-                story: "The `width` prop accepts any CSS length (`\"50%\"`, `\"320px\"`) and sets it via the `--input-width` CSS variable.",
+                story: 'The `width` prop accepts any CSS length (`"50%"`, `"320px"`) and sets it via the `--input-width` CSS variable.',
             },
         },
     },
     render: (args) => <WithValueStory {...args} />,
 };
-
 
 const positionsGridStyle: React.CSSProperties = {
     display: "grid",
@@ -138,5 +149,3 @@ export const Localization: Story = {
     },
     render: (args) => <LocalizationStory {...args} />,
 };
-
-

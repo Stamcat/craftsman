@@ -19,7 +19,11 @@ const meta: Meta<typeof Combobox> = {
         layout: "padded",
     },
     decorators: [
-        (Story) => <div style={{ minHeight: "300px", width: 280 }}><Story /></div>,
+        (Story) => (
+            <div style={{ minHeight: "300px", width: 280 }}>
+                <Story />
+            </div>
+        ),
     ],
     args: {
         id: "testCombobox",

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import React, { useState } from "react";
 import { TimePicker } from "../../components/TimePicker/TimePicker";
 import { Input } from "../../components/Input/Input";
@@ -20,7 +20,9 @@ const SideBySideDemo = () => {
     return (
         <div style={{ display: "flex", alignItems: "flex-start", gap: "2rem" }}>
             <div>
-                <label htmlFor="native-time" style={{ display: "block", marginBottom: "4px" }}>Native input</label>
+                <label htmlFor="native-time" style={{ display: "block", marginBottom: "4px" }}>
+                    Native input
+                </label>
                 <input id="native-time" type="time" value={time} onChange={(e) => setTime(e.target.value)} />
             </div>
             <Input type="time" label="Design System Time" value={time} onChange={(e) => setTime(e.target.value)} />
@@ -45,16 +47,7 @@ const meta: Meta<typeof TimePicker> = {
         },
         locale: {
             control: "select",
-            options: [
-                "en-US",
-                "es-MX",
-                "de-DE",
-                "ja-JP",
-                "zh-CN",
-                "ak-GH",
-                "tr-TR",
-                "fil-PH",
-            ]
+            options: ["en-US", "es-MX", "de-DE", "ja-JP", "zh-CN", "ak-GH", "tr-TR", "fil-PH"],
         },
         labelPosition: {
             control: "select",
@@ -113,14 +106,12 @@ export const ReadOnly: Story = {
 export const NoIcon: Story = {
     args: {
         disableClock: true,
-
     },
 };
 // no value or defaultValue — displays -- placeholder
 export const NoValue: Story = {
     args: {},
 };
-
 
 export const Format24: Story = {
     args: { value: "14:30", format: 24 },
@@ -145,7 +136,7 @@ export const CustomWidth: Story = {
     parameters: {
         docs: {
             description: {
-                story: "The `width` prop accepts any CSS length (`\"50%\"`, `\"320px\"`) and sets it via the `--input-width` CSS variable.",
+                story: 'The `width` prop accepts any CSS length (`"50%"`, `"320px"`) and sets it via the `--input-width` CSS variable.',
             },
         },
     },

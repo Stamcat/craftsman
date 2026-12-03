@@ -8,7 +8,6 @@ import "./SortableList.scss";
 import { SortableListItem, type DropEdge } from "./ListItem";
 import { isItemData } from "./utilities";
 
-
 export type SortableListItemState = {
     isDragging: boolean;
     dropEdge: DropEdge | null;
@@ -36,12 +35,21 @@ export type SortableListProps<T> = {
     onReceive?: (item: T, atIndex: number) => void;
 };
 
-
 /**
  * A minimal, extensible sortable list built on <a href='https://www.npmjs.com/package/@atlaskit/pragmatic-drag-and-drop'>atlaskit/pragmatic-drag-and-drop</a><br /><br />
  * Handles drag/drop and reordering only — item markup and drag handle placement are entirely up to `renderItem`.
  */
-export const SortableList = <T,>({ items, getKey, renderItem, onReorder, disabled, className, style, listId, onReceive }: SortableListProps<T>) => {
+export const SortableList = <T,>({
+    items,
+    getKey,
+    renderItem,
+    onReorder,
+    disabled,
+    className,
+    style,
+    listId,
+    onReceive,
+}: SortableListProps<T>) => {
     const generatedListId = useId();
     const resolvedListId = listId ?? generatedListId;
 
@@ -50,7 +58,9 @@ export const SortableList = <T,>({ items, getKey, renderItem, onReorder, disable
         // index captured when the drag started, which can go stale after an earlier reorder.
         const startIndex = items.findIndex((item, index) => getKey(item, index) === sourceKey);
         const finishIndex = items.findIndex((item, index) => getKey(item, index) === targetKey);
-        if (startIndex === -1 || finishIndex === -1 || startIndex === finishIndex) { return; }
+        if (startIndex === -1 || finishIndex === -1 || startIndex === finishIndex) {
+            return;
+        }
 
         onReorder(reorder({ list: items, startIndex, finishIndex }));
     };
@@ -58,7 +68,9 @@ export const SortableList = <T,>({ items, getKey, renderItem, onReorder, disable
     const removeSentItem = (sourceKey: string) => {
         // This item was dropped into a different list; remove it from here.
         const startIndex = items.findIndex((item, index) => getKey(item, index) === sourceKey);
-        if (startIndex === -1) { return; }
+        if (startIndex === -1) {
+            return;
+        }
         onReorder(items.filter((_, index) => index !== startIndex));
     };
 
@@ -69,11 +81,15 @@ export const SortableList = <T,>({ items, getKey, renderItem, onReorder, disable
     };
 
     useEffect(() => {
-        if (disabled) { return undefined; }
+        if (disabled) {
+            return undefined;
+        }
         return monitorForElements({
             onDrop: ({ source, location }) => {
                 const target = location.current.dropTargets[0];
-                if (!target || !isItemData(source.data) || !isItemData(target.data)) { return; }
+                if (!target || !isItemData(source.data) || !isItemData(target.data)) {
+                    return;
+                }
                 const sourceListId = source.data.listId;
                 const targetListId = target.data.listId;
                 const sourceIsThisList = sourceListId === resolvedListId;
@@ -94,7 +110,16 @@ export const SortableList = <T,>({ items, getKey, renderItem, onReorder, disable
     return (
         <ul className={clsx("sortable-list", className)} style={style}>
             {items.map((item, index) => (
-                <SortableListItem key={getKey(item, index)} item={item} index={index} total={items.length} getKey={getKey} renderItem={renderItem} disabled={disabled} listId={resolvedListId} />
+                <SortableListItem
+                    key={getKey(item, index)}
+                    item={item}
+                    index={index}
+                    total={items.length}
+                    getKey={getKey}
+                    renderItem={renderItem}
+                    disabled={disabled}
+                    listId={resolvedListId}
+                />
             ))}
         </ul>
     );

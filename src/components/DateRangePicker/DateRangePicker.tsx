@@ -6,12 +6,16 @@ import { InputWrapper, type LabeledInput } from "../Input/InputWrapper";
 import "./DateRangePicker.scss";
 import "../DatePicker/ReactCalendar.scss";
 import { FaX, FaRegCalendar } from "react-icons/fa6";
-import { DateRangePicker as ReactDateRangePicker, type DateRangePickerProps as ReactDateRangePickerProps } from "@wojtekmaj/react-daterange-picker";
+import {
+    DateRangePicker as ReactDateRangePicker,
+    type DateRangePickerProps as ReactDateRangePickerProps,
+} from "@wojtekmaj/react-daterange-picker";
 
-export type DateRangePickerProps = ReactDateRangePickerProps & LabeledInput & {
-    id?: string;
-    style?: React.CSSProperties;
-};
+export type DateRangePickerProps = ReactDateRangePickerProps &
+    LabeledInput & {
+        id?: string;
+        style?: React.CSSProperties;
+    };
 
 /**
  * This component shamelessly and directly implements <a href='https://projects.wojtekmaj.pl/react-daterange-picker/'>react-datepicker</a>.
@@ -39,14 +43,8 @@ export const DateRangePicker: React.FC<DateRangePickerProps> = ({
             required={required}
             style={style}
             width={width}
-            value={props.value?.toString()}
-        >
-            <ReactDateRangePicker
-                calendarIcon={<FaRegCalendar size={16} />}
-                clearIcon={<FaX size={14} />}
-                {...props}
-            />
+            value={props.value?.toString()}>
+            <ReactDateRangePicker calendarIcon={<FaRegCalendar size={16} />} clearIcon={<FaX size={14} />} {...props} />
         </InputWrapper>
-    )
-
+    );
 };

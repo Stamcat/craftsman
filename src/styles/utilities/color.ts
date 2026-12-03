@@ -52,7 +52,7 @@ export function hexToRgba(hex: string, alpha: number = 1): string {
 
 export const color = (name: ColorKey, type: ColorType = "hex", alpha: number = 1) => {
     if (type === "rgba") {
-        return `rgb(from var(--${name}) r g b / ${alpha})`;   
+        return `rgb(from var(--${name}) r g b / ${alpha})`;
     }
     return `var(--${name})`;
 };

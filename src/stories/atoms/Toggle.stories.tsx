@@ -4,23 +4,17 @@ import { Toggle, type ToggleProps } from "../../components/Toggle/Toggle";
 
 const ControlledToggle = (args: ToggleProps) => {
     const [checked, setChecked] = useState(false);
-    return (
-        <Toggle
-            {...args}
-            checked={checked}
-            onChange={(e) => setChecked(e.currentTarget.checked)}
-        />
-    );
+    return <Toggle {...args} checked={checked} onChange={(e) => setChecked(e.currentTarget.checked)} />;
 };
 
 const meta: Meta<typeof Toggle> = {
     title: "Atoms/Input/Toggle",
-	component: Toggle,
+    component: Toggle,
     tags: ["autodocs"],
-	args: {
+    args: {
         label: "Accept terms",
-        width: 40
-	},
+        width: 40,
+    },
     argTypes: {
         width: { control: "number" },
         error: { control: "text" },
@@ -51,7 +45,6 @@ export const NoLabel: Story = {
     },
 };
 
-
 export const WithErrorMessage: Story = {
     args: {
         label: "Enable two-factor authentication",
@@ -65,4 +58,3 @@ export const Disabled: Story = {
         disabled: true,
     },
 };
-

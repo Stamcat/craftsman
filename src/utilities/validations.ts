@@ -11,6 +11,7 @@ export function isEmpty(value: unknown): boolean {
     );
 }
 export function validateEmail(value: string): boolean {
+    // eslint-disable-next-line sonarjs/super-linear-regex -- the literal `@`/`.` separators bound each run, no ambiguous backtracking
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(value);
 }

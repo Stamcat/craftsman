@@ -41,7 +41,7 @@ const meta: Meta = {
         docs: {
             description: {
                 component:
-                    'Craftsman does not wrap react-chartjs-2 with a custom component. We use react-chartjs-2 (and its chart.js peer dependency) directly, exactly as documented upstream at https://react-chartjs-2.js.org/examples — import the chart components and register only the chart.js pieces each chart type needs.<br /><br />If your project needs more advanced charts, we recommend checking out <a href="https://www.ag-grid.com/">AG Grid</a>. They offer high-performance data visualization that is best suited for massive datasets. They offer both free-to-use options as well as enterprise-only licensed options.'
+                    'Craftsman does not wrap react-chartjs-2 with a custom component. We use react-chartjs-2 (and its chart.js peer dependency) directly, exactly as documented upstream at https://react-chartjs-2.js.org/examples — import the chart components and register only the chart.js pieces each chart type needs.<br /><br />If your project needs more advanced charts, we recommend checking out <a href="https://www.ag-grid.com/">AG Grid</a>. They offer high-performance data visualization that is best suited for massive datasets. They offer both free-to-use options as well as enterprise-only licensed options.',
             },
         },
     },
@@ -78,7 +78,9 @@ function ChartDemo({ title, code, children }: DemoProps) {
         <section style={sectionStyle}>
             <h3>{title}</h3>
             <div style={chartWrapperStyle}>{children}</div>
-            <code><pre>{code}</pre></code>
+            <code>
+                <pre>{code}</pre>
+            </code>
         </section>
     );
 }
@@ -530,7 +532,10 @@ function ChartRefDemo() {
         if (!chart) {
             return;
         }
-        chart.data.datasets[0].data = refData.datasets[0].data.map(() => Math.round(Math.random() * 25));
+        chart.data.datasets[0].data = refData.datasets[0].data.map(() =>
+            // eslint-disable-next-line sonarjs/pseudo-random -- demo chart data only, not security-sensitive
+            Math.round(Math.random() * 25),
+        );
         chart.update();
     };
 

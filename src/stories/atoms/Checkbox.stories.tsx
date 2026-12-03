@@ -44,7 +44,7 @@ const ThreeOptionsGroup = (args: CheckboxGroupProps) => {
 
 const meta: Meta<typeof Checkbox> = {
     title: "Atoms/Input/Checkbox",
-	component: Checkbox,
+    component: Checkbox,
     tags: ["autodocs"],
     parameters: {
         design: {
@@ -52,9 +52,9 @@ const meta: Meta<typeof Checkbox> = {
             url: "https://www.figma.com/design/2PzMyf40EctUIlY8UyN4Ue/Craftsman-Design-System?node-id=70-2",
         },
     },
-	args: {
+    args: {
         label: "Accept terms",
-	},
+    },
     argTypes: {
         size: { control: "number" },
     },
@@ -67,9 +67,9 @@ type Story = StoryObj<typeof Checkbox>;
 export const Default: Story = {};
 
 export const Checked: Story = {
-	args: {
-		checked: true,
-	},
+    args: {
+        checked: true,
+    },
 };
 
 export const Sized: Story = {

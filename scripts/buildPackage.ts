@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import fse from "fs-extra";
 import path from "path";
 import { EXPORTS, PACKAGE_EXPORTS } from "../exports";
@@ -29,7 +28,8 @@ const getComponentExports = () => {
     }
 
     const indexSource = fse.readFileSync(componentIndexPath, "utf-8");
-    const exportRegex = /^\s*export\s*\{\s*([A-Za-z0-9_]+)\s*\}\s*from\s*["'][^"']+["'];?\s*$/gm;
+    // eslint-disable-next-line sonarjs/super-linear-regex -- fixed `{`/`}`/quote literals bound each `\s*`/`\w+` run, no ambiguous backtracking
+    const exportRegex = /^\s*export\s*\{\s*(\w+)\s*\}\s*from\s*["'][^"']+["'];?\s*$/gm;
     const exports: string[] = [];
     let match: RegExpExecArray | null = exportRegex.exec(indexSource);
 
@@ -39,7 +39,6 @@ const getComponentExports = () => {
     }
     return exports;
 };
-
 
 const createPackageJson = () => {
     const buildExportsMap = (componentNames: string[]) => {

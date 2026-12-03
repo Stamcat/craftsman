@@ -1,4 +1,3 @@
-
 export const EXPORTS = {
     Components: "components",
     Styles: "styles",
@@ -37,5 +36,3 @@ export const PACKAGE_EXPORTS = {
         default: `./src/${EXPORTS.Styles}/global/components/_index.scss`,
     },
 } as const;
-
-

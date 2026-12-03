@@ -8,10 +8,11 @@ import "./DatePicker.scss";
 import "./ReactCalendar.scss";
 import { FaX, FaRegCalendar } from "react-icons/fa6";
 
-export type DatePickerProps = ReactDatePickerProps & LabeledInput & {
-    id?: string;
-    style?: React.CSSProperties;
-};
+export type DatePickerProps = ReactDatePickerProps &
+    LabeledInput & {
+        id?: string;
+        style?: React.CSSProperties;
+    };
 
 /**
  * This component shamelessly and directly implements <a href='https://projects.wojtekmaj.pl/react-date-picker/'>react-datepicker</a>.
@@ -39,14 +40,8 @@ export const DatePicker: React.FC<DatePickerProps> = ({
             required={required}
             style={style}
             width={width}
-            value={props.value?.toString()}
-        >
-            <ReactDatePicker
-                calendarIcon={<FaRegCalendar size={16} />}
-                clearIcon={<FaX size={14} />}
-                {...props}
-            />
+            value={props.value?.toString()}>
+            <ReactDatePicker calendarIcon={<FaRegCalendar size={16} />} clearIcon={<FaX size={14} />} {...props} />
         </InputWrapper>
-    )
-
+    );
 };

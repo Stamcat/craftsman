@@ -20,11 +20,11 @@ export function SortableListItem<T>({
 }: {
     item: T;
     index: number;
-        total: number;
+    total: number;
     getKey: (item: T, index: number) => string;
     renderItem: (args: SortableListRenderArgs<T>) => React.ReactNode;
     disabled?: boolean;
-        listId: string;
+    listId: string;
 }) {
     const [element, setElement] = useState<HTMLLIElement | null>(null);
     const [dragHandle, setDragHandle] = useState<HTMLElement | null>(null);
@@ -38,13 +38,17 @@ export function SortableListItem<T>({
     useLayoutEffect(() => {
         nodeRef.current = element;
         const node = nodeRef.current;
-        if (!node) { return; }
+        if (!node) {
+            return;
+        }
         const previous = previousRect.current;
         const current = node.getBoundingClientRect();
         previousRect.current = current;
 
         const deltaY = previous ? previous.top - current.top : 0;
-        if (!deltaY || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+        if (!deltaY || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
 
         node.style.transition = "none";
         node.style.transform = `translateY(${deltaY}px)`;
@@ -55,7 +59,9 @@ export function SortableListItem<T>({
     }, [element, index]);
 
     useEffect(() => {
-        if (!element || disabled) { return undefined; }
+        if (!element || disabled) {
+            return undefined;
+        }
         const data: ItemData = { key, index, listId, item };
 
         return combine(
@@ -87,10 +93,8 @@ export function SortableListItem<T>({
             ref={setElement}
             className={clsx("sortable-list-item", isDragging && "dragging", dropEdge && `drop-${dropEdge}`)}
             aria-roledescription="sortable item"
-            aria-label={`Item ${index + 1} of ${total}`}
-        >
+            aria-label={`Item ${index + 1} of ${total}`}>
             {renderItem({ item, index, isDragging, dropEdge, dragHandleRef: setDragHandle })}
         </li>
     );
 }
-

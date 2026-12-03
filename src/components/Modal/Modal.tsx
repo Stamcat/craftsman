@@ -25,11 +25,12 @@ type ModalState = {
     isClosing: boolean;
 };
 
-const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE_SELECTOR =
+    'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
- * Most frameworks over-complicate the Modal component. 
- * A modal should be simple: Some background element with a fixed element in the center of the screen. 
+ * Most frameworks over-complicate the Modal component.
+ * A modal should be simple: Some background element with a fixed element in the center of the screen.
  * It should show or not show. What goes in the modal, and how it behaves is entirely up to you.
  */
 export class Modal extends React.PureComponent<ModalProps, ModalState> {
@@ -65,9 +66,13 @@ export class Modal extends React.PureComponent<ModalProps, ModalState> {
             this.onDismiss();
             return;
         }
-        if (e.key !== "Tab") { return; }
+        if (e.key !== "Tab") {
+            return;
+        }
         const content = this.contentRef.current;
-        if (!content) { return; }
+        if (!content) {
+            return;
+        }
         const focusable = Array.from(content.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
         if (focusable.length === 0) {
             e.preventDefault();
@@ -87,12 +92,12 @@ export class Modal extends React.PureComponent<ModalProps, ModalState> {
 
     public onDismiss = () => {
         if (this.props.onDismiss) {
-            this.setState({isClosing: true});
-                setTimeout(() => {
-                    if (this.props.onDismiss) {
-                        this.props.onDismiss();
-                    }
-                    this.setState({isClosing: false});
+            this.setState({ isClosing: true });
+            setTimeout(() => {
+                if (this.props.onDismiss) {
+                    this.props.onDismiss();
+                }
+                this.setState({ isClosing: false });
             }, 280);
         }
     };
@@ -101,7 +106,7 @@ export class Modal extends React.PureComponent<ModalProps, ModalState> {
         if (dismissible === true) {
             this.onDismiss();
         }
-    }
+    };
     public render() {
         const modalType = this.props.type || "dialog";
 
@@ -118,27 +123,30 @@ export class Modal extends React.PureComponent<ModalProps, ModalState> {
                     aria-modal="true"
                     aria-label={typeof this.props.header === "string" ? this.props.header : "Dialog"}
                     tabIndex={-1}
-                    ref={this.contentRef}
-                >
+                    ref={this.contentRef}>
                     <header>
-                        {this.props.header && (
-                            <>{this.props.header}</>
-                        )}
+                        {this.props.header && <>{this.props.header}</>}
                         {!this.props.hideDismissIcon === true && (
-                            <Button variant="primary" className={"closeModal"} onClick={this.onDismiss} aria-label="Close">
+                            <Button
+                                variant="primary"
+                                className={"closeModal"}
+                                onClick={this.onDismiss}
+                                aria-label="Close">
                                 <LuX fill={color("white")} size={18} aria-hidden="true" />
                             </Button>
                         )}
                     </header>
-                    <section>
-                        {this.props.children}
-                    </section>
+                    <section>{this.props.children}</section>
                     {this.props.footer && <footer className={"actionContainer"}>{this.props.footer}</footer>}
                 </div>
-                <div className={"background"} role="presentation" aria-hidden="true" data-is-closing={this.state.isClosing} onClick={this.onClickBackground} />
+                <div
+                    className={"background"}
+                    role="presentation"
+                    aria-hidden="true"
+                    data-is-closing={this.state.isClosing}
+                    onClick={this.onClickBackground}
+                />
             </div>
         );
     }
-};
-
-
+}

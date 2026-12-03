@@ -124,9 +124,7 @@ async function main() {
     lines.push("");
     lines.push(`## Won't build (${skipped.length})`);
     lines.push("");
-    lines.push(
-        skipped.length ? skipped.map((name) => `- ${name} — ${wontBuild[name]}`).join("\n") : "_None_",
-    );
+    lines.push(skipped.length ? skipped.map((name) => `- ${name} — ${wontBuild[name]}`).join("\n") : "_None_");
     lines.push("");
     lines.push(`## craftsman-only components not in shadcn's registry (${extras.length})`);
     lines.push("");

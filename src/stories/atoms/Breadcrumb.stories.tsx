@@ -7,11 +7,7 @@ const meta: Meta<typeof Breadcrumb> = {
     component: Breadcrumb,
     tags: ["autodocs"],
     args: {
-        items: [
-            { label: "Home", href: "/" },
-            { label: "Settings", href: "/settings" },
-            { label: "Profile" },
-        ],
+        items: [{ label: "Home", href: "/" }, { label: "Settings", href: "/settings" }, { label: "Profile" }],
     },
 };
 

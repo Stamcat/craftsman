@@ -9,7 +9,11 @@ const meta: Meta<typeof DateRangePicker> = {
     component: DateRangePicker,
     tags: ["autodocs"],
     decorators: [
-        (Story) => <div style={{ minHeight: "400px" }}><Story /></div>,
+        (Story) => (
+            <div style={{ minHeight: "400px" }}>
+                <Story />
+            </div>
+        ),
     ],
     parameters: {
         layout: "padded",
@@ -57,7 +61,15 @@ export const Required: Story = {
 
 const WithErrorMessageStory = (args: React.ComponentProps<typeof DateRangePicker>) => {
     const [value, setValue] = useState<DateRangePickerProps["value"]>(null);
-    return <DateRangePicker {...args} label="Booking Range" error="Please select a valid date range." value={value} onChange={setValue} />;
+    return (
+        <DateRangePicker
+            {...args}
+            label="Booking Range"
+            error="Please select a valid date range."
+            value={value}
+            onChange={setValue}
+        />
+    );
 };
 
 export const WithErrorMessage: Story = {
@@ -95,7 +107,7 @@ export const CustomWidth: Story = {
     parameters: {
         docs: {
             description: {
-                story: "The `width` prop accepts any CSS length (`\"50%\"`, `\"320px\"`) and sets it via the `--input-width` CSS variable.",
+                story: 'The `width` prop accepts any CSS length (`"50%"`, `"320px"`) and sets it via the `--input-width` CSS variable.',
             },
         },
     },

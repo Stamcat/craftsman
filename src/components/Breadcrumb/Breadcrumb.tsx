@@ -36,9 +36,7 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = (props) => {
 
     const lastIndex = items.length - 1;
     const shouldCollapse = typeof maxItems === "number" && items.length > maxItems;
-    const visibleItems = shouldCollapse
-        ? [items[0], ...items.slice(lastIndex - (maxItems - 2), lastIndex + 1)]
-        : items;
+    const visibleItems = shouldCollapse ? [items[0], ...items.slice(lastIndex - (maxItems - 2), lastIndex + 1)] : items;
     const collapsedCount = shouldCollapse ? items.length - visibleItems.length : 0;
 
     return (
@@ -48,6 +46,31 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = (props) => {
                     const isCurrent = item === items[lastIndex];
                     const key = item.id ?? `breadcrumb-${index}`;
                     const isInteractive = !isCurrent && (!isEmpty(item.href) || item.onClick);
+
+                    let itemContent: React.ReactNode;
+
+                    if (isCurrent) {
+                        itemContent = (
+                            <span className="breadcrumb-page" aria-current="page">
+                                {item.icon}
+                                {item.label}
+                            </span>
+                        );
+                    } else if (isInteractive) {
+                        itemContent = (
+                            <a className="breadcrumb-link" href={item.href} onClick={item.onClick}>
+                                {item.icon}
+                                {item.label}
+                            </a>
+                        );
+                    } else {
+                        itemContent = (
+                            <span className="breadcrumb-text">
+                                {item.icon}
+                                {item.label}
+                            </span>
+                        );
+                    }
 
                     return (
                         <li className="breadcrumb-item" key={key}>
@@ -61,22 +84,7 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = (props) => {
                                     </span>
                                 </>
                             )}
-                            {isCurrent ? (
-                                <span className="breadcrumb-page" aria-current="page">
-                                    {item.icon}
-                                    {item.label}
-                                </span>
-                            ) : isInteractive ? (
-                                <a className="breadcrumb-link" href={item.href} onClick={item.onClick}>
-                                    {item.icon}
-                                    {item.label}
-                                </a>
-                            ) : (
-                                <span className="breadcrumb-text">
-                                    {item.icon}
-                                    {item.label}
-                                </span>
-                            )}
+                            {itemContent}
                             {index < visibleItems.length - 1 && (
                                 <span className="breadcrumb-separator" aria-hidden="true">
                                     {separator}

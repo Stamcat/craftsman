@@ -51,7 +51,7 @@ export const InputWrapper: React.FC<InputWrapperProps> = ({
     onLabelClick,
     labelStyle,
     labelClassName,
-    width
+    width,
 }) => {
     const isControlled = value !== undefined;
     const [uncontrolledHasInput, setUncontrolledHasInput] = useState(!isEmpty(defaultValue));
@@ -59,7 +59,9 @@ export const InputWrapper: React.FC<InputWrapperProps> = ({
 
     // reads the live DOM value so uncontrolled fields (defaultValue only, no onChange) update as the user types
     const handleFieldInput: React.FormEventHandler<HTMLDivElement> = (event) => {
-        if (isControlled) { return; }
+        if (isControlled) {
+            return;
+        }
         const target = event.target as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
         setUncontrolledHasInput(!isEmpty(target.value));
     };
@@ -70,13 +72,16 @@ export const InputWrapper: React.FC<InputWrapperProps> = ({
             data-required={required}
             data-has-input={hasInput}
             className={clsx("input-wrapper", className)}
-            style={{ ...style, ...(width ? { "--input-width": width } as React.CSSProperties : undefined) }}
+            style={{ ...style, ...(width ? ({ "--input-width": width } as React.CSSProperties) : undefined) }}
             onInput={handleFieldInput}
-            onChange={handleFieldInput}
-        >
-
+            onChange={handleFieldInput}>
+            {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- native <label> already forwards activation to its associated control via keyboard */}
             <label onClick={onLabelClick} className={labelClassName} style={labelStyle}>
-                {!isEmpty(label) && <div className={clsx("input-label", labelPosition === "hidden" && "input-label--visually-hidden")}>{label}</div>}
+                {!isEmpty(label) && (
+                    <div className={clsx("input-label", labelPosition === "hidden" && "input-label--visually-hidden")}>
+                        {label}
+                    </div>
+                )}
                 {children}
             </label>
             {!isEmpty(error) && <div className="input-error">{error}</div>}

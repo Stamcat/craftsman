@@ -28,7 +28,7 @@ export type BuiltInWidthKey = z.infer<typeof LayoutWidthsSchema>;
  * Augment via declaration merging to register custom `width()`/`theme.widths` keys with full
  * type safety, e.g. `declare module "@stamcat/craftsman/styles" { interface CraftsmanCustomWidths { sidebar: true } }`.
  */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- intentional declaration-merging extension point, has no members by design
 export interface CraftsmanCustomWidths {}
 
 export type LayoutWidthsType = BuiltInWidthKey | keyof CraftsmanCustomWidths;
@@ -41,7 +41,7 @@ export type LayoutWidthsType = BuiltInWidthKey | keyof CraftsmanCustomWidths;
  * entirely new scale — the general plugin point for utility functions craftsman doesn't ship
  * out of the box (shadow, radius, z-index, etc).
  */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- intentional declaration-merging extension point, has no members by design
 export interface CraftsmanScales {}
 
 export type ScaleName = keyof CraftsmanScales;
@@ -132,5 +132,3 @@ export type BubbleVariant = z.infer<typeof BubbleVariant>;
 
 export const BubbleAlign = z.enum(["start", "end"]);
 export type BubbleAlign = z.infer<typeof BubbleAlign>;
-
-

@@ -8,7 +8,7 @@ export type LoaderProps = React.ComponentProps<"div"> & {
     type: LoaderStyle;
     color?: string;
     width?: number;
-}
+};
 
 /**
  * Loaders are pure CSS picked from https://css-loaders.com/ <br />
@@ -29,4 +29,4 @@ export const Loader: React.FC<LoaderProps> = (props) => {
             {...rest}
         />
     );
-}
+};

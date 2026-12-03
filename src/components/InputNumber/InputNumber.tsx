@@ -8,15 +8,17 @@ import clsx from "clsx";
 import { IoAddCircleOutline, IoRemoveCircleOutline } from "react-icons/io5";
 import "./InputNumber.scss";
 
-export type InputNumberProps = React.ComponentProps<"input"> & {
-} & Omit<InputProps, "type" | "endAdornment" | "labelPosition"> & {
-    type?: Extract<TextInputType, "number">;
-    labelPosition?: InputNumberLabelPosition;
-    onDecrement?: (e: React.MouseEvent<HTMLButtonElement>) => void;
-    onIncrement?: (e: React.MouseEvent<HTMLButtonElement>) => void;
-    iconIncrement?: React.ReactNode;
-    iconDecrement?: React.ReactNode;
-};
+export type InputNumberProps = React.ComponentProps<"input"> & {} & Omit<
+        InputProps,
+        "type" | "endAdornment" | "labelPosition"
+    > & {
+        type?: Extract<TextInputType, "number">;
+        labelPosition?: InputNumberLabelPosition;
+        onDecrement?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+        onIncrement?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+        iconIncrement?: React.ReactNode;
+        iconDecrement?: React.ReactNode;
+    };
 
 /**
  * InputNumber provides a flipper component to increment numbers using native controls
@@ -54,8 +56,16 @@ export const InputNumber: React.FC<InputNumberProps> = ({
         <Input
             ref={inputRef}
             className={clsx("inputNumber", className)}
-            preAdornment={<Button variant="text" onClick={onPressDown} aria-label="Decrease value">{iconIncrement || <IoRemoveCircleOutline size="26" aria-hidden="true" />}</Button>}
-            endAdornment={<Button variant="text" onClick={onPressUp} aria-label="Increase value">{iconDecrement || <IoAddCircleOutline size="26" aria-hidden="true" />}</Button>}
+            preAdornment={
+                <Button variant="text" onClick={onPressDown} aria-label="Decrease value">
+                    {iconIncrement || <IoRemoveCircleOutline size="26" aria-hidden="true" />}
+                </Button>
+            }
+            endAdornment={
+                <Button variant="text" onClick={onPressUp} aria-label="Increase value">
+                    {iconDecrement || <IoAddCircleOutline size="26" aria-hidden="true" />}
+                </Button>
+            }
             role={"spinbutton"}
             {...props}
             type={type}

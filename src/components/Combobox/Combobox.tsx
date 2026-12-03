@@ -31,7 +31,9 @@ export type ComboboxProps = LabeledInput & {
 // finds the next enabled option index in `direction` (1 or -1), or returns `from` if there is none
 const nextEnabledIndex = (options: ComboboxOption[], from: number, direction: 1 | -1) => {
     for (let next = from + direction; next >= 0 && next < options.length; next += direction) {
-        if (!options[next].disabled) { return next; }
+        if (!options[next].disabled) {
+            return next;
+        }
     }
     return from;
 };
@@ -80,9 +82,10 @@ const ComboboxListbox: React.FC<ComboboxListboxProps> = ({
                     // keyboard selection is driven by the input's onKeyDown; this only satisfies a11y linting since focus never moves here
                     tabIndex={-1}
                     onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") { onSelectOption(opt); }
-                    }}
-                >
+                        if (e.key === "Enter" || e.key === " ") {
+                            onSelectOption(opt);
+                        }
+                    }}>
                     <span>{opt.label}</span>
                     {isSelected && <FaCheck size={12} aria-hidden="true" />}
                 </li>
@@ -92,7 +95,11 @@ const ComboboxListbox: React.FC<ComboboxListboxProps> = ({
 );
 
 // encapsulates all of Combobox's selection/filter/open-state logic so the component itself stays simple
-const useComboboxState = (options: ComboboxOption[], value: string | null | undefined, onChange?: (value: string | null) => void) => {
+const useComboboxState = (
+    options: ComboboxOption[],
+    value: string | null | undefined,
+    onChange?: (value: string | null) => void,
+) => {
     const isControlled = value !== undefined;
     const [uncontrolledValue, setUncontrolledValue] = useState<string | null>(null);
     const selectedValue = isControlled ? value : uncontrolledValue;
@@ -121,7 +128,9 @@ const useComboboxState = (options: ComboboxOption[], value: string | null | unde
     });
 
     const filteredOptions = useMemo(() => {
-        if (isEmpty(query) || query === selectedOption?.label) { return options; }
+        if (isEmpty(query) || query === selectedOption?.label) {
+            return options;
+        }
         const needle = query.toLowerCase();
         return options.filter((opt) => opt.label.toLowerCase().includes(needle));
     }, [options, query, selectedOption?.label]);
@@ -129,8 +138,12 @@ const useComboboxState = (options: ComboboxOption[], value: string | null | unde
     const resetQuery = () => setQuery(selectedOption?.label ?? "");
 
     const selectOption = (option: ComboboxOption) => {
-        if (option.disabled) { return; }
-        if (!isControlled) { setUncontrolledValue(option.value); }
+        if (option.disabled) {
+            return;
+        }
+        if (!isControlled) {
+            setUncontrolledValue(option.value);
+        }
         onChange?.(option.value);
         setQuery(option.label);
         setOpen(false);
@@ -138,29 +151,40 @@ const useComboboxState = (options: ComboboxOption[], value: string | null | unde
     };
 
     const clearSelection = () => {
-        if (!isControlled) { setUncontrolledValue(null); }
+        if (!isControlled) {
+            setUncontrolledValue(null);
+        }
         onChange?.(null);
         setQuery("");
         inputRef.current?.focus();
     };
 
     useEffect(() => {
-        if (!open) { return undefined; }
+        if (!open) {
+            return undefined;
+        }
         const handlePointerDown = (e: PointerEvent) => {
-            if (referenceEl?.contains(e.target as Node)) { return; }
-            if (floatingEl?.contains(e.target as Node)) { return; }
+            if (referenceEl?.contains(e.target as Node)) {
+                return;
+            }
+            if (floatingEl?.contains(e.target as Node)) {
+                return;
+            }
             setOpen(false);
             resetQuery();
         };
         document.addEventListener("pointerdown", handlePointerDown);
         return () => document.removeEventListener("pointerdown", handlePointerDown);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- handlePointerDown is recreated each render; re-binding only on open/referenceEl/floatingEl is intentional
     }, [open, referenceEl, floatingEl]);
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
         if (e.key === "ArrowDown") {
             e.preventDefault();
-            if (!open) { setOpen(true); return; }
+            if (!open) {
+                setOpen(true);
+                return;
+            }
             setActiveIndex((i) => nextEnabledIndex(filteredOptions, i, 1));
         } else if (e.key === "ArrowUp") {
             e.preventDefault();
@@ -177,9 +201,22 @@ const useComboboxState = (options: ComboboxOption[], value: string | null | unde
     };
 
     return {
-        selectedValue, selectedOption, query, setQuery, open, setOpen, activeIndex, setActiveIndex,
-        setReferenceEl, setFloatingEl, inputRef, floatingStyles, filteredOptions,
-        selectOption, clearSelection, handleKeyDown,
+        selectedValue,
+        selectedOption,
+        query,
+        setQuery,
+        open,
+        setOpen,
+        activeIndex,
+        setActiveIndex,
+        setReferenceEl,
+        setFloatingEl,
+        inputRef,
+        floatingStyles,
+        filteredOptions,
+        selectOption,
+        clearSelection,
+        handleKeyDown,
     };
 };
 
@@ -208,9 +245,22 @@ export const Combobox: React.FC<ComboboxProps> = ({
     const listId = `${inputId}-listbox`;
 
     const {
-        selectedValue, selectedOption, query, setQuery, open, setOpen, activeIndex, setActiveIndex,
-        setReferenceEl, setFloatingEl, inputRef, floatingStyles, filteredOptions,
-        selectOption, clearSelection, handleKeyDown,
+        selectedValue,
+        selectedOption,
+        query,
+        setQuery,
+        open,
+        setOpen,
+        activeIndex,
+        setActiveIndex,
+        setReferenceEl,
+        setFloatingEl,
+        inputRef,
+        floatingStyles,
+        filteredOptions,
+        selectOption,
+        clearSelection,
+        handleKeyDown,
     } = useComboboxState(options, value, onChange);
 
     return (
@@ -222,8 +272,7 @@ export const Combobox: React.FC<ComboboxProps> = ({
             className={clsx("combobox", className)}
             style={style}
             width={width}
-            value={query}
-        >
+            value={query}>
             <span className="input-field" ref={setReferenceEl}>
                 <input
                     id={inputId}
@@ -251,8 +300,7 @@ export const Combobox: React.FC<ComboboxProps> = ({
                         className="combobox__clear"
                         aria-label="Clear selection"
                         onMouseDown={(e) => e.preventDefault()}
-                        onClick={clearSelection}
-                    >
+                        onClick={clearSelection}>
                         <FaX size={11} />
                     </button>
                 )}

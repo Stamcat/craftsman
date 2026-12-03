@@ -54,8 +54,8 @@ export const Required: Story = {
 
 export const FullWidth: Story = {
     args: {
-        inputStyle: { width: "100%" }
-    }
+        inputStyle: { width: "100%" },
+    },
 };
 
 export const CustomWidth: Story = {
@@ -66,7 +66,7 @@ export const CustomWidth: Story = {
     parameters: {
         docs: {
             description: {
-                story: "The `width` prop accepts any CSS length (`\"50%\"`, `\"320px\"`) and sets it via the `--input-width` CSS variable.",
+                story: 'The `width` prop accepts any CSS length (`"50%"`, `"320px"`) and sets it via the `--input-width` CSS variable.',
             },
         },
     },

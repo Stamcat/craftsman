@@ -33,7 +33,7 @@ const statusIcons: Record<NoticeType, React.ReactNode> = {
     success: <IoCheckmarkCircleOutline />,
     error: <IoAlertCircleOutline />,
     help: <IoHelpCircleOutline />,
-    none: <></>
+    none: <></>,
 };
 
 const renderText = (content: string | React.ReactNode, tag: TextTags) =>
@@ -58,17 +58,28 @@ export const Notice: React.FC<NoticeProps> = ({
 }) => {
     const onPressDismiss = () => {
         onDismiss?.(id);
-    }
+    };
     const isAssertive = type === "error" || type === "success";
+    let role: "alert" | "status" | undefined;
+    let ariaLive: "assertive" | "polite" | undefined;
+    if (type === "none") {
+        role = undefined;
+        ariaLive = undefined;
+    } else if (isAssertive) {
+        role = "alert";
+        ariaLive = "assertive";
+    } else {
+        role = "status";
+        ariaLive = "polite";
+    }
     return (
         <div
             id={id}
             className={clsx("notice", type, className)}
             style={style}
-            role={type === "none" ? undefined : isAssertive ? "alert" : "status"}
-            aria-live={type === "none" ? undefined : isAssertive ? "assertive" : "polite"}
-            {...rest}
-        >
+            role={role}
+            aria-live={ariaLive}
+            {...rest}>
             <div className="notice-contents">
                 {type !== "none" && <div className="notice-icon">{icon || statusIcons[type]}</div>}
                 <div className="notice-text">
@@ -77,7 +88,11 @@ export const Notice: React.FC<NoticeProps> = ({
                     {children}
                 </div>
                 {dismissible && (
-                    <Button variant="text" className="notice-dismiss" onClick={onPressDismiss} aria-label="Dismiss notice">
+                    <Button
+                        variant="text"
+                        className="notice-dismiss"
+                        onClick={onPressDismiss}
+                        aria-label="Dismiss notice">
                         <IoCloseOutline size={16} aria-hidden="true" />
                     </Button>
                 )}
@@ -86,4 +101,3 @@ export const Notice: React.FC<NoticeProps> = ({
         </div>
     );
 };
-

@@ -62,8 +62,7 @@ export const WithReactions: Story = {
                     <span role="img" aria-label="Reactions: thumbs up, fire">
                         👍🔥
                     </span>
-                }
-            >
+                }>
                 Tests passed on the first try. All 142 of them.
             </Bubble>
         </div>

@@ -4,23 +4,26 @@ import { RadioButton } from "../../components/RadioButton/RadioButton";
 import { width } from "../../styles/utilities/layout";
 
 const containerStyle: React.CSSProperties = {
-	display: "grid",
-	gap: width("gutter", 0.5),
+    display: "grid",
+    gap: width("gutter", 0.5),
 };
 
 const captainOptions = [
-	{ id: "captain-kirk", value: "Kirk", label: "James Tiberius Kirk" },
-	{ id: "captain-picard", value: "Picard", label: "Jean-Luc Picard" },
-	{ id: "captain-janeway", value: "Janeway", label: "Kathryn Janeway" },
-	{ id: "captain-sisko", value: "Sisko", label: "Benjamin Sisko" },
-	{ id: "captain-pike", value: "Pike", label: "Christoper Pike" },
+    { id: "captain-kirk", value: "Kirk", label: "James Tiberius Kirk" },
+    { id: "captain-picard", value: "Picard", label: "Jean-Luc Picard" },
+    { id: "captain-janeway", value: "Janeway", label: "Kathryn Janeway" },
+    { id: "captain-sisko", value: "Sisko", label: "Benjamin Sisko" },
+    { id: "captain-pike", value: "Pike", label: "Christoper Pike" },
 ];
 
 type CaptainRadioGroupProps = {
     name?: string;
     labelPosition?: "right" | "left";
     initialValue?: string;
-    sharedProps: Omit<React.ComponentProps<typeof RadioButton>, "id" | "value" | "label" | "checked" | "defaultChecked" | "onChange">;
+    sharedProps: Omit<
+        React.ComponentProps<typeof RadioButton>,
+        "id" | "value" | "label" | "checked" | "defaultChecked" | "onChange"
+    >;
 };
 
 const CaptainRadioGroup = ({
@@ -32,7 +35,7 @@ const CaptainRadioGroup = ({
     const [selected, setSelected] = useState<string>(initialValue);
 
     return (
-		<div style={containerStyle}>
+        <div style={containerStyle}>
             {captainOptions.map((option) => (
                 <RadioButton
                     {...sharedProps}
@@ -47,7 +50,7 @@ const CaptainRadioGroup = ({
                 />
             ))}
             <small>Selected: {selected}</small>
-		</div>
+        </div>
     );
 };
 
@@ -82,47 +85,47 @@ const singleWithErrorSource = `<RadioButton
 
 const meta: Meta<typeof RadioButton> = {
     title: "Atoms/Input/RadioButton",
-	component: RadioButton,
-	tags: ["autodocs"],
-	parameters: {
-		layout: "padded",
-	},
-	args: {
-		id: "radio-button-default",
-		name: "favorite-captain",
-		value: "Picard",
-        labelPosition: "right"
-	},
-	argTypes: {
-		type: { control: false },
+    component: RadioButton,
+    tags: ["autodocs"],
+    parameters: {
+        layout: "padded",
+    },
+    args: {
+        id: "radio-button-default",
+        name: "favorite-captain",
+        value: "Picard",
+        labelPosition: "right",
+    },
+    argTypes: {
+        type: { control: false },
         endAdornment: { control: false },
-		error: { control: "text" },
+        error: { control: "text" },
         value: {
             control: "select",
             options: captainOptions.map((c) => c.value),
         },
-		labelPosition: {
+        labelPosition: {
             control: "select",
             options: ["right", "left"],
         },
-		size: { control: "number" },
-	},
+        size: { control: "number" },
+    },
 };
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-	args: {
-		value: "Picard",
-	},
-	parameters: {
-		docs: {
-			source: {
-				code: defaultStorySource,
-			},
-		},
-	},
+    args: {
+        value: "Picard",
+    },
+    parameters: {
+        docs: {
+            source: {
+                code: defaultStorySource,
+            },
+        },
+    },
     render: (args) => (
         <CaptainRadioGroup
             name={args.name}
@@ -133,44 +136,42 @@ export const Default: Story = {
     ),
 };
 
-
 export const SingleWithError: Story = {
-	args: {
-		id: "single-radio-error",
-		name: "single-radio",
-		value: "Kirk",
-		label: "James Tiberius Kirk",
-		labelPosition: "right",
-		error: "Please select this option to continue.",
-	},
-	parameters: {
-		docs: {
-			source: {
-				code: singleWithErrorSource,
-			},
-		},
-	},
-	render: (args) => (
-		<div style={containerStyle}>
-			<RadioButton {...args} />
-		</div>
-	),
+    args: {
+        id: "single-radio-error",
+        name: "single-radio",
+        value: "Kirk",
+        label: "James Tiberius Kirk",
+        labelPosition: "right",
+        error: "Please select this option to continue.",
+    },
+    parameters: {
+        docs: {
+            source: {
+                code: singleWithErrorSource,
+            },
+        },
+    },
+    render: (args) => (
+        <div style={containerStyle}>
+            <RadioButton {...args} />
+        </div>
+    ),
 };
 
 export const Sized: Story = {
-	args: {
-		id: "sized-radio",
-		name: "sized-radio",
-		value: "Picard",
-		label: "Jean-Luc Picard",
-		labelPosition: "right",
-		checked: true,
-		size: 1.75,
-	},
-	render: (args) => (
-		<div style={containerStyle}>
-			<RadioButton {...args} />
-		</div>
-	),
+    args: {
+        id: "sized-radio",
+        name: "sized-radio",
+        value: "Picard",
+        label: "Jean-Luc Picard",
+        labelPosition: "right",
+        checked: true,
+        size: 1.75,
+    },
+    render: (args) => (
+        <div style={containerStyle}>
+            <RadioButton {...args} />
+        </div>
+    ),
 };
-

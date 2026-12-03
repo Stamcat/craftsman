@@ -12,9 +12,10 @@ export type SelectOption = {
     label: string;
 };
 
-export type SelectProps = React.ComponentProps<"select"> & LabeledInput & {
-    options?: { label: string; value: string }[];
-};
+export type SelectProps = React.ComponentProps<"select"> &
+    LabeledInput & {
+        options?: { label: string; value: string }[];
+    };
 
 export const Select: React.FC<SelectProps> = ({
     label,
@@ -34,7 +35,14 @@ export const Select: React.FC<SelectProps> = ({
     const inputId = id || generatedId;
 
     return (
-        <InputWrapper label={label} labelPosition={labelPosition} error={error} required={required} className={clsx("select", className)} style={style} width={width}>
+        <InputWrapper
+            label={label}
+            labelPosition={labelPosition}
+            error={error}
+            required={required}
+            className={clsx("select", className)}
+            style={style}
+            width={width}>
             <span className="input-field" data-has-pre-adornment={!isEmpty(preAdornment)}>
                 {!isEmpty(preAdornment) && <span className="input-pre-adornment">{preAdornment}</span>}
                 <select id={inputId} className="input" style={inputStyle} {...props}>
@@ -46,5 +54,5 @@ export const Select: React.FC<SelectProps> = ({
                 </select>
             </span>
         </InputWrapper>
-    )
-}
+    );
+};

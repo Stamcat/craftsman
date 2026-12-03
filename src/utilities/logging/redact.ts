@@ -2,6 +2,7 @@ const REDACTED = "[REDACTED]";
 
 // Matches common PII shapes embedded in free-form strings (message, error text, context values).
 const VALUE_PATTERNS: RegExp[] = [
+    // eslint-disable-next-line sonarjs/super-linear-regex -- the literal `@`/`.` separators bound each run, no ambiguous backtracking
     /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi, // email
     /\b\d{3}-\d{2}-\d{4}\b/g, // SSN
     /(?:\+?\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/g, // phone

@@ -7,7 +7,6 @@ import { Button } from "../Button/Button";
 import { Input, type InputProps } from "../Input/Input";
 import clsx from "clsx";
 
-
 const EyeIconToggle = ({ visible, onToggle }: { visible: boolean; onToggle: () => void }) => (
     <Button
         type="button"
@@ -15,24 +14,18 @@ const EyeIconToggle = ({ visible, onToggle }: { visible: boolean; onToggle: () =
         onClick={onToggle}
         aria-label={visible ? "Hide password" : "Show password"}
         aria-pressed={visible}
-        className="input-view-toggle"
-    >
+        className="input-view-toggle">
         {visible ? <ImEye size={16} /> : <ImEyeBlocked size={16} />}
     </Button>
 );
 
-export type InputPasswordProps = React.ComponentProps<"input"> & {
-} & Omit<InputProps, "type" | "endAdornment"> & {
-    type?: Extract<TextInputType, "password">;
-};
+export type InputPasswordProps = React.ComponentProps<"input"> & {} & Omit<InputProps, "type" | "endAdornment"> & {
+        type?: Extract<TextInputType, "password">;
+    };
 /**
  * InputPassword implements Input but includes specialized handling for show/hide toggle of password to show plain text.
  */
-export const InputPassword: React.FC<InputPasswordProps> = ({
-    type = "password",
-    className,
-    ...props
-}) => {
+export const InputPassword: React.FC<InputPasswordProps> = ({ type = "password", className, ...props }) => {
     const [visible, setVisible] = useState(false);
     const resolvedType = visible ? "text" : type;
 

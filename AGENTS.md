@@ -2,6 +2,11 @@
 
 This document explains how code-generation agents should use this library safely and correctly.
 
+This file (and `skills/craftsman-*`) is for *consuming* `@stamcat/craftsman` from an external app. If
+you are instead contributing to/authoring Craftsman's own source (`src/components/`, `src/styles/`),
+use the library-internal rules under [.github/skills/](.github/skills/) instead: `component-architecture`,
+`styling`, `code-comments`, and `linting-and-static-analysis`.
+
 Full guidance has been split out for progressive loading:
 
 - **Global guidelines** (exports, hard rules, code block rendering, style utilities, theme authoring, `isEmpty`, code gen patterns, fallback strategy): see the [craftsman-component-usage skill](skills/craftsman-component-usage/SKILL.md).
@@ -20,10 +25,12 @@ import { Bubble } from "@stamcat/craftsman/Bubble";
 import { Button } from "@stamcat/craftsman/Button";
 import { Calendar } from "@stamcat/craftsman/Calendar";
 import { Combobox } from "@stamcat/craftsman/Combobox";
+import { ContextMenu } from "@stamcat/craftsman/ContextMenu";
 import { Carousel } from "@stamcat/craftsman/Carousel";
 import { Checkbox } from "@stamcat/craftsman/Checkbox";
 import { DatePicker } from "@stamcat/craftsman/DatePicker";
 import { DateRangePicker } from "@stamcat/craftsman/DateRangePicker";
+import { Drawer } from "@stamcat/craftsman/Drawer";
 import { Input } from "@stamcat/craftsman/Input";
 import { InputNumber } from "@stamcat/craftsman/InputNumber";
 import { InputPassword } from "@stamcat/craftsman/InputPassword";
@@ -91,5 +98,15 @@ See the `craftsman-style-utilities` skill's "Cascade Layers and `ThemeProvider`'
 3. Do not import storybook files from consuming applications. Style utilities are fine to import, but only via their published subpaths (`@stamcat/craftsman/styles/utilities/functions`, `/mixins`, `/placeholders`) — never via a `/src/...` path.
 4. Prefer standard React props first; use custom props only when required.
 5. Prefer individual component imports (`@stamcat/craftsman/Button`) over the root barrel import (`@stamcat/craftsman`) to improve tree shaking and keep consuming app bundles small.
+6. Lint rules are not optional. Read and respect them when writing or editing code in this repository — see "Linting" below.
+
+## Linting
+
+Full linting/static-analysis guidance (the real `eslint.config.js` gate vs. SonarLint editor-only
+diagnostics, readonly-props and `role="dialog"` conventions, and exactly where `NOSONAR`/
+`eslint-disable-next-line` comments must be placed to work) now lives in the
+[linting-and-static-analysis skill](.github/skills/linting-and-static-analysis/SKILL.md) — read it
+before writing or editing any `.ts`/`.tsx` file in this repository, and run `npm run lint`,
+`npm run type-check`, and `get_errors` on the changed file before considering a change done.
 
 

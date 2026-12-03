@@ -25,13 +25,7 @@ const BasicCalendar = () => {
 
 const RangeCalendar = () => {
     const [range, setRange] = useState<[Date, Date] | null>(null);
-    return (
-        <Calendar
-            selectRange
-            value={range}
-            onChange={(value) => setRange(value as [Date, Date])}
-        />
-    );
+    return <Calendar selectRange value={range} onChange={(value) => setRange(value as [Date, Date])} />;
 };
 
 export const Basic: Story = {

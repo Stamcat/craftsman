@@ -70,7 +70,7 @@ const meta: Meta<typeof Button> = {
         styles: {
             control: false,
         },
-    }
+    },
 };
 
 export default meta;
@@ -107,18 +107,20 @@ export const WithIcon: Story = {
     parameters: {
         docs: {
             description: {
-                story: "We don't need to do any special integration here. If you want to show a loading state, just include your icon as your button's child content."
-            }
-        }
+                story: "We don't need to do any special integration here. If you want to show a loading state, just include your icon as your button's child content.",
+            },
+        },
     },
     render: () => (
         <>
             <div style={wrapperStyle}>
                 <Button variant="primary">
-                    <GiFlatbed size={30} /><span>&nbsp; Truck</span>
+                    <GiFlatbed size={30} />
+                    <span>&nbsp; Truck</span>
                 </Button>
                 <Button>
-                    <span>Bike &nbsp;</span><GrBike size={24} />
+                    <span>Bike &nbsp;</span>
+                    <GrBike size={24} />
                 </Button>
             </div>
             <div style={wrapperStyle}>
@@ -129,84 +131,99 @@ export const WithIcon: Story = {
             </div>
         </>
     ),
-
 };
 export const MultipleSizes: Story = {
     parameters: {
         docs: {
             description: {
-                story: "This shows that you can have multiple button sizes on the same layout without affecting each other."
-            }
-        }
+                story: "This shows that you can have multiple button sizes on the same layout without affecting each other.",
+            },
+        },
     },
     render: () => (
         <>
             <div style={wrapperStyle}>
                 <Button variant="primary">
-                    <GiFlatbed /><span>&nbsp; Truck</span>
+                    <GiFlatbed />
+                    <span>&nbsp; Truck</span>
                 </Button>
                 <Button variant="primary" size={2}>
-                    <span>Bike &nbsp;</span><GrBike />
+                    <span>Bike &nbsp;</span>
+                    <GrBike />
                 </Button>
                 <Button variant="primary">
-                    <GiFlatbed /><span>&nbsp; Truck</span>
+                    <GiFlatbed />
+                    <span>&nbsp; Truck</span>
                 </Button>
                 <Button variant="primary" size={0.5}>
-                    <ImRocket />&nbsp;<span>Rocket</span>
+                    <ImRocket />
+                    &nbsp;<span>Rocket</span>
                 </Button>
                 <Button variant="primary">
-                    <GiFlatbed /><span>&nbsp; Truck</span>
+                    <GiFlatbed />
+                    <span>&nbsp; Truck</span>
                 </Button>
             </div>
-
         </>
     ),
-
 };
 export const AllVariants: Story = {
     parameters: {
         docs: {
             description: {
-                story: "This shows that you can have multiple button sizes on the same layout without affecting each other."
-            }
-        }
+                story: "This shows that you can have multiple button sizes on the same layout without affecting each other.",
+            },
+        },
     },
     render: () => (
         <>
             <div style={wrapperStyle}>
                 <Button variant="primary">
-                    <GiFlatbed /><span>&nbsp; Truck</span>
+                    <GiFlatbed />
+                    <span>&nbsp; Truck</span>
                 </Button>
                 <Button variant="secondary" size={2}>
-                    <span>Bike &nbsp;</span><GrBike />
+                    <span>Bike &nbsp;</span>
+                    <GrBike />
                 </Button>
                 <Button variant="default">
-                    <GiFlatbed /><span>&nbsp; Truck</span>
+                    <GiFlatbed />
+                    <span>&nbsp; Truck</span>
                 </Button>
                 <Button variant="text" size={0.5}>
-                    <ImRocket />&nbsp;<span>Rocket</span>
+                    <ImRocket />
+                    &nbsp;<span>Rocket</span>
                 </Button>
                 <button>
-                    <GiFlatbed /><span>&nbsp; Truck</span>
+                    <GiFlatbed />
+                    <span>&nbsp; Truck</span>
                 </button>
             </div>
-
         </>
     ),
-
 };
 export const Mini: Story = {
     args: {
-        children: <><GiDiceSixFacesFive />&nbsp; Let's Roll!</>,
+        children: (
+            <>
+                <GiDiceSixFacesFive />
+                &nbsp; Let's Roll!
+            </>
+        ),
         variant: "primary",
-        size: 0.5
+        size: 0.5,
     },
 };
 export const XL: Story = {
     args: {
-        children: <><GiBatLeth />&nbsp; Qa'Plah!</>,
+        children: (
+            <>
+                <GiBatLeth />
+                &nbsp; Qa'Plah!
+            </>
+        ),
         variant: "primary",
-        size: 2.875
+        size: 2.875,
     },
 };
 
@@ -216,14 +233,14 @@ export const Disabled: Story = {
         docs: {
             description: {
                 story: "Passing disabled PARAMETER will fully disable functionality. However, if you want it to look disabled but still have some click event, you can give it a disabled className and only apply the disabled styles",
-            }
-        }
+            },
+        },
     },
     args: {
         children: "Disabled but Still Clickable",
         disabled: false,
         className: "disabled",
-        onClick: () => alert("Disabled button Clicked")
+        onClick: () => alert("Disabled button Clicked"),
     },
 };
 export const FullyDisabled: Story = {
@@ -248,9 +265,9 @@ export const Loading: Story = {
     parameters: {
         docs: {
             description: {
-                story: "We don't need to do any special integration here. If you want to show a loading state, just use <Loader> as your button's child content."
-            }
-        }
+                story: "We don't need to do any special integration here. If you want to show a loading state, just use <Loader> as your button's child content.",
+            },
+        },
     },
 
     args: {

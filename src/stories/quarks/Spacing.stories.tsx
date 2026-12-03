@@ -10,12 +10,34 @@ type SpacingProps = {
     multiplier?: number;
     unit?: WidthUnit;
 };
-const thStyle: React.CSSProperties = { textAlign: "left", padding: "4px 8px", borderBottom: "1px solid #e5e7eb", fontSize: "13px" };
+const thStyle: React.CSSProperties = {
+    textAlign: "left",
+    padding: "4px 8px",
+    borderBottom: "1px solid #e5e7eb",
+    fontSize: "13px",
+};
 const tdStyle: React.CSSProperties = { padding: "4px 8px", fontSize: "13px" };
-const sectionStyle: React.CSSProperties = { border: "1px solid #d1d5db", borderRadius: "8px", padding: width("gutter", 0.5), display: "grid", gap: width("gutter", 0.5) };
+const sectionStyle: React.CSSProperties = {
+    border: "1px solid #d1d5db",
+    borderRadius: "8px",
+    padding: width("gutter", 0.5),
+    display: "grid",
+    gap: width("gutter", 0.5),
+};
 
 type BreakpointKey = keyof typeof media;
-const breakpointKeys = ["tablet", "tabletMax", "tabletOnly", "desktop", "desktopMax", "desktopOnly", "extDesktop", "mobileMax", "mobileOnly", "mobileTablet"] as BreakpointKey[];
+const breakpointKeys = [
+    "tablet",
+    "tabletMax",
+    "tabletOnly",
+    "desktop",
+    "desktopMax",
+    "desktopOnly",
+    "extDesktop",
+    "mobileMax",
+    "mobileOnly",
+    "mobileTablet",
+] as BreakpointKey[];
 
 const Example = ({ type, multiplier, unit }: SpacingProps) => (
     <div
@@ -28,10 +50,15 @@ const Example = ({ type, multiplier, unit }: SpacingProps) => (
     />
 );
 
-
 const Spacing = ({ type, multiplier, unit }: SpacingProps) => {
-    const tsArgParts = [type, multiplier === undefined ? undefined : `${multiplier}`, unit === undefined ? undefined : `"${unit}"`].filter((part) => part !== undefined);
-    const scssArgParts = [type, multiplier === undefined ? undefined : `${multiplier}`, unit].filter((part) => part !== undefined);
+    const tsArgParts = [
+        type,
+        multiplier === undefined ? undefined : `${multiplier}`,
+        unit === undefined ? undefined : `"${unit}"`,
+    ].filter((part) => part !== undefined);
+    const scssArgParts = [type, multiplier === undefined ? undefined : `${multiplier}`, unit].filter(
+        (part) => part !== undefined,
+    );
     const tsArgs = tsArgParts.join(", ");
     const scssArgs = scssArgParts.join(", ");
 
@@ -40,25 +67,34 @@ const Spacing = ({ type, multiplier, unit }: SpacingProps) => {
             <code>
                 <pre>
                     // CSS-in-JS Using TS Width Utility <br />
-                    {"const Container = styled.div`"}<br />
-                    {`     gap: \${width(${tsArgs})};`}<br />
-                    {"`;"}<br /><br />
-                    // Using SCSS width function<br />
-                    {".container {"}<br />
-                    {`     gap: #{u.width(${scssArgs})};`}<br />
-                    {"}"}<br /><br />
-
+                    {"const Container = styled.div`"}
+                    <br />
+                    {`     gap: \${width(${tsArgs})};`}
+                    <br />
+                    {"`;"}
+                    <br />
+                    <br />
+                    // Using SCSS width function
+                    <br />
+                    {".container {"}
+                    <br />
+                    {`     gap: #{u.width(${scssArgs})};`}
+                    <br />
+                    {"}"}
+                    <br />
+                    <br />
                     // Using CSS <br />
-                    {".container {"}<br />
+                    {".container {"}
+                    <br />
                     {`     gap: ${width(type, multiplier, unit)};`} <br />
-                    {"}"}<br /><br />
+                    {"}"}
+                    <br />
+                    <br />
                 </pre>
-
             </code>
             <Example type={type} multiplier={multiplier} unit={unit} />
         </>
-    )
-
+    );
 };
 
 const meta: Meta<typeof Spacing> = {
@@ -77,7 +113,7 @@ const meta: Meta<typeof Spacing> = {
             // description: "Native button type attribute",
         },
         multiplier: {
-            control: "number"
+            control: "number",
         },
         unit: {
             control: "select",
@@ -88,12 +124,20 @@ const meta: Meta<typeof Spacing> = {
         layout: "padded",
         docs: {
             description: {
-                component: "Craftsman comes out of the box with spacing declarations that have been time-tested over decades of building enterprise-grade applications. We offer CSS variables (prefixed with --w-), SASS Mixins AND Typescript utilities to make your implementation code easy to use.<br /><br /> As you can see in the example, CSS is very doable, but the Typescript utility makes implementation very simple.",
+                component:
+                    "Craftsman comes out of the box with spacing declarations that have been time-tested over decades of building enterprise-grade applications. We offer CSS variables (prefixed with --w-), SASS Mixins AND Typescript utilities to make your implementation code easy to use.<br /><br /> As you can see in the example, CSS is very doable, but the Typescript utility makes implementation very simple.",
             },
             source: {
-                transform: (_src: string, context: { args?: { type?: LayoutWidthsType; multiplier?: number; unit?: WidthUnit } }) => {
+                transform: (
+                    _src: string,
+                    context: { args?: { type?: LayoutWidthsType; multiplier?: number; unit?: WidthUnit } },
+                ) => {
                     const { type = "gutter", multiplier, unit } = context.args ?? {};
-                    const argParts = [`"${type}"`, multiplier === undefined ? undefined : `${multiplier}`, unit === undefined ? undefined : `"${unit}"`].filter((part) => part !== undefined);
+                    const argParts = [
+                        `"${type}"`,
+                        multiplier === undefined ? undefined : `${multiplier}`,
+                        unit === undefined ? undefined : `"${unit}"`,
+                    ].filter((part) => part !== undefined);
                     const args = argParts.join(", ");
                     return `import { width } from "${PACKAGE_NAME}/styles";
 
@@ -170,7 +214,10 @@ const query = media.tablet;
         const examples: Array<{ call: string; result: string }> = [
             { call: `breakpoint("tablet", "display: block;")`, result: breakpoint("tablet", "display: block;") },
             { call: `breakpoint("desktop", "font-size: 18px;")`, result: breakpoint("desktop", "font-size: 18px;") },
-            { call: `breakpoint("mobileMax", "flex-direction: column;")`, result: breakpoint("mobileMax", "flex-direction: column;") },
+            {
+                call: `breakpoint("mobileMax", "flex-direction: column;")`,
+                result: breakpoint("mobileMax", "flex-direction: column;"),
+            },
             { call: `breakpoint("tabletOnly", "padding: 24px;")`, result: breakpoint("tabletOnly", "padding: 24px;") },
         ];
 
@@ -191,10 +238,12 @@ ${breakpoint("desktop", `.${liveExampleClass} { background-color: ${color("green
         return (
             <section style={sectionStyle}>
                 <h3>breakpoint(bp) — TypeScript &amp; Sass</h3>
-                <code><pre>{`import { breakpoint, media } from "${PACKAGE_NAME}/styles";
+                <code>
+                    <pre>{`import { breakpoint, media } from "${PACKAGE_NAME}/styles";
 
 const rule = breakpoint("desktop", "font-size: 18px;");
-// => "@media (min-width: 1040px) { font-size: 18px; }"`}</pre></code>
+// => "@media (min-width: 1040px) { font-size: 18px; }"`}</pre>
+                </code>
                 <h4 style={{ margin: 0 }}>Live example</h4>
                 <style>{liveExampleStyles}</style>
                 <div className={liveExampleClass}>
@@ -211,8 +260,12 @@ const rule = breakpoint("desktop", "font-size: 18px;");
                     <tbody>
                         {examples.map(({ call, result }) => (
                             <tr key={call}>
-                                <td style={tdStyle}><code>{call}</code></td>
-                                <td style={tdStyle}><code>{result}</code></td>
+                                <td style={tdStyle}>
+                                    <code>{call}</code>
+                                </td>
+                                <td style={tdStyle}>
+                                    <code>{result}</code>
+                                </td>
                             </tr>
                         ))}
                     </tbody>
@@ -228,8 +281,12 @@ const rule = breakpoint("desktop", "font-size: 18px;");
                     <tbody>
                         {breakpointKeys.map((key) => (
                             <tr key={key}>
-                                <td style={tdStyle}><code>{key}</code></td>
-                                <td style={tdStyle}><code>@media {media[key]}</code></td>
+                                <td style={tdStyle}>
+                                    <code>{key}</code>
+                                </td>
+                                <td style={tdStyle}>
+                                    <code>@media {media[key]}</code>
+                                </td>
                             </tr>
                         ))}
                     </tbody>
@@ -238,4 +295,3 @@ const rule = breakpoint("desktop", "font-size: 18px;");
         );
     },
 };
-

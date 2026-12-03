@@ -63,8 +63,8 @@ export const WithErrorMessage: Story = {
 };
 export const FullWidth: Story = {
     args: {
-        inputStyle: { width: "100%" }
-    }
+        inputStyle: { width: "100%" },
+    },
 };
 
 export const CustomWidth: Story = {
@@ -75,7 +75,7 @@ export const CustomWidth: Story = {
     parameters: {
         docs: {
             description: {
-                story: "The `width` prop accepts any CSS length (`\"50%\"`, `\"320px\"`, `\"20rem\"`) and sets it via the `--input-width` CSS variable, so it's inherited by the field without needing `inputStyle`.",
+                story: 'The `width` prop accepts any CSS length (`"50%"`, `"320px"`, `"20rem"`) and sets it via the `--input-width` CSS variable, so it\'s inherited by the field without needing `inputStyle`.',
             },
         },
     },

@@ -40,8 +40,7 @@ export const Avatar: React.FC<AvatarProps> = (props) => {
             className={clsx("avatar", `avatar--${shape}`, className)}
             style={{ ...sizeStyle, ...style }}
             aria-label={hasLabel ? alt : undefined}
-            {...rest}
-        >
+            {...rest}>
             {showImage ? (
                 <span className="avatar-content">
                     <img

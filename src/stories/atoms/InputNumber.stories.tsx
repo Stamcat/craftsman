@@ -3,11 +3,10 @@ import { useState } from "react";
 import { InputNumber } from "../../components/InputNumber/InputNumber";
 import { zLabelPosition, zTextInputType } from "../../utilities/types";
 
-
 const meta: Meta<typeof InputNumber> = {
     title: "Atoms/Input/InputNumber",
-	component: InputNumber,
-	tags: ["autodocs"],
+    component: InputNumber,
+    tags: ["autodocs"],
     parameters: {
         layout: "padded",
         design: {
@@ -15,17 +14,17 @@ const meta: Meta<typeof InputNumber> = {
             url: "https://www.figma.com/design/2PzMyf40EctUIlY8UyN4Ue/Craftsman-Design-System?node-id=73-6",
         },
     },
-	args: {
-		type: "number",
+    args: {
+        type: "number",
         id: "testInput",
-		placeholder: "0",
+        placeholder: "0",
         label: "Cats Pet Today",
         labelPosition: "top",
         required: false,
         min: 0,
         max: 12,
         step: 1,
-	},
+    },
     argTypes: {
         type: {
             control: "select",
@@ -54,22 +53,14 @@ export const Default: Story = {};
 const ControlledInputNumber = (args: Story["args"]) => {
     const [value, setValue] = useState(0);
 
-    return (
-        <InputNumber
-            {...args}
-            value={value}
-            onChange={(e) => setValue(Number(e.currentTarget.value))}
-        />
-    );
+    return <InputNumber {...args} value={value} onChange={(e) => setValue(Number(e.currentTarget.value))} />;
 };
 export const FullWidth: Story = {
     args: {
-        inputStyle: { width: "100%" }
-    }
+        inputStyle: { width: "100%" },
+    },
 };
-
 
 export const Controlled: Story = {
     render: (args) => <ControlledInputNumber {...args} />,
 };
-

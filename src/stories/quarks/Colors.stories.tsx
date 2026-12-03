@@ -44,7 +44,7 @@ const copyToClipboard = (e: React.MouseEvent<HTMLButtonElement>) => {
         navigator.clipboard.writeText(e.currentTarget.value);
         toast(`"${e.currentTarget.value}" copied to clipboard!`);
     }
-}
+};
 const Swatch = ({ name, value }: { name: string; value: string }) => {
     return (
         <div style={cardStyle}>
@@ -55,23 +55,19 @@ const Swatch = ({ name, value }: { name: string; value: string }) => {
                         variant="text"
                         onClick={copyToClipboard}
                         value={name}
-                        aria-label={`Copy token name ${name}`}
-                    >
-                        <strong><small>{name}</small></strong>
+                        aria-label={`Copy token name ${name}`}>
+                        <strong>
+                            <small>{name}</small>
+                        </strong>
                     </Button>
                 </p>
-                <Button
-                    variant="text"
-                    value={value}
-                    onClick={copyToClipboard}
-                    aria-label={`Copy token value ${value}`}
-                >
+                <Button variant="text" value={value} onClick={copyToClipboard} aria-label={`Copy token value ${value}`}>
                     <small>{value}</small>
                 </Button>
             </footer>
         </div>
     );
-}
+};
 type StoryArgs = {
     variable: ColorKey;
     alpha: number;
@@ -104,9 +100,10 @@ const meta: Meta<StoryArgs> = {
         layout: "padded",
         docs: {
             description: {
-                component: "The color utility is very powerful because unlike CSS variables, it brings type safety to the entire color palette. When using standard hex colors, it will return a css variable (for ease of theming). Color also includes an rgba conversion utility that allows you to easily convert a typesafe color to RGBA and then tune its opacity.",
+                component:
+                    "The color utility is very powerful because unlike CSS variables, it brings type safety to the entire color palette. When using standard hex colors, it will return a css variable (for ease of theming). Color also includes an rgba conversion utility that allows you to easily convert a typesafe color to RGBA and then tune its opacity.",
             },
-        }
+        },
     },
 };
 
@@ -165,24 +162,54 @@ Use this instead of hard-coding hex values so themes can override via \`--name\`
                 <table style={{ borderCollapse: "collapse", width: "100%", fontSize: "13px" }}>
                     <thead>
                         <tr>
-                            <th style={{ textAlign: "left", padding: "4px 8px", borderBottom: "1px solid #e5e7eb" }}>Call</th>
-                            <th style={{ textAlign: "left", padding: "4px 8px", borderBottom: "1px solid #e5e7eb" }}>Output</th>
-                            <th style={{ textAlign: "left", padding: "4px 8px", borderBottom: "1px solid #e5e7eb" }}>Preview</th>
+                            <th style={{ textAlign: "left", padding: "4px 8px", borderBottom: "1px solid #e5e7eb" }}>
+                                Call
+                            </th>
+                            <th style={{ textAlign: "left", padding: "4px 8px", borderBottom: "1px solid #e5e7eb" }}>
+                                Output
+                            </th>
+                            <th style={{ textAlign: "left", padding: "4px 8px", borderBottom: "1px solid #e5e7eb" }}>
+                                Preview
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td style={{ padding: "4px 8px" }}><code>{`#{u.color(${variable})}`}</code></td>
-                            <td style={{ padding: "4px 8px" }}><code>{hexResult}</code></td>
                             <td style={{ padding: "4px 8px" }}>
-                                <div style={{ width: 32, height: 32, borderRadius: 4, border: "1px solid #e5e7eb", background: hexResult }} />
+                                <code>{`#{u.color(${variable})}`}</code>
+                            </td>
+                            <td style={{ padding: "4px 8px" }}>
+                                <code>{hexResult}</code>
+                            </td>
+                            <td style={{ padding: "4px 8px" }}>
+                                <div
+                                    style={{
+                                        width: 32,
+                                        height: 32,
+                                        borderRadius: 4,
+                                        border: "1px solid #e5e7eb",
+                                        background: hexResult,
+                                    }}
+                                />
                             </td>
                         </tr>
                         <tr>
-                            <td style={{ padding: "4px 8px" }}><code>{`#{u.color(${variable}, rgba, ${alpha})}`}</code></td>
-                            <td style={{ padding: "4px 8px" }}><code>{rgbaResult}</code></td>
                             <td style={{ padding: "4px 8px" }}>
-                                <div style={{ width: 32, height: 32, borderRadius: 4, border: "1px solid #e5e7eb", background: rgbaResult }} />
+                                <code>{`#{u.color(${variable}, rgba, ${alpha})}`}</code>
+                            </td>
+                            <td style={{ padding: "4px 8px" }}>
+                                <code>{rgbaResult}</code>
+                            </td>
+                            <td style={{ padding: "4px 8px" }}>
+                                <div
+                                    style={{
+                                        width: 32,
+                                        height: 32,
+                                        borderRadius: 4,
+                                        border: "1px solid #e5e7eb",
+                                        background: rgbaResult,
+                                    }}
+                                />
                             </td>
                         </tr>
                     </tbody>
@@ -196,7 +223,7 @@ export const ColorFunction: Story = {
     parameters: {
         docs: {
             description: {
-                story: "color() is a typesafe utility that you can use for inline css-in-js solutions to automatically author color values."
+                story: "color() is a typesafe utility that you can use for inline css-in-js solutions to automatically author color values.",
             },
             source: {
                 transform: (_src: string, context: { args?: Partial<StoryArgs> }) => {
@@ -227,14 +254,22 @@ const style = {
         return (
             <section style={utilityCardStyle}>
                 <h3>color(name, type, alpha)</h3>
-                <code><pre>{`color("${variable}"${mode === "rgba" ? `, ${mode}` : ""}${mode === "rgba" ? `, ${alpha}` : ""}) => ${result}`}</pre></code>
+                <code>
+                    <pre>
+                        {(() => {
+                            const typeArg = mode === "rgba" ? `, ${mode}` : "";
+                            const alphaArg = mode === "rgba" ? `, ${alpha}` : "";
+                            return `color("${variable}"${typeArg}${alphaArg}) => ${result}`;
+                        })()}
+                    </pre>
+                </code>
                 <div style={{ height: "56px", borderRadius: "6px", border: "1px solid #e5e7eb", background: result }} />
             </section>
         );
     },
 };
 
-export const hexToRgbaFunction: Story = {
+export const HexToRgbaFunction: Story = {
     name: "TS - hexToRgba()",
     args: {
         variable: "purple500",
@@ -273,7 +308,9 @@ const style = {
         return (
             <section style={utilityCardStyle}>
                 <h3>hexToRgba(hex, alpha)</h3>
-                <code><pre>{`hexToRgba(colors.${variable}, ${alpha}) => ${result}`}</pre></code>
+                <code>
+                    <pre>{`hexToRgba(colors.${variable}, ${alpha}) => ${result}`}</pre>
+                </code>
                 <div style={{ height: "56px", borderRadius: "6px", border: "1px solid #e5e7eb", background: result }} />
             </section>
         );
@@ -282,19 +319,22 @@ const style = {
 
 export const Palette: Story = {
     render: () => {
-        const grouped = Object.entries(colors).reduce<Array<{ key: string; items: Array<[string, string]> }>>((acc, entry, index, list) => {
-            const [name] = entry;
-            const currentPrefix = name.slice(0, 3);
-            const previousPrefix = index > 0 ? list[index - 1][0].slice(0, 3) : null;
+        const grouped = Object.entries(colors).reduce<Array<{ key: string; items: Array<[string, string]> }>>(
+            (acc, entry, index, list) => {
+                const [name] = entry;
+                const currentPrefix = name.slice(0, 3);
+                const previousPrefix = index > 0 ? list[index - 1][0].slice(0, 3) : null;
 
-            if (index === 0 || currentPrefix !== previousPrefix) {
-                acc.push({ key: currentPrefix, items: [entry] });
+                if (index === 0 || currentPrefix !== previousPrefix) {
+                    acc.push({ key: currentPrefix, items: [entry] });
+                    return acc;
+                }
+
+                acc[acc.length - 1].items.push(entry);
                 return acc;
-            }
-
-            acc[acc.length - 1].items.push(entry);
-            return acc;
-        }, []);
+            },
+            [],
+        );
 
         return (
             <div style={pageStyle}>
@@ -312,4 +352,3 @@ export const Palette: Story = {
         );
     },
 };
-

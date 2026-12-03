@@ -45,7 +45,13 @@ export const Bubble: React.FC<BubbleProps> = (props) => {
         ...rest
     } = props;
     const Tag = as;
-    const interactiveProps = as === "a" ? { href, onClick } : as === "button" ? { type: "button" as const, onClick } : {};
+    let interactiveProps: { href?: string; onClick?: typeof onClick; type?: "button" } = {};
+
+    if (as === "a") {
+        interactiveProps = { href, onClick };
+    } else if (as === "button") {
+        interactiveProps = { type: "button", onClick };
+    }
 
     return (
         <div className={clsx("bubble-row", `bubble-row--${align}`, className)} style={style}>
@@ -59,8 +65,7 @@ export const Bubble: React.FC<BubbleProps> = (props) => {
                             "bubble-reactions",
                             `bubble-reactions--${reactionsSide}`,
                             `bubble-reactions--${reactionsAlign}`,
-                        )}
-                    >
+                        )}>
                         {reactions}
                     </div>
                 )}

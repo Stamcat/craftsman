@@ -13,13 +13,7 @@ export type ToggleProps = Omit<InputProps, "type" | "preAdornment" | "endAdornme
  * This is literally just a checkbox with some styles.
  * It really can be that simple.
  */
-export const Toggle: React.FC<ToggleProps> = ({
-    labelPosition = "right",
-    className,
-    style,
-    width = 40,
-    ...props
-}) => {
+export const Toggle: React.FC<ToggleProps> = ({ labelPosition = "right", className, style, width = 40, ...props }) => {
     return (
         <Input
             type="checkbox"

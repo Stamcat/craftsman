@@ -19,6 +19,7 @@ import { Bubble } from "@stamcat/craftsman/Bubble";
 import { Button } from "@stamcat/craftsman/Button";
 import { Calendar } from "@stamcat/craftsman/Calendar";
 import { Combobox } from "@stamcat/craftsman/Combobox";
+import { ContextMenu } from "@stamcat/craftsman/ContextMenu";
 import { Carousel } from "@stamcat/craftsman/Carousel";
 import { Checkbox } from "@stamcat/craftsman/Checkbox";
 import { DatePicker } from "@stamcat/craftsman/DatePicker";
@@ -102,6 +103,7 @@ Each entry links to the `AGENTS.md` co-located with that component's source for 
 | Button | [../../src/components/Button/AGENTS.md](../../src/components/Button/AGENTS.md) |
 | Calendar | [../../src/components/Calendar/AGENTS.md](../../src/components/Calendar/AGENTS.md) |
 | Combobox | [../../src/components/Combobox/AGENTS.md](../../src/components/Combobox/AGENTS.md) |
+| ContextMenu | [../../src/components/ContextMenu/AGENTS.md](../../src/components/ContextMenu/AGENTS.md) |
 | Input | [../../src/components/Input/AGENTS.md](../../src/components/Input/AGENTS.md) |
 | InputPassword | [../../src/components/InputPassword/AGENTS.md](../../src/components/InputPassword/AGENTS.md) |
 | Checkbox | [../../src/components/Checkbox/AGENTS.md](../../src/components/Checkbox/AGENTS.md) |

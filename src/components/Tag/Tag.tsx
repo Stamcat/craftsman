@@ -56,8 +56,7 @@ export const Tag: React.FC<TagProps> = (props) => {
                 className={clsx("tag", `tag--${variant}`, "tag--add", className)}
                 style={resolvedStyle}
                 onClick={onAdd}
-                disabled={disabled}
-            >
+                disabled={disabled}>
                 <span className="tag-icon" aria-hidden="true">
                     {icon ?? <IoAddOutline />}
                 </span>
@@ -70,8 +69,7 @@ export const Tag: React.FC<TagProps> = (props) => {
         <span
             className={clsx("tag", `tag--${variant}`, disabled && "tag--disabled", className)}
             style={resolvedStyle}
-            {...rest}
-        >
+            {...rest}>
             {!isEmpty(icon) && (
                 <span className="tag-icon" aria-hidden="true">
                     {icon}
@@ -84,8 +82,7 @@ export const Tag: React.FC<TagProps> = (props) => {
                     className="tag-remove"
                     onClick={onRemove}
                     disabled={disabled}
-                    aria-label={resolvedRemoveLabel}
-                >
+                    aria-label={resolvedRemoveLabel}>
                     <IoCloseOutline />
                 </button>
             )}

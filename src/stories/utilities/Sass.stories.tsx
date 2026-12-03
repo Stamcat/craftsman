@@ -77,8 +77,8 @@ All values are unitless numbers (px implied). Breakpoint variables are required 
         <section style={sectionStyle}>
             <h3>Config variables</h3>
             <p style={{ fontSize: "14px", margin: 0 }}>
-                Override any variable by forwarding <code>@use ... with (...)</code> before other craftsman imports.
-                The table below lists every variable and its default value.
+                Override any variable by forwarding <code>@use ... with (...)</code> before other craftsman imports. The
+                table below lists every variable and its default value.
             </p>
             <table style={{ borderCollapse: "collapse", width: "100%", fontSize: "13px" }}>
                 <thead>
@@ -93,7 +93,11 @@ All values are unitless numbers (px implied). Breakpoint variables are required 
                         ["$w-text", "14", "Base text size in px"],
                         ["$w-gutter", "16", "Base gutter / spacing unit in px"],
                         ["$w-column", "60", "Single column width in px"],
-                        ["$root-font-size", "16", "Assumed root <html> font-size in px, used by width()'s rem/em unit conversion"],
+                        [
+                            "$root-font-size",
+                            "16",
+                            "Assumed root <html> font-size in px, used by width()'s rem/em unit conversion",
+                        ],
                         ["$bp-mobileMax", "659.99999", "Max-width for mobile breakpoint"],
                         ["$bp-tablet", "660", "Min-width for tablet breakpoint"],
                         ["$bp-tabletMax", "1039.99999", "Max-width for tablet breakpoint"],
@@ -102,8 +106,12 @@ All values are unitless numbers (px implied). Breakpoint variables are required 
                         ["$bp-extDesktop", "1320", "Min-width for extended desktop breakpoint"],
                     ].map(([variable, defaultVal, description]) => (
                         <tr key={variable}>
-                            <td style={tdStyle}><code>{variable}</code></td>
-                            <td style={tdStyle}><code>{defaultVal}</code></td>
+                            <td style={tdStyle}>
+                                <code>{variable}</code>
+                            </td>
+                            <td style={tdStyle}>
+                                <code>{defaultVal}</code>
+                            </td>
                             <td style={tdStyle}>{description}</td>
                         </tr>
                     ))}
@@ -149,17 +157,20 @@ The \`rgba\` mode uses the CSS relative color syntax. Prefer it over hard-coded 
     },
     render: () => {
         const examples: Array<{ call: string; value: string }> = [
-            { call: "color(blue500)",            value: color("blue500") },
+            { call: "color(blue500)", value: color("blue500") },
             { call: "color(blue500, rgba, 0.5)", value: color("blue500", "rgba", 0.5) },
-            { call: "color(red600)",             value: color("red600") },
+            { call: "color(red600)", value: color("red600") },
             { call: "color(red600, rgba, 0.25)", value: color("red600", "rgba", 0.25) },
-            { call: "color(green500)",           value: color("green500") },
+            { call: "color(green500)", value: color("green500") },
         ];
 
         return (
             <section style={sectionStyle}>
                 <h3>color(name, type?, alpha?)</h3>
-                <pre style={codeBlockStyle}>{`@use "${PACKAGE_NAME}/styles/utilities/functions" as u;\n\n.element {\n  color:      #{u.color(blue500)};\n  background: #{u.color(black, rgba, 0.4)};\n}`}</pre>
+                <pre
+                    style={
+                        codeBlockStyle
+                    }>{`@use "${PACKAGE_NAME}/styles/utilities/functions" as u;\n\n.element {\n  color:      #{u.color(blue500)};\n  background: #{u.color(black, rgba, 0.4)};\n}`}</pre>
                 <table style={{ borderCollapse: "collapse", width: "100%", fontSize: "13px" }}>
                     <thead>
                         <tr>
@@ -171,10 +182,22 @@ The \`rgba\` mode uses the CSS relative color syntax. Prefer it over hard-coded 
                     <tbody>
                         {examples.map(({ call, value }) => (
                             <tr key={call}>
-                                <td style={tdStyle}><code>{`#{u.${call}}`}</code></td>
-                                <td style={tdStyle}><code>{value}</code></td>
                                 <td style={tdStyle}>
-                                    <div style={{ width: 32, height: 32, borderRadius: 4, border: "1px solid #e5e7eb", background: value }} />
+                                    <code>{`#{u.${call}}`}</code>
+                                </td>
+                                <td style={tdStyle}>
+                                    <code>{value}</code>
+                                </td>
+                                <td style={tdStyle}>
+                                    <div
+                                        style={{
+                                            width: 32,
+                                            height: 32,
+                                            borderRadius: 4,
+                                            border: "1px solid #e5e7eb",
+                                            background: value,
+                                        }}
+                                    />
                                 </td>
                             </tr>
                         ))}
@@ -228,7 +251,12 @@ Valid keys: \`text\` · \`gutter\` · \`column\` · \`tablet\` · \`desktop\` ·
             { call: 'width("gutter", 2)', value: width("gutter", 2), isLayout: false, preview: "width" },
             { call: 'width("text")', value: width("text"), isLayout: false, preview: "width" },
             { call: 'width("gutter", 1, "rem")', value: width("gutter", 1, "rem"), isLayout: false, preview: "width" },
-            { call: 'width("gutter", 1, "number")', value: width("gutter", 1, "number"), isLayout: false, preview: "lineHeight" },
+            {
+                call: 'width("gutter", 1, "number")',
+                value: width("gutter", 1, "number"),
+                isLayout: false,
+                preview: "lineHeight",
+            },
             { call: 'width("column", 1)', value: width("column", 1), isLayout: true, preview: "width" },
             { call: 'width("column", 3)', value: width("column", 3), isLayout: true, preview: "width" },
         ];
@@ -236,9 +264,19 @@ Valid keys: \`text\` · \`gutter\` · \`column\` · \`tablet\` · \`desktop\` ·
         return (
             <section style={sectionStyle}>
                 <h3>width(name, multiplier?, unit?)</h3>
-                <pre style={codeBlockStyle}>{`@use "${PACKAGE_NAME}/styles/utilities/functions" as u;\n\n.card {\n  padding:     #{u.width(gutter)};\n  gap:         #{u.width(gutter, 0.5)};\n  max-width:   #{u.width(column, 4)};\n  line-height: #{u.width(gutter, 1, rem)};\n}`}</pre>
+                <pre
+                    style={
+                        codeBlockStyle
+                    }>{`@use "${PACKAGE_NAME}/styles/utilities/functions" as u;\n\n.card {\n  padding:     #{u.width(gutter)};\n  gap:         #{u.width(gutter, 0.5)};\n  max-width:   #{u.width(column, 4)};\n  line-height: #{u.width(gutter, 1, rem)};\n}`}</pre>
                 <p style={{ fontSize: "13px", margin: 0, color: "#6b7280" }}>
-                    <code>unit: &quot;number&quot;</code> resolves to a unitless value — it has no length unit (px/rem/em) attached, so it can only be used directly with CSS properties that accept plain numbers, like <code>line-height</code>. To use it as a length (e.g. <code>width</code>), multiply it by a unit yourself: <code>calc(#{"{"}u.width(gutter, 1, number){"}"} * 1px)</code>.
+                    <code>unit: &quot;number&quot;</code> resolves to a unitless value — it has no length unit
+                    (px/rem/em) attached, so it can only be used directly with CSS properties that accept plain numbers,
+                    like <code>line-height</code>. To use it as a length (e.g. <code>width</code>), multiply it by a
+                    unit yourself:{" "}
+                    <code>
+                        calc(#{"{"}u.width(gutter, 1, number){"}"} * 1px)
+                    </code>
+                    .
                 </p>
                 <table style={{ borderCollapse: "collapse", width: "100%", fontSize: "13px" }}>
                     <thead>
@@ -251,21 +289,34 @@ Valid keys: \`text\` · \`gutter\` · \`column\` · \`tablet\` · \`desktop\` ·
                     <tbody>
                         {examples.map(({ call, value, isLayout, preview }) => (
                             <tr key={call}>
-                                <td style={tdStyle}><code>{`#{u.${call}}`}</code></td>
-                                <td style={tdStyle}><code>{value}</code></td>
+                                <td style={tdStyle}>
+                                    <code>{`#{u.${call}}`}</code>
+                                </td>
+                                <td style={tdStyle}>
+                                    <code>{value}</code>
+                                </td>
                                 <td style={tdStyle}>
                                     {preview === "lineHeight" ? (
-                                        <div style={{ fontSize: "11px", lineHeight: value, maxHeight: 32, overflow: "hidden" }}>
-                                            Unitless value used as line-height — wrap in your own text to see line spacing change.
+                                        <div
+                                            style={{
+                                                fontSize: "11px",
+                                                lineHeight: value,
+                                                maxHeight: 32,
+                                                overflow: "hidden",
+                                            }}>
+                                            Unitless value used as line-height — wrap in your own text to see line
+                                            spacing change.
                                         </div>
                                     ) : (
-                                            <div style={{
+                                        <div
+                                            style={{
                                                 height: isLayout ? 20 : 12,
                                                 borderRadius: 3,
                                                 background: color(isLayout ? "purple400" : "blue400"),
                                                 width: value,
                                                 maxWidth: "100%",
-                                            }} />
+                                            }}
+                                        />
                                     )}
                                 </td>
                             </tr>
@@ -325,23 +376,26 @@ export const BreakpointMixin: Story = {
     },
     render: () => {
         const breakpoints: Array<{ key: string; query: string }> = [
-            { key: "mobile",      query: "(min-width: 0px)" },
-            { key: "mobileMax",   query: "(max-width: 659.99999px)" },
-            { key: "mobileOnly",  query: "(min-width: 0px) and (max-width: 659.99999px)" },
-            { key: "tablet",      query: "(min-width: 660px)" },
-            { key: "tabletMax",   query: "(max-width: 1039.99999px)" },
-            { key: "tabletOnly",  query: "(min-width: 660px) and (max-width: 1039.99999px)" },
-            { key: "mobileTablet",query: "(min-width: 0px) and (max-width: 1039.99999px)" },
-            { key: "desktop",     query: "(min-width: 1040px)" },
-            { key: "desktopMax",  query: "(max-width: 1319.99999px)" },
+            { key: "mobile", query: "(min-width: 0px)" },
+            { key: "mobileMax", query: "(max-width: 659.99999px)" },
+            { key: "mobileOnly", query: "(min-width: 0px) and (max-width: 659.99999px)" },
+            { key: "tablet", query: "(min-width: 660px)" },
+            { key: "tabletMax", query: "(max-width: 1039.99999px)" },
+            { key: "tabletOnly", query: "(min-width: 660px) and (max-width: 1039.99999px)" },
+            { key: "mobileTablet", query: "(min-width: 0px) and (max-width: 1039.99999px)" },
+            { key: "desktop", query: "(min-width: 1040px)" },
+            { key: "desktopMax", query: "(max-width: 1319.99999px)" },
             { key: "desktopOnly", query: "(min-width: 1040px) and (max-width: 1319.99999px)" },
-            { key: "extDesktop",  query: "(min-width: 1320px)" },
+            { key: "extDesktop", query: "(min-width: 1320px)" },
         ];
 
         return (
             <section style={sectionStyle}>
                 <h3>@include breakpoint(key)</h3>
-                <pre style={codeBlockStyle}>{`@use "${PACKAGE_NAME}/styles/utilities/functions" as u;\n\n.sidebar {\n  display: none;\n\n  @include u.breakpoint(tablet) {\n    display: block;\n  }\n}`}</pre>
+                <pre
+                    style={
+                        codeBlockStyle
+                    }>{`@use "${PACKAGE_NAME}/styles/utilities/functions" as u;\n\n.sidebar {\n  display: none;\n\n  @include u.breakpoint(tablet) {\n    display: block;\n  }\n}`}</pre>
                 <table style={{ borderCollapse: "collapse", width: "100%", fontSize: "13px" }}>
                     <thead>
                         <tr>
@@ -352,8 +406,12 @@ export const BreakpointMixin: Story = {
                     <tbody>
                         {breakpoints.map(({ key, query }) => (
                             <tr key={key}>
-                                <td style={tdStyle}><code>{key}</code></td>
-                                <td style={tdStyle}><code>@media {query}</code></td>
+                                <td style={tdStyle}>
+                                    <code>{key}</code>
+                                </td>
+                                <td style={tdStyle}>
+                                    <code>@media {query}</code>
+                                </td>
                             </tr>
                         ))}
                     </tbody>
@@ -387,7 +445,10 @@ Unlike \`width()\`'s single fixed scale, \`scale()\` takes a scale name as its f
     render: () => (
         <section style={sectionStyle}>
             <h3>scale(scaleName, key)</h3>
-            <pre style={codeBlockStyle}>{`@use "${PACKAGE_NAME}/styles/utilities/functions" as u;\n\n.card {\n  box-shadow: #{u.scale(shadow, sm)};\n}`}</pre>
+            <pre
+                style={
+                    codeBlockStyle
+                }>{`@use "${PACKAGE_NAME}/styles/utilities/functions" as u;\n\n.card {\n  box-shadow: #{u.scale(shadow, sm)};\n}`}</pre>
             <table style={{ borderCollapse: "collapse", width: "100%", fontSize: "13px" }}>
                 <thead>
                     <tr>
@@ -397,13 +458,18 @@ Unlike \`width()\`'s single fixed scale, \`scale()\` takes a scale name as its f
                 </thead>
                 <tbody>
                     <tr>
-                        <td style={tdStyle}><code>{"#{u.scale(shadow, sm)}"}</code></td>
-                        <td style={tdStyle}><code>var(--shadow-sm)</code></td>
+                        <td style={tdStyle}>
+                            <code>{"#{u.scale(shadow, sm)}"}</code>
+                        </td>
+                        <td style={tdStyle}>
+                            <code>var(--shadow-sm)</code>
+                        </td>
                     </tr>
                 </tbody>
             </table>
             <p style={{ fontSize: "13px", margin: 0, color: "#6b7280" }}>
-                <code>shadow</code>/<code>sm</code> above are not built in — registering them is the subject of the next story.
+                <code>shadow</code>/<code>sm</code> above are not built in — registering them is the subject of the next
+                story.
             </p>
         </section>
     ),
@@ -461,13 +527,27 @@ declare module "${PACKAGE_NAME}/styles" {
                 </thead>
                 <tbody>
                     {[
-                        ["1", "Sass", "@use \u2026 with ($extra-widths: (sidebar: 280)) before any other craftsman import"],
-                        ["2", "TypeScript", "declare module \"@stamcat/craftsman/styles\" { interface CraftsmanCustomWidths { sidebar: true } }"],
-                        ["3", "Runtime", "<ThemeProvider theme={{ widths: { sidebar: 280 } }} /> sets the actual --w-sidebar value"],
+                        [
+                            "1",
+                            "Sass",
+                            "@use \u2026 with ($extra-widths: (sidebar: 280)) before any other craftsman import",
+                        ],
+                        [
+                            "2",
+                            "TypeScript",
+                            'declare module "@stamcat/craftsman/styles" { interface CraftsmanCustomWidths { sidebar: true } }',
+                        ],
+                        [
+                            "3",
+                            "Runtime",
+                            "<ThemeProvider theme={{ widths: { sidebar: 280 } }} /> sets the actual --w-sidebar value",
+                        ],
                     ].map(([step, where, what]) => (
                         <tr key={step}>
                             <td style={tdStyle}>{step}</td>
-                            <td style={tdStyle}><code>{where}</code></td>
+                            <td style={tdStyle}>
+                                <code>{where}</code>
+                            </td>
                             <td style={tdStyle}>{what}</td>
                         </tr>
                     ))}
@@ -533,13 +613,27 @@ declare module "${PACKAGE_NAME}/styles" {
                 </thead>
                 <tbody>
                     {[
-                        ["1", "Sass", "@use \u2026 with ($extra-scales: (shadow: (sm: true, md: true))) before any other craftsman import"],
-                        ["2", "TypeScript", "declare module \"@stamcat/craftsman/styles\" { interface CraftsmanScales { shadow: \"sm\" | \"md\" } }"],
-                        ["3", "Runtime", "<ThemeProvider theme={{ scales: { shadow: { sm: \"...\" } } }} /> sets the actual --shadow-sm value"],
+                        [
+                            "1",
+                            "Sass",
+                            "@use \u2026 with ($extra-scales: (shadow: (sm: true, md: true))) before any other craftsman import",
+                        ],
+                        [
+                            "2",
+                            "TypeScript",
+                            'declare module "@stamcat/craftsman/styles" { interface CraftsmanScales { shadow: "sm" | "md" } }',
+                        ],
+                        [
+                            "3",
+                            "Runtime",
+                            '<ThemeProvider theme={{ scales: { shadow: { sm: "..." } } }} /> sets the actual --shadow-sm value',
+                        ],
                     ].map(([step, where, what]) => (
                         <tr key={step}>
                             <td style={tdStyle}>{step}</td>
-                            <td style={tdStyle}><code>{where}</code></td>
+                            <td style={tdStyle}>
+                                <code>{where}</code>
+                            </td>
                             <td style={tdStyle}>{what}</td>
                         </tr>
                     ))}

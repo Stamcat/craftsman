@@ -8,10 +8,10 @@ export type TextareaProps = React.ComponentProps<"textarea"> & LabeledInput;
 /**
  * Radio Button simply implements Input, but it has some guardrails in place to maintain correct of usage of Radio button elements.
  */
-export const Textarea: React.FC<TextareaProps> = ({ 
+export const Textarea: React.FC<TextareaProps> = ({
     labelPosition = "top",
-    id, 
-    label, 
+    id,
+    label,
     error,
     required,
     className,
@@ -29,8 +29,26 @@ export const Textarea: React.FC<TextareaProps> = ({
     const inputId = id || generatedId;
 
     return (
-        <InputWrapper label={label} className={className} labelPosition={labelPosition} error={error} required={required} style={style} value={value} defaultValue={defaultValue} labelStyle={labelStyle} labelClassName={labelClassName} width={width}>
-            <textarea id={inputId} className={clsx("input", inputClassName)} value={value} defaultValue={defaultValue} style={inputStyle} {...props} />
+        <InputWrapper
+            label={label}
+            className={className}
+            labelPosition={labelPosition}
+            error={error}
+            required={required}
+            style={style}
+            value={value}
+            defaultValue={defaultValue}
+            labelStyle={labelStyle}
+            labelClassName={labelClassName}
+            width={width}>
+            <textarea
+                id={inputId}
+                className={clsx("input", inputClassName)}
+                value={value}
+                defaultValue={defaultValue}
+                style={inputStyle}
+                {...props}
+            />
         </InputWrapper>
-    )
-}
+    );
+};

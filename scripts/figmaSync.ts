@@ -1,5 +1,5 @@
 #!/usr/bin/env tsx
-/* eslint-disable no-console */
+
 import crypto from "crypto";
 import fse from "fs-extra";
 import path from "path";
@@ -48,8 +48,15 @@ function stableStringify(value: unknown): string {
         return `[${value.map(stableStringify).join(",")}]`;
     }
     if (value && typeof value === "object") {
-        const keys = Object.keys(value as Record<string, unknown>).sort();
-        return `{${keys.map((key) => `${JSON.stringify(key)}:${stableStringify((value as Record<string, unknown>)[key])}`).join(",")}}`;
+        const record = value as Record<string, unknown>;
+        const keys = Object.keys(record).sort();
+        const entries = keys.map((key) => {
+            const entryValue = stableStringify(record[key]);
+
+            return `${JSON.stringify(key)}:${entryValue}`;
+        });
+
+        return `{${entries.join(",")}}`;
     }
     return JSON.stringify(value);
 }
@@ -163,12 +170,14 @@ function printSyncPrompt() {
         .filter(Boolean);
     const scope =
         names.length > 0 ? `only the following component(s): ${names.join(", ")}` : "each component's named section";
+    const diffCommandArgs = names.length > 0 ? ` ${names.join(" ")}` : "";
+    const diffCommand = `npm run figma:diff-components${diffCommandArgs}`;
 
     console.log(
         [
             "Paste this into your agent chat to run the Figma sync:",
             "",
-            `"Follow the craftsman-figma-sync skill to check for Figma component updates: capture fingerprints from ${scope}, run npm run figma:diff-components${names.length > 0 ? ` ${names.join(" ")}` : ""}, and for any added/changed components, recommend code updates."`,
+            `"Follow the craftsman-figma-sync skill to check for Figma component updates: capture fingerprints from ${scope}, run ${diffCommand}, and for any added/changed components, recommend code updates."`,
         ].join("\n"),
     );
 }
