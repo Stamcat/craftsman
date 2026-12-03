@@ -14,6 +14,7 @@ Use these imports:
 
 ```tsx
 import { Accordion } from "@stamcat/craftsman/Accordion";
+import { Avatar } from "@stamcat/craftsman/Avatar";
 import { Button } from "@stamcat/craftsman/Button";
 import { Carousel } from "@stamcat/craftsman/Carousel";
 import { Checkbox } from "@stamcat/craftsman/Checkbox";

@@ -1,0 +1,112 @@
+@use "../../styles/utilities/_functions" as u;
+
+@layer cf-component {
+    .avatar {
+        --avatar-size-scale: 1;
+        --avatar-size: calc(40px * var(--avatar-size-scale));
+        --avatar-ring-color: #{u.color("white")};
+
+        position: relative;
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: var(--avatar-size);
+        height: var(--avatar-size);
+        background-color: #{u.color("gray200")};
+        color: #{u.color("gray700")};
+        font-weight: 600;
+        font-size: max(10px, calc(14px * var(--avatar-size-scale)));
+        text-transform: uppercase;
+        user-select: none;
+
+        &--circle {
+            border-radius: 50%;
+        }
+
+        &--square {
+            border-radius: #{u.width("gutter", 0.3)};
+        }
+    }
+
+    .avatar-content {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        border-radius: inherit;
+    }
+
+    .avatar-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .avatar-fallback {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+    }
+
+    .avatar-badge {
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline-end: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: calc(var(--avatar-size) * 0.3);
+        min-height: calc(var(--avatar-size) * 0.3);
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px var(--avatar-ring-color);
+        background-color: #{u.color("gray400")};
+        color: #{u.color("white")};
+        font-size: calc(var(--avatar-size) * 0.22);
+        line-height: 1;
+        transform: translate(10%, 10%);
+    }
+
+    .avatar-status-dot {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+    }
+
+    .avatar-badge--online .avatar-status-dot {
+        background-color: #{u.color("green500")};
+    }
+
+    .avatar-badge--away .avatar-status-dot {
+        background-color: #{u.color("yellow500")};
+    }
+
+    .avatar-badge--busy .avatar-status-dot {
+        background-color: #{u.color("red500")};
+    }
+
+    .avatar-badge--offline .avatar-status-dot {
+        background-color: #{u.color("gray400")};
+    }
+
+    .avatar-group {
+        display: flex;
+        flex-direction: row;
+
+        .avatar,
+        .avatar-overflow {
+            box-shadow: 0 0 0 2px var(--avatar-ring-color);
+        }
+
+        .avatar + .avatar,
+        .avatar + .avatar-overflow {
+            margin-inline-start: calc(var(--avatar-size) * -0.25);
+        }
+
+        .avatar-overflow {
+            background-color: #{u.color("gray300")};
+            color: #{u.color("gray700")};
+            font-weight: 600;
+        }
+    }
+}

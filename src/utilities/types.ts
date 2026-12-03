@@ -117,3 +117,9 @@ export type CarouselPageType = z.infer<typeof CarouselPageType>;
 
 export const NoticeType = z.enum(["help", "info", "success", "error", "none"]);
 export type NoticeType = z.infer<typeof NoticeType>;
+
+export const AvatarShape = z.enum(["circle", "square"]);
+export type AvatarShape = z.infer<typeof AvatarShape>;
+
+export const AvatarStatus = z.enum(["online", "away", "busy", "offline"]);
+export type AvatarStatus = z.infer<typeof AvatarStatus>;

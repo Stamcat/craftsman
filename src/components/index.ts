@@ -1,4 +1,5 @@
 export { Accordion } from "./Accordion/Accordion";
+export { Avatar, AvatarGroup } from "./Avatar/Avatar";
 export { Button } from "./Button/Button";
 export { Input } from "./Input/Input";
 export { InputPassword } from "./InputPassword/InputPassword";

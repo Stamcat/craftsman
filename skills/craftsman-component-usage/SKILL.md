@@ -13,6 +13,7 @@ The package is built with component-level entry points only.
 
 ```tsx
 import { Accordion } from "@stamcat/craftsman/Accordion";
+import { Avatar } from "@stamcat/craftsman/Avatar";
 import { Button } from "@stamcat/craftsman/Button";
 import { Carousel } from "@stamcat/craftsman/Carousel";
 import { Checkbox } from "@stamcat/craftsman/Checkbox";
@@ -90,6 +91,7 @@ Each entry links to the `AGENTS.md` co-located with that component's source for 
 | Component | Docs |
 |---|---|
 | Accordion | [../../src/components/Accordion/AGENTS.md](../../src/components/Accordion/AGENTS.md) |
+| Avatar | [../../src/components/Avatar/AGENTS.md](../../src/components/Avatar/AGENTS.md) |
 | Button | [../../src/components/Button/AGENTS.md](../../src/components/Button/AGENTS.md) |
 | Input | [../../src/components/Input/AGENTS.md](../../src/components/Input/AGENTS.md) |
 | InputPassword | [../../src/components/InputPassword/AGENTS.md](../../src/components/InputPassword/AGENTS.md) |
