@@ -1,0 +1,84 @@
+@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/mixins" as m;
+
+@layer cf-component {
+    .combobox {
+        .input-field {
+            > .input {
+                padding-inline-end: #{u.width("gutter", 2.75)};
+            }
+        }
+
+        &__chevron,
+        &__clear {
+            position: absolute;
+            inset-inline-end: #{u.width("gutter", 0.5)};
+            color: #{u.color("gray600")};
+        }
+
+        &__chevron {
+            pointer-events: none;
+        }
+
+        &__clear {
+            inset-inline-end: #{u.width("gutter", 1.5)};
+            display: inline-flex;
+            padding: 2px;
+            border: none;
+            background: none;
+            cursor: pointer;
+
+            &:hover {
+                color: #{u.color("gray800")};
+            }
+        }
+
+        &__list {
+            position: absolute;
+            z-index: 1;
+            margin: 0;
+            padding: #{u.width("gutter", 0.25)};
+            list-style: none;
+            min-width: 100%;
+            max-height: 240px;
+            overflow-y: auto;
+            background-color: #{u.color("white")};
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+        }
+
+        &__empty {
+            @include m.padding-block(#{u.width("gutter", 0.5)});
+            @include m.padding-inline(#{u.width("gutter", 0.75)});
+            color: #{u.color("gray600")};
+            font-size: #{u.width("text", 0.875)};
+        }
+
+        &__option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: #{u.width("gutter", 0.5)};
+            @include m.padding-block(#{u.width("gutter", 0.5)});
+            @include m.padding-inline(#{u.width("gutter", 0.75)});
+            border-radius: 6px;
+            color: #{u.color("gray800")};
+            font-size: #{u.width("text", 0.875)};
+            cursor: pointer;
+
+            &--active {
+                background-color: #{u.color("gray100")};
+            }
+
+            &--selected {
+                color: #{u.color("blue600")};
+                font-weight: 600;
+            }
+
+            &--disabled {
+                color: #{u.color("gray400")};
+                cursor: not-allowed;
+            }
+        }
+    }
+}

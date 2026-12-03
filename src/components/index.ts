@@ -3,6 +3,8 @@ export { Avatar, AvatarGroup } from "./Avatar/Avatar";
 export { Breadcrumb } from "./Breadcrumb/Breadcrumb";
 export { Bubble, BubbleGroup } from "./Bubble/Bubble";
 export { Button } from "./Button/Button";
+export { Calendar } from "./Calendar/Calendar";
+export { Combobox } from "./Combobox/Combobox";
 export { Input } from "./Input/Input";
 export { InputPassword } from "./InputPassword/InputPassword";
 export { Loader } from "./Loader/Loader";

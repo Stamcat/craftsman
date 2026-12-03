@@ -18,6 +18,8 @@ import { Avatar } from "@stamcat/craftsman/Avatar";
 import { Breadcrumb } from "@stamcat/craftsman/Breadcrumb";
 import { Bubble } from "@stamcat/craftsman/Bubble";
 import { Button } from "@stamcat/craftsman/Button";
+import { Calendar } from "@stamcat/craftsman/Calendar";
+import { Combobox } from "@stamcat/craftsman/Combobox";
 import { Carousel } from "@stamcat/craftsman/Carousel";
 import { Checkbox } from "@stamcat/craftsman/Checkbox";
 import { DatePicker } from "@stamcat/craftsman/DatePicker";

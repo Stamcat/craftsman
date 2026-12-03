@@ -1,10 +1,10 @@
 # shadcn/ui parity report
 
-Generated: 2026-12-03T17:35:49.859Z
+Generated: 2026-12-03T18:13:39.686Z
 
-Coverage: 21/65 shadcn components (32%)
+Coverage: 23/65 shadcn components (35%)
 
-## Implemented (21)
+## Implemented (23)
 
 - accordion
 - alert
@@ -13,8 +13,10 @@ Coverage: 21/65 shadcn components (32%)
 - breadcrumb
 - bubble
 - button
+- calendar
 - carousel
 - checkbox
+- combobox
 - dialog
 - input
 - pagination
@@ -28,14 +30,12 @@ Coverage: 21/65 shadcn components (32%)
 - textarea
 - tooltip
 
-## Missing (32)
+## Missing (30)
 
 - alert-dialog
 - attachment
-- calendar
 - card
 - collapsible
-- combobox
 - command
 - context-menu
 - drawer
