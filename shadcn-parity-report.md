@@ -1,10 +1,10 @@
 # shadcn/ui parity report
 
-Generated: 2026-12-03T18:21:52.285Z
+Generated: 2026-12-03T22:27:37.034Z
 
-Coverage: 25/65 shadcn components (38%)
+Coverage: 27/65 shadcn components (42%)
 
-## Implemented (25)
+## Implemented (27)
 
 - accordion
 - alert
@@ -17,9 +17,11 @@ Coverage: 25/65 shadcn components (38%)
 - carousel
 - checkbox
 - combobox
+- command
 - context-menu
 - dialog
 - drawer
+- dropdown-menu
 - input
 - pagination
 - popover
@@ -32,14 +34,9 @@ Coverage: 25/65 shadcn components (38%)
 - textarea
 - tooltip
 
-## Missing (28)
+## Missing (23)
 
-- alert-dialog
-- attachment
-- card
 - collapsible
-- command
-- dropdown-menu
 - field
 - hover-card
 - input-otp
@@ -63,10 +60,13 @@ Coverage: 25/65 shadcn components (38%)
 - toggle-group
 - trace
 
-## Won't build (12)
+## Won't build (15)
 
+- alert-dialog — use modal
 - aspect-ratio — No need as this is just a css property declaring aspect-ratio
+- attachment — Implementation component
 - button-group — No unique behavior beyond Button + layout/separator styling; revisit only if a real use case needs the separator/text-slot composition.
+- card — It's just a styled div
 - chart — We're using react-chartjs-2 because we regularly deal with huge datasets, which recharts is not as good with
 - code-block — We will build this if we have a valid need for it that can't be solved by using <code>
 - direction — We implemented this and added it to ThemeProvider

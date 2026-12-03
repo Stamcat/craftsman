@@ -2,6 +2,9 @@
   "Toggle": ["switch"],
   "Notice": ["alert"],
   "Modal": ["dialog", "sheet"],
+  "Dropdown": [
+    "dropdown-menu"
+  ],
   "Loader": [
     "spinner"
   ],

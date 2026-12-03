@@ -28,6 +28,8 @@ import { Combobox } from "@stamcat/craftsman/Combobox";
 import { ContextMenu } from "@stamcat/craftsman/ContextMenu";
 import { Carousel } from "@stamcat/craftsman/Carousel";
 import { Checkbox } from "@stamcat/craftsman/Checkbox";
+import { Command } from "@stamcat/craftsman/Command";
+import { Dropdown } from "@stamcat/craftsman/Dropdown";
 import { DatePicker } from "@stamcat/craftsman/DatePicker";
 import { DateRangePicker } from "@stamcat/craftsman/DateRangePicker";
 import { Drawer } from "@stamcat/craftsman/Drawer";

@@ -9,7 +9,8 @@ import { Combobox } from "@stamcat/craftsman/Combobox";
 `Combobox` is a searchable, single-select dropdown: typing filters the option list, and a value is
 picked via keyboard (arrow keys + Enter) or mouse. Use it instead of `Select` when the option list
 is long enough that filtering helps, or when you want type-ahead selection; use `Select` for a short,
-fixed list of options with native `<select>` semantics.
+fixed list of options with native `<select>` semantics. If what you actually need is a menu of actions
+rather than a value, use `Dropdown` (click-triggered) or `ContextMenu` (right-click-triggered) instead.
 
 Props:
 

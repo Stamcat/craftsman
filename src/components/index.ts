@@ -6,6 +6,8 @@ export { Button } from "./Button/Button";
 export { Calendar } from "./Calendar/Calendar";
 export { Combobox } from "./Combobox/Combobox";
 export { ContextMenu } from "./ContextMenu/ContextMenu";
+export { Command } from "./Command/Command";
+export { Dropdown } from "./Dropdown/Dropdown";
 export { Input } from "./Input/Input";
 export { InputPassword } from "./InputPassword/InputPassword";
 export { Loader } from "./Loader/Loader";
