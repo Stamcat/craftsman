@@ -14,6 +14,7 @@ The package is built with component-level entry points only.
 ```tsx
 import { Accordion } from "@stamcat/craftsman/Accordion";
 import { Avatar } from "@stamcat/craftsman/Avatar";
+import { Breadcrumb } from "@stamcat/craftsman/Breadcrumb";
 import { Button } from "@stamcat/craftsman/Button";
 import { Carousel } from "@stamcat/craftsman/Carousel";
 import { Checkbox } from "@stamcat/craftsman/Checkbox";
@@ -37,6 +38,7 @@ import { Tooltip } from "@stamcat/craftsman/Tooltip";
 import { Popover } from "@stamcat/craftsman/Popover";
 import { Notice } from "@stamcat/craftsman/Notice";
 import { SortableList } from "@stamcat/craftsman/SortableList";
+import { Tag } from "@stamcat/craftsman/Tag";
 ```
 
 The root `@stamcat/craftsman` export is a barrel re-exporting every component. It is a valid, optional convenience, but importing from it pulls the whole component set into a consuming app's module graph and can hurt tree shaking, increasing bundle size. Prefer the individual `@stamcat/craftsman/{Component}` subpaths shown above for both AI-generated and hand-written code.
@@ -92,6 +94,7 @@ Each entry links to the `AGENTS.md` co-located with that component's source for 
 |---|---|
 | Accordion | [../../src/components/Accordion/AGENTS.md](../../src/components/Accordion/AGENTS.md) |
 | Avatar | [../../src/components/Avatar/AGENTS.md](../../src/components/Avatar/AGENTS.md) |
+| Breadcrumb | [../../src/components/Breadcrumb/AGENTS.md](../../src/components/Breadcrumb/AGENTS.md) |
 | Button | [../../src/components/Button/AGENTS.md](../../src/components/Button/AGENTS.md) |
 | Input | [../../src/components/Input/AGENTS.md](../../src/components/Input/AGENTS.md) |
 | InputPassword | [../../src/components/InputPassword/AGENTS.md](../../src/components/InputPassword/AGENTS.md) |
@@ -115,6 +118,7 @@ Each entry links to the `AGENTS.md` co-located with that component's source for 
 | Toggle | [../../src/components/Toggle/AGENTS.md](../../src/components/Toggle/AGENTS.md) |
 | Notice | [../../src/components/Notice/AGENTS.md](../../src/components/Notice/AGENTS.md) |
 | SortableList | [../../src/components/SortableList/AGENTS.md](../../src/components/SortableList/AGENTS.md) |
+| Tag | [../../src/components/Tag/AGENTS.md](../../src/components/Tag/AGENTS.md) |
 
 Not yet part of the documented public export surface: `Progress` (source exists but is incomplete — see Known Limitations).
 

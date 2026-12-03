@@ -15,6 +15,7 @@ Use these imports:
 ```tsx
 import { Accordion } from "@stamcat/craftsman/Accordion";
 import { Avatar } from "@stamcat/craftsman/Avatar";
+import { Breadcrumb } from "@stamcat/craftsman/Breadcrumb";
 import { Button } from "@stamcat/craftsman/Button";
 import { Carousel } from "@stamcat/craftsman/Carousel";
 import { Checkbox } from "@stamcat/craftsman/Checkbox";
@@ -40,6 +41,7 @@ import { Popover } from "@stamcat/craftsman/Popover";
 import { Notice } from "@stamcat/craftsman/Notice";
 import { SortableList } from "@stamcat/craftsman/SortableList";
 import { Skeleton } from "@stamcat/craftsman/Skeleton";
+import { Tag } from "@stamcat/craftsman/Tag";
 ```
 
 The root `@stamcat/craftsman` export is a barrel re-exporting every component. It is a valid, optional convenience, but importing from it pulls the whole component set into a consuming app's module graph and can hurt tree shaking, increasing bundle size. Prefer the individual `@stamcat/craftsman/{Component}` subpaths shown above for both AI-generated and hand-written code.

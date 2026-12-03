@@ -2,5 +2,10 @@
   "Toggle": ["switch"],
   "Notice": ["alert"],
   "Modal": ["dialog", "sheet"],
-  "Loader": ["spinner"]
+  "Loader": [
+    "spinner"
+  ],
+  "Tag": [
+    "badge"
+  ]
 }

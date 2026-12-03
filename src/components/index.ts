@@ -1,5 +1,6 @@
 export { Accordion } from "./Accordion/Accordion";
 export { Avatar, AvatarGroup } from "./Avatar/Avatar";
+export { Breadcrumb } from "./Breadcrumb/Breadcrumb";
 export { Button } from "./Button/Button";
 export { Input } from "./Input/Input";
 export { InputPassword } from "./InputPassword/InputPassword";
@@ -25,4 +26,5 @@ export { Popover } from "./Popover/Popover";
 export { Notice } from "./Notice/Notice";
 export { SortableList } from "./SortableList/SortableList";
 export { Skeleton } from "./Skeleton/Skeleton";
+export { Tag } from "./Tag/Tag";
 export * from "./Icons";

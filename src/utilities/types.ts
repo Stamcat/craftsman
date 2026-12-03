@@ -123,3 +123,7 @@ export type AvatarShape = z.infer<typeof AvatarShape>;
 
 export const AvatarStatus = z.enum(["online", "away", "busy", "offline"]);
 export type AvatarStatus = z.infer<typeof AvatarStatus>;
+
+export const TagType = z.enum(["default", "info", "success", "warning", "error", "outline"]);
+export type TagType = z.infer<typeof TagType>;
+
