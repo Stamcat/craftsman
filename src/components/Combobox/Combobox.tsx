@@ -68,6 +68,7 @@ const ComboboxListbox: React.FC<ComboboxListboxProps> = ({
             return (
                 <li
                     key={opt.value}
+                    id={`${listId}-option-${index}`}
                     role="option"
                     aria-selected={isSelected}
                     aria-disabled={opt.disabled}
@@ -286,6 +287,7 @@ export const Combobox: React.FC<ComboboxProps> = ({
                     aria-expanded={open}
                     aria-controls={listId}
                     aria-autocomplete="list"
+                    aria-activedescendant={open && activeIndex >= 0 ? `${listId}-option-${activeIndex}` : undefined}
                     onFocus={() => setOpen(true)}
                     onChange={(e) => {
                         setQuery(e.target.value);

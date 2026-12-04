@@ -8,7 +8,7 @@ import "./Carousel.scss";
 import { FaAngleRight, FaAngleLeft, FaRegCircle, FaCircle } from "react-icons/fa6";
 import clsx from "clsx";
 import type { CarouselPageType } from "../../utilities/types";
-import { Pagination } from "../Pagination/Pagination";
+import { Pagination, type PaginationProps } from "../Pagination/Pagination";
 
 // eslint-disable-next-line @typescript-eslint/no-empty-function -- shared no-op cleanup for effects/callbacks that have nothing to tear down yet
 const noop = () => {};
@@ -19,6 +19,17 @@ export type CarouselProps = Omit<EmblaOptionsType, "slides"> & {
     style?: React.CSSProperties;
     buttons?: boolean;
     pagination?: CarouselPageType;
+    /** Overrides for this component's user-facing strings; all default to English. */
+    labels?: {
+        previous?: string;
+        next?: string;
+        /** Live-region announcement on slide change. Receives the 1-based current slide and total count. */
+        slideStatus?: (current: number, total: number) => string;
+        /** Dot-pagination button label. Receives the 1-based slide number. */
+        goToSlide?: (index: number) => string;
+        /** Forwarded to the number-pagination variant's own `labels` prop. */
+        pagination?: PaginationProps["labels"];
+    };
 };
 /**
  * Carousel implements and extends <a href='https://www.embla-carousel.com/'>embla-carousel-react </a>
@@ -33,8 +44,26 @@ const getAmbientDirection = (): "ltr" | "rtl" => {
     return getComputedStyle(document.documentElement).direction === "rtl" ? "rtl" : "ltr";
 };
 
+const resolveLabels = (labels: CarouselProps["labels"]) => ({
+    previous: labels?.previous ?? "Previous slide",
+    next: labels?.next ?? "Next slide",
+    slideStatus: labels?.slideStatus ?? ((current: number, total: number) => `Slide ${current} of ${total}`),
+    goToSlide: labels?.goToSlide ?? ((index: number) => `Go to slide ${index}`),
+    pagination: labels?.pagination,
+});
+
 export const Carousel: React.FC<CarouselProps> = (props) => {
-    const { slides = [], className, style, buttons = true, pagination = "dots", direction, ...restOpts } = props;
+    const {
+        slides = [],
+        className,
+        style,
+        buttons = true,
+        pagination = "dots",
+        direction,
+        labels,
+        ...restOpts
+    } = props;
+    const resolvedLabels = resolveLabels(labels);
     // Hooks
     const containerRef = useRef<HTMLDivElement>(null);
     const [detectedDirection, setDetectedDirection] = useState<"ltr" | "rtl">(getAmbientDirection);
@@ -87,6 +116,9 @@ export const Carousel: React.FC<CarouselProps> = (props) => {
     };
     return (
         <div className={clsx("carousel", className)} style={style} ref={containerRef}>
+            <span className="carousel__live-region" aria-live="polite" aria-atomic="true">
+                {slides.length > 0 ? resolvedLabels.slideStatus(currentIndex + 1, slides.length) : undefined}
+            </span>
             <div className="carousel__viewport" ref={emblaRef}>
                 <div className="carousel__container">
                     {slides.map((slide, index) => (
@@ -105,7 +137,7 @@ export const Carousel: React.FC<CarouselProps> = (props) => {
                             onClick={onPressPrev}
                             disabled={!canPrev}
                             name="prev"
-                            aria-label="Previous slide">
+                            aria-label={resolvedLabels.previous}>
                             <FaAngleLeft size={24} aria-hidden="true" className="carousel__chevron" />
                         </Button>
                         <Button
@@ -113,7 +145,7 @@ export const Carousel: React.FC<CarouselProps> = (props) => {
                             onClick={onPressNext}
                             disabled={!canNext}
                             name="next"
-                            aria-label="Next slide">
+                            aria-label={resolvedLabels.next}>
                             <FaAngleRight size={24} aria-hidden="true" className="carousel__chevron" />
                         </Button>
                     </div>
@@ -127,7 +159,7 @@ export const Carousel: React.FC<CarouselProps> = (props) => {
                                     value={idx}
                                     onClick={onPressIdx}
                                     key={`dot-${idx}`}
-                                    aria-label={`Go to slide ${idx + 1}`}
+                                    aria-label={resolvedLabels.goToSlide(idx + 1)}
                                     aria-current={currentIndex === idx ? "true" : undefined}>
                                     {currentIndex === idx ? (
                                         <FaCircle size={16} aria-hidden="true" />
@@ -140,7 +172,12 @@ export const Carousel: React.FC<CarouselProps> = (props) => {
                     </div>
                 )}
                 {pagination === "numbers" && (
-                    <Pagination total={slides.length} current={currentIndex} onChange={onPressIdx} />
+                    <Pagination
+                        total={slides.length}
+                        current={currentIndex}
+                        onChange={onPressIdx}
+                        labels={resolvedLabels.pagination}
+                    />
                 )}
             </div>
         </div>

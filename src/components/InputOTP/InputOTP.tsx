@@ -28,6 +28,13 @@ export type InputOTPProps = Pick<
     name?: string;
     className?: string;
     style?: CSSProperties;
+    /** Overrides for this component's user-facing strings; all default to English. */
+    labels?: {
+        /** Accessible label for the boxes' fieldset. Defaults to "One-time code". */
+        group?: string;
+        /** Per-box aria-label. Receives the 1-based box number and total length. */
+        digit?: (index: number, length: number) => string;
+    };
 };
 
 // Builds the full code string from the current per-box values after a single box changes.
@@ -64,6 +71,7 @@ export const InputOTP: React.FC<Readonly<InputOTPProps>> = ({
     id,
     name,
     className,
+    labels,
 }) => {
     const generatedId = useId();
     const inputId = id || generatedId;
@@ -153,7 +161,7 @@ export const InputOTP: React.FC<Readonly<InputOTPProps>> = ({
             labelStyle={labelStyle}
             labelClassName={labelClassName}
             onLabelClick={onLabelClick}>
-            <fieldset className="input-otp__boxes" aria-label="One-time code">
+            <fieldset className="input-otp__boxes" aria-label={labels?.group ?? "One-time code"}>
                 {chars.map((char, index) => (
                     <input
                         key={index}
@@ -168,7 +176,7 @@ export const InputOTP: React.FC<Readonly<InputOTPProps>> = ({
                         maxLength={1}
                         disabled={disabled}
                         value={char}
-                        aria-label={`Digit ${index + 1} of ${length}`}
+                        aria-label={(labels?.digit ?? ((i, len) => `Digit ${i} of ${len}`))(index + 1, length)}
                         className={clsx("input", "input-otp__box", { "input-otp__box--filled": !!char })}
                         onChange={(e) => handleBoxChange(index, e.target.value)}
                         onKeyDown={(e) => handleKeyDown(index, e)}

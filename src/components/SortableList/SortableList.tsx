@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useId } from "react";
+import React, { useEffect, useId, useState } from "react";
 import clsx from "clsx";
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter";
 import { reorder } from "@atlaskit/pragmatic-drag-and-drop/utils/reorder";
@@ -33,6 +33,13 @@ export type SortableListProps<T> = {
     listId?: string;
     /** Called when an item is dropped in from a different SortableList; return `items` unchanged to reject it. */
     onReceive?: (item: T, atIndex: number) => void;
+    /** Overrides for this component's user-facing strings; all default to English. */
+    labels?: {
+        /** Per-item aria-label. Receives the 1-based position and total count. */
+        item?: (position: number, total: number) => string;
+        /** Live-region announcement after an arrow-key move. Receives the 1-based new position and total count. */
+        moved?: (position: number, total: number) => string;
+    };
 };
 
 /**
@@ -49,9 +56,11 @@ export const SortableList = <T,>({
     style,
     listId,
     onReceive,
+    labels,
 }: SortableListProps<T>) => {
     const generatedListId = useId();
     const resolvedListId = listId ?? generatedListId;
+    const [announcement, setAnnouncement] = useState<string | null>(null);
 
     const reorderWithinList = (sourceKey: string, targetKey: string) => {
         // Resolve positions against the current `items` by key rather than trusting the
@@ -63,6 +72,22 @@ export const SortableList = <T,>({
         }
 
         onReorder(reorder({ list: items, startIndex, finishIndex }));
+    };
+
+    const moveItemByKeyboard = (sourceKey: string, direction: 1 | -1) => {
+        const startIndex = items.findIndex((item, index) => getKey(item, index) === sourceKey);
+        const finishIndex = startIndex + direction;
+        if (startIndex === -1 || finishIndex < 0 || finishIndex >= items.length) {
+            return;
+        }
+
+        onReorder(reorder({ list: items, startIndex, finishIndex }));
+        setAnnouncement(
+            (labels?.moved ?? ((position, total) => `Moved item to position ${position} of ${total}`))(
+                finishIndex + 1,
+                items.length,
+            ),
+        );
     };
 
     const removeSentItem = (sourceKey: string) => {
@@ -109,6 +134,9 @@ export const SortableList = <T,>({
 
     return (
         <ul className={clsx("sortable-list", className)} style={style}>
+            <li className="sortable-list__live-region" aria-live="polite" aria-atomic="true">
+                {announcement}
+            </li>
             {items.map((item, index) => (
                 <SortableListItem
                     key={getKey(item, index)}
@@ -119,6 +147,8 @@ export const SortableList = <T,>({
                     renderItem={renderItem}
                     disabled={disabled}
                     listId={resolvedListId}
+                    onMove={disabled ? undefined : moveItemByKeyboard}
+                    itemLabel={labels?.item}
                 />
             ))}
         </ul>

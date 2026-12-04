@@ -62,6 +62,7 @@ import { Tag } from "@stamcat/craftsman/Tag";
 import { Tabs } from "@stamcat/craftsman/Tabs";
 import { Sidebar } from "@stamcat/craftsman/Sidebar";
 import { Slider } from "@stamcat/craftsman/Slider";
+import { Progress } from "@stamcat/craftsman/Progress";
 ```
 
 The root `@stamcat/craftsman` export is a barrel re-exporting every component. It is a valid, optional convenience, but importing from it pulls the whole component set into a consuming app's module graph and can hurt tree shaking, increasing bundle size. Prefer the individual `@stamcat/craftsman/{Component}` subpaths shown above for both AI-generated and hand-written code.

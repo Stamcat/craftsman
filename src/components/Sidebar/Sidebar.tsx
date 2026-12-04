@@ -35,6 +35,11 @@ export type SidebarProps = Omit<React.ComponentPropsWithoutRef<"aside">, "onChan
     width?: number | string;
     /** Collapsed, icon-only rail width. Accepts a number (px) or any CSS length. Defaults to `64`. */
     collapsedWidth?: number | string;
+    /** Overrides for this component's user-facing strings; all default to English. */
+    labels?: {
+        expand?: string;
+        collapse?: string;
+    };
 };
 
 const resolveSlot = (slot: SidebarProps["header"], collapsed: boolean) =>
@@ -95,6 +100,9 @@ function isEmptyItems(items: SidebarItemType[] | undefined): boolean {
     return !items || items.length === 0;
 }
 
+const resolveToggleLabel = (isCollapsed: boolean, labels: SidebarProps["labels"]) =>
+    isCollapsed ? (labels?.expand ?? "Expand sidebar") : (labels?.collapse ?? "Collapse sidebar");
+
 /**
  * Sidebar is a persistent, collapsible layout rail: it stays in the document flow (no backdrop, no
  * focus trap) and collapses to a fixed-width icon-only rail rather than hiding entirely — unlike
@@ -114,6 +122,7 @@ export const Sidebar: React.FC<Readonly<SidebarProps>> = ({
     collapsedWidth = w("gutter", 3),
     className,
     style,
+    labels,
     ...rest
 }) => {
     const generatedId = useId();
@@ -147,7 +156,7 @@ export const Sidebar: React.FC<Readonly<SidebarProps>> = ({
                             type="button"
                             className="sidebar__toggle"
                             aria-expanded={!isCollapsed}
-                            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+                            aria-label={resolveToggleLabel(isCollapsed, labels)}
                             onClick={toggleCollapsed}>
                             {side === "left" ? <LuPanelLeft aria-hidden="true" /> : <LuPanelRight aria-hidden="true" />}
                         </button>

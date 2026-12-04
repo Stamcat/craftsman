@@ -44,5 +44,6 @@ export { Tag } from "./Tag/Tag";
 export { Tabs } from "./Tabs/Tabs";
 export { Sidebar } from "./Sidebar/Sidebar";
 export { Slider } from "./Slider/Slider";
+export { Progress } from "./Progress/Progress";
 export * from "./Icons";
 export { Drawer } from "./Drawer/Drawer";

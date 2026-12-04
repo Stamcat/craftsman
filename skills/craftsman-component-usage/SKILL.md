@@ -53,6 +53,7 @@ import { Tag } from "@stamcat/craftsman/Tag";
 import { Tabs } from "@stamcat/craftsman/Tabs";
 import { Sidebar } from "@stamcat/craftsman/Sidebar";
 import { Slider } from "@stamcat/craftsman/Slider";
+import { Progress } from "@stamcat/craftsman/Progress";
 ```
 
 The root `@stamcat/craftsman` export is a barrel re-exporting every component. It is a valid, optional convenience, but importing from it pulls the whole component set into a consuming app's module graph and can hurt tree shaking, increasing bundle size. Prefer the individual `@stamcat/craftsman/{Component}` subpaths shown above for both AI-generated and hand-written code.
@@ -147,8 +148,7 @@ Each entry links to the `AGENTS.md` co-located with that component's source for 
 | Tabs | [../../src/components/Tabs/AGENTS.md](../../src/components/Tabs/AGENTS.md) |
 | Sidebar | [../../src/components/Sidebar/AGENTS.md](../../src/components/Sidebar/AGENTS.md) |
 | Slider | [../../src/components/Slider/AGENTS.md](../../src/components/Slider/AGENTS.md) |
-
-Not yet part of the documented public export surface: `Progress` (source exists but is incomplete — see Known Limitations).
+| Progress | [../../src/components/Progress/AGENTS.md](../../src/components/Progress/AGENTS.md) |
 
 ## Code Block Rendering
 
@@ -312,7 +312,6 @@ Usage:
 
 1. The README now covers installation, theming, and getting-started usage; treat this skill and the per-component `AGENTS.md` files as the source of truth for deeper agent usage.
 2. Theme utilities exist in source but are not guaranteed public package exports.
-3. `Progress` exists in source but is incomplete and intentionally omitted from documentation for now.
 
 ## Safe Fallback Strategy for Agents
 

@@ -10,6 +10,18 @@ export type PaginationProps = {
     onChange: (e: React.MouseEvent<HTMLButtonElement>) => void;
     className?: string;
     style?: React.CSSProperties;
+    /** Overrides for this component's user-facing strings; all default to English. */
+    labels?: {
+        nav?: string;
+        first?: string;
+        last?: string;
+        /** Receives the number of pages skipped. */
+        back?: (count: number) => string;
+        /** Receives the number of pages skipped. */
+        forward?: (count: number) => string;
+        /** Receives the 1-based page number. */
+        page?: (page: number) => string;
+    };
 };
 /**
  * Basic pagination by number, you can configure how many pages to show,
@@ -23,6 +35,7 @@ export const Pagination: React.FC<PaginationProps> = ({
     className,
     style,
     showPages = 5,
+    labels,
 }) => {
     function getPageWindow(): number[] {
         const half = Math.floor(showPages / 2);
@@ -45,8 +58,13 @@ export const Pagination: React.FC<PaginationProps> = ({
     const jumpForwardIndex = (currentGroup + 1) * showPages;
 
     return (
-        <nav className={clsx("pagination", className)} style={style} aria-label="Pagination">
-            <button className="text" value={0} onClick={onChange} disabled={current === 0} aria-label="First page">
+        <nav className={clsx("pagination", className)} style={style} aria-label={labels?.nav ?? "Pagination"}>
+            <button
+                className="text"
+                value={0}
+                onClick={onChange}
+                disabled={current === 0}
+                aria-label={labels?.first ?? "First page"}>
                 «
             </button>
             {canJumpBack && (
@@ -54,7 +72,7 @@ export const Pagination: React.FC<PaginationProps> = ({
                     className="text"
                     value={jumpBackIndex}
                     onClick={onChange}
-                    aria-label={`Back ${showPages} pages`}>
+                    aria-label={(labels?.back ?? ((count) => `Back ${count} pages`))(showPages)}>
                     ‹‹
                 </button>
             )}
@@ -64,7 +82,7 @@ export const Pagination: React.FC<PaginationProps> = ({
                     value={page}
                     onClick={onChange}
                     disabled={page === current}
-                    aria-label={`Page ${page + 1}`}
+                    aria-label={(labels?.page ?? ((p) => `Page ${p}`))(page + 1)}
                     aria-current={page === current ? "page" : undefined}
                     className={clsx("text", page === current ? "active" : undefined)}>
                     {page + 1}
@@ -75,7 +93,7 @@ export const Pagination: React.FC<PaginationProps> = ({
                     className="text"
                     value={jumpForwardIndex}
                     onClick={onChange}
-                    aria-label={`Forward ${showPages} pages`}>
+                    aria-label={(labels?.forward ?? ((count) => `Forward ${count} pages`))(showPages)}>
                     ››
                 </button>
             )}
@@ -84,7 +102,7 @@ export const Pagination: React.FC<PaginationProps> = ({
                 value={total - 1}
                 onClick={onChange}
                 disabled={current === total - 1}
-                aria-label="Last page">
+                aria-label={labels?.last ?? "Last page"}>
                 »
             </button>
         </nav>

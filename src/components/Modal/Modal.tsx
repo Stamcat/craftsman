@@ -19,6 +19,8 @@ export interface ModalProps extends React.ComponentPropsWithoutRef<"div"> {
     hideDismissIcon?: boolean;
     /** Footer element, put your action buttons here */
     footer?: React.ReactNode;
+    /** Accessible name for the dialog. Defaults to `header` when it's a string, otherwise falls back to "Dialog". */
+    ariaLabel?: string;
 }
 
 type ModalState = {
@@ -121,7 +123,9 @@ export class Modal extends React.PureComponent<ModalProps, ModalState> {
                     data-is-closing={this.state.isClosing}
                     role="dialog"
                     aria-modal="true"
-                    aria-label={typeof this.props.header === "string" ? this.props.header : "Dialog"}
+                    aria-label={
+                        this.props.ariaLabel ?? (typeof this.props.header === "string" ? this.props.header : "Dialog")
+                    }
                     tabIndex={-1}
                     ref={this.contentRef}>
                     <header>

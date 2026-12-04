@@ -23,6 +23,8 @@ export type DateTimePickerProps = ReactDateTimePickerProps &
         labels?: {
             hour?: string;
             minute?: string;
+            /** Live-region announcement when the time wheel opens. Defaults to "Time picker opened". */
+            opened?: string;
         };
     };
 /**
@@ -114,6 +116,9 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
     return (
         // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- keydown only dismisses the widget; focus stays on the inner input
         <div ref={wrapperRef} className="dateTimePicker" onKeyDown={onKeyDownTime}>
+            <span className="dateTimePicker__live-region" aria-live="polite" aria-atomic="true">
+                {clockOpen ? (labels?.opened ?? "Time picker opened") : undefined}
+            </span>
             <InputWrapper
                 id={inputId}
                 onFocus={onFocusTime}

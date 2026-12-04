@@ -163,11 +163,15 @@ export const Command: React.FC<Readonly<CommandProps>> = ({
                 {rows.length === 0 && <li className="command__empty">{emptyMessage}</li>}
                 {rows.map((row, index) => {
                     if (row.kind === "separator") {
-                        return <li key={row.key} role="separator" className="command__separator" />;
+                        return <li key={row.key} role="separator" className="command__separator" />; // NOSONAR: list-internal divider inside a listbox, not a document thematic break
                     }
                     if (row.kind === "heading") {
                         return (
-                            <li key={row.key} className="command__heading">
+                            <li // NOSONAR: group label inside a listbox, not a document heading
+                                key={row.key}
+                                role="heading"
+                                aria-level={2}
+                                className="command__heading">
                                 {row.label}
                             </li>
                         );

@@ -28,6 +28,11 @@ export type SelectWheelProps = LabeledInput & {
     /** Wraps the wheel from the last option back to the first and vice versa. Default: false */
     loop?: boolean;
     disabled?: boolean;
+    /** Overrides for this component's user-facing strings; all default to English. */
+    labels?: {
+        show?: string;
+        hide?: string;
+    };
 };
 
 /**
@@ -35,6 +40,9 @@ export type SelectWheelProps = LabeledInput & {
  * the wheel used by `TimePicker`. Pair with `staticLabel` to show a trailing unit
  * alongside the selected value, e.g. "180 pounds".
  */
+const resolveToggleLabel = (visible: boolean, labels: SelectWheelProps["labels"]) =>
+    visible ? (labels?.hide ?? "Hide options") : (labels?.show ?? "Show options");
+
 export const SelectWheel: React.FC<SelectWheelProps> = (props) => {
     const {
         label,
@@ -52,6 +60,7 @@ export const SelectWheel: React.FC<SelectWheelProps> = (props) => {
         staticLabel,
         loop = false,
         disabled,
+        labels,
     } = props;
 
     const generatedId = useId();
@@ -139,7 +148,7 @@ export const SelectWheel: React.FC<SelectWheelProps> = (props) => {
                         type="button"
                         variant="text"
                         onClick={() => setVisible((v) => !v)}
-                        aria-label={visible ? "Hide options" : "Show options"}
+                        aria-label={resolveToggleLabel(visible, labels)}
                         aria-pressed={visible}
                         disabled={disabled}
                         className="input-view-toggle">

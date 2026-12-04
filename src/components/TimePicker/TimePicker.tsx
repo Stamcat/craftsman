@@ -18,8 +18,17 @@ type TimePickerProps = Omit<ReactTimePickerProps, "locale" | "format"> &
         labels?: {
             hour?: string;
             minute?: string;
+            /** Accessible label for the toggle button when the wheel is hidden. Defaults to "Show time picker". */
+            show?: string;
+            /** Accessible label for the toggle button when the wheel is visible. Defaults to "Hide time picker". */
+            hide?: string;
+            /** Live-region announcement when the wheel opens. Defaults to "Time picker opened". */
+            opened?: string;
         };
     };
+
+const resolveToggleLabel = (visible: boolean, labels: TimePickerProps["labels"]) =>
+    visible ? (labels?.hide ?? "Hide time picker") : (labels?.show ?? "Show time picker");
 
 /**
  * Custom time picker element, displays a wheel to scroll through time values.
@@ -97,6 +106,9 @@ export const TimePicker: React.FC<TimePickerProps> = (props) => {
     return (
         // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- keydown only dismisses the widget; focus stays on the inner input
         <div className="timePicker" ref={setReferenceEl} onFocus={onFocusTime} onKeyDown={onKeyDownTime}>
+            <span className="timePicker__live-region" aria-live="polite" aria-atomic="true">
+                {visible ? (labels?.opened ?? "Time picker opened") : undefined}
+            </span>
             {name && <input type="hidden" name={name} value={typeof value === "string" ? value : ""} readOnly />}
             <InputWrapper label={label} labelPosition={labelPosition} error={error} required={required} width={width}>
                 <div className="timePicker__field">
@@ -114,7 +126,7 @@ export const TimePicker: React.FC<TimePickerProps> = (props) => {
                             type="button"
                             variant="text"
                             onClick={() => setVisible((v) => !v)}
-                            aria-label={visible ? "Hide time picker" : "Show time picker"}
+                            aria-label={resolveToggleLabel(visible, labels)}
                             aria-pressed={visible}
                             disabled={props.disabled}
                             className={"input-view-toggle"}>

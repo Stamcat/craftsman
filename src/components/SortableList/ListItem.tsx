@@ -9,6 +9,20 @@ import { draggable, dropTargetForElements } from "@atlaskit/pragmatic-drag-and-d
 
 export type DropEdge = "top" | "bottom";
 
+const defaultItemLabel = (position: number, total: number) => `Item ${position} of ${total}`;
+
+type SortableListItemProps<T> = {
+    item: T;
+    index: number;
+    total: number;
+    getKey: (item: T, index: number) => string;
+    renderItem: (args: SortableListRenderArgs<T>) => React.ReactNode;
+    disabled?: boolean;
+    listId: string;
+    onMove?: (key: string, direction: 1 | -1) => void;
+    itemLabel?: (position: number, total: number) => string;
+};
+
 export function SortableListItem<T>({
     item,
     index,
@@ -17,15 +31,9 @@ export function SortableListItem<T>({
     renderItem,
     disabled,
     listId,
-}: {
-    item: T;
-    index: number;
-    total: number;
-    getKey: (item: T, index: number) => string;
-    renderItem: (args: SortableListRenderArgs<T>) => React.ReactNode;
-    disabled?: boolean;
-    listId: string;
-}) {
+    onMove,
+    itemLabel,
+}: SortableListItemProps<T>) {
     const [element, setElement] = useState<HTMLLIElement | null>(null);
     const [dragHandle, setDragHandle] = useState<HTMLElement | null>(null);
     const [isDragging, setIsDragging] = useState(false);
@@ -34,7 +42,6 @@ export function SortableListItem<T>({
     const previousRect = useRef<DOMRect | null>(null);
     const key = getKey(item, index);
 
-    // FLIP: slide the item from its previous position into its new one instead of snapping.
     useLayoutEffect(() => {
         nodeRef.current = element;
         const node = nodeRef.current;
@@ -87,14 +94,29 @@ export function SortableListItem<T>({
         );
     }, [element, dragHandle, key, index, disabled, listId, item]);
 
+    const onKeyDown = onMove ? makeKeyDownHandler(onMove, key) : undefined;
+
+    /* eslint-disable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex -- ARIA sortable-item pattern: aria-roledescription + tabIndex + keydown makes this a focusable, keyboard-reorderable item */
     return (
         <li
             key={key}
             ref={setElement}
             className={clsx("sortable-list-item", isDragging && "dragging", dropEdge && `drop-${dropEdge}`)}
             aria-roledescription="sortable item"
-            aria-label={`Item ${index + 1} of ${total}`}>
+            aria-label={(itemLabel ?? defaultItemLabel)(index + 1, total)}
+            tabIndex={onMove ? 0 : undefined}
+            onKeyDown={onKeyDown}>
             {renderItem({ item, index, isDragging, dropEdge, dragHandleRef: setDragHandle })}
         </li>
     );
+    /* eslint-enable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex -- re-enable after sortable-item pattern exemption above */
+}
+
+function makeKeyDownHandler(onMove: (key: string, direction: 1 | -1) => void, key: string) {
+    return (e: React.KeyboardEvent<HTMLLIElement>) => {
+        if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+            e.preventDefault();
+            onMove(key, e.key === "ArrowUp" ? -1 : 1);
+        }
+    };
 }
