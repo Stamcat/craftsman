@@ -99,7 +99,7 @@
     "brace-expansion": "5.0.12",
     "chart.js": "4.5.1",
     "commit-and-tag-version": "11.2.2",
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.1",
     "embla-carousel-react": "8.6.0",
     "eslint": "9.35.0",
     "eslint-config-prettier": "10.1.8",
@@ -148,6 +148,7 @@
     "array.prototype.flatmap": "npm:@socketregistry/array.prototype.flatmap@^1",
     "arraybuffer.prototype.slice": "npm:@socketregistry/arraybuffer.prototype.slice@^1",
     "available-typed-arrays": "npm:@socketregistry/available-typed-arrays@^1",
+    "cross-spawn": "7.1.2",
     "define-properties": "npm:@socketregistry/define-properties@^1",
     "dotgitignore": {
       "minimatch": "3.1.5"
@@ -221,7 +222,8 @@
     "unbox-primitive": "npm:@socketregistry/unbox-primitive@^1",
     "which-boxed-primitive": "npm:@socketregistry/which-boxed-primitive@^1",
     "which-collection": "npm:@socketregistry/which-collection@^1",
-    "which-typed-array": "npm:@socketregistry/which-typed-array@^1"
+    "which-typed-array": "npm:@socketregistry/which-typed-array@^1",
+    "ws": "8.23.1"
   },
   "resolutions": {
     "array-buffer-byte-length": "npm:@socketregistry/array-buffer-byte-length@^1",
@@ -296,7 +298,8 @@
     "unbox-primitive": "npm:@socketregistry/unbox-primitive@^1",
     "which-boxed-primitive": "npm:@socketregistry/which-boxed-primitive@^1",
     "which-collection": "npm:@socketregistry/which-collection@^1",
-    "which-typed-array": "npm:@socketregistry/which-typed-array@^1"
+    "which-typed-array": "npm:@socketregistry/which-typed-array@^1",
+    "ws": "8.23.1"
   },
   "sideEffects": [
     "**/*.css",
