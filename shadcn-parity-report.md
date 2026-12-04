@@ -1,10 +1,10 @@
 # shadcn/ui parity report
 
-Generated: 2026-12-03T23:14:16.449Z
+Generated: 2026-12-04T17:19:15.134Z
 
-Coverage: 28/65 shadcn components (43%)
+Coverage: 30/65 shadcn components (46%)
 
-## Implemented (28)
+## Implemented (30)
 
 - accordion
 - alert
@@ -24,6 +24,8 @@ Coverage: 28/65 shadcn components (43%)
 - dropdown-menu
 - input
 - input-otp
+- menubar
+- navigation-menu
 - pagination
 - popover
 - progress
@@ -35,15 +37,12 @@ Coverage: 28/65 shadcn components (43%)
 - textarea
 - tooltip
 
-## Missing (20)
+## Missing (17)
 
 - collapsible
 - marker
-- menubar
 - message
 - message-scroller
-- native-select
-- navigation-menu
 - questionnaire
 - radio-group
 - resizable
@@ -58,7 +57,7 @@ Coverage: 28/65 shadcn components (43%)
 - toggle-group
 - trace
 
-## Won't build (17)
+## Won't build (18)
 
 - alert-dialog — use modal
 - aspect-ratio — No need as this is just a css property declaring aspect-ratio
@@ -76,6 +75,7 @@ Coverage: 28/65 shadcn components (43%)
 - item — HTML div handles this functionality
 - kbd — Deferring until a real-world usecase for this is identified
 - label — Use html
+- native-select — Craftsmans select is already native
 - table — For simple tables, just use <table> html. For advanced tables and large datasets, refer to organisms/tables for ag-grid-community examples
 
 ## craftsman-only components not in shadcn's registry (11)

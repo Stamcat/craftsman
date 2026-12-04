@@ -33,6 +33,8 @@ import { InputNumber } from "@stamcat/craftsman/InputNumber";
 import { InputPassword } from "@stamcat/craftsman/InputPassword";
 import { InputPhone } from "@stamcat/craftsman/InputPhone";
 import { Loader } from "@stamcat/craftsman/Loader";
+import { Menubar } from "@stamcat/craftsman/Menubar";
+import { NavigationMenu } from "@stamcat/craftsman/NavigationMenu";
 import { Modal } from "@stamcat/craftsman/Modal";
 import { Pagination } from "@stamcat/craftsman/Pagination";
 import { RadioButton } from "@stamcat/craftsman/RadioButton";
@@ -120,6 +122,8 @@ Each entry links to the `AGENTS.md` co-located with that component's source for 
 | Pagination | [../../src/components/Pagination/AGENTS.md](../../src/components/Pagination/AGENTS.md) |
 | Carousel | [../../src/components/Carousel/AGENTS.md](../../src/components/Carousel/AGENTS.md) |
 | Loader | [../../src/components/Loader/AGENTS.md](../../src/components/Loader/AGENTS.md) |
+| Menubar | [../../src/components/Menubar/AGENTS.md](../../src/components/Menubar/AGENTS.md) |
+| NavigationMenu | [../../src/components/NavigationMenu/AGENTS.md](../../src/components/NavigationMenu/AGENTS.md) |
 | Textarea | [../../src/components/Textarea/AGENTS.md](../../src/components/Textarea/AGENTS.md) |
 | Select | [../../src/components/Select/AGENTS.md](../../src/components/Select/AGENTS.md) |
 | InputPhone | [../../src/components/InputPhone/AGENTS.md](../../src/components/InputPhone/AGENTS.md) |

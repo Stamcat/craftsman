@@ -12,9 +12,11 @@
   "form": "We don't need it because we already handle this functionality",
   "hover-card": "It's just a tooltip",
   "input-group": "Already handled with input wrapper",
+  "native-select": "Craftsmans select is already native",
   "item": "HTML div handles this functionality",
   "kbd": "Deferring until a real-world usecase for this is identified",
   "label": "Use html",
+  "questionnaire": "this is an applications responsibility to handle state management",
   "table": "For simple tables, just use <table> html. For advanced tables and large datasets, refer to organisms/tables for ag-grid-community examples"
 
 }

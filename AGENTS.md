@@ -40,6 +40,8 @@ import { InputNumber } from "@stamcat/craftsman/InputNumber";
 import { InputPassword } from "@stamcat/craftsman/InputPassword";
 import { InputPhone } from "@stamcat/craftsman/InputPhone";
 import { Loader } from "@stamcat/craftsman/Loader";
+import { Menubar } from "@stamcat/craftsman/Menubar";
+import { NavigationMenu } from "@stamcat/craftsman/NavigationMenu";
 import { Modal } from "@stamcat/craftsman/Modal";
 import { Pagination } from "@stamcat/craftsman/Pagination";
 import { RadioButton } from "@stamcat/craftsman/RadioButton";

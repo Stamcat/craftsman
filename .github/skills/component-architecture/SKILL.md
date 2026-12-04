@@ -71,6 +71,23 @@ For any component that needs a numeric scale/size prop (`Button.size`, `Toggle.w
 3. Do all magnitude math (`calc(<base> * var(--btn-size))`) in the component's SCSS — never compute
    derived pixel/rem values in TS/JS.
 
+## Callback refs must have a stable identity
+
+Never pass an inline-created function as a `ref` — e.g. `ref={makeCallback(index)}`, or any other
+expression that returns a new function on every render (a `useState` setter like `ref={setEl}` is
+fine; its identity never changes). If the ref's identity changes every render, React detaches the
+old ref (calling it with `null`) and attaches the new one (calling it with the element) on *every*
+render. If that callback's body calls `setState`, the `null` call alone changes state and
+re-triggers a render, which creates a new callback identity again — an infinite loop
+("Maximum update depth exceeded"). This is especially easy to hit when a list needs one ref
+callback per item (e.g. `ref={setTriggerEl(index)}` inside a `.map()`). Fix by memoizing one stable
+callback per key — but **not** via a `useRef(new Map())` cache read/written during render; React
+Compiler flags that as "Cannot access refs during render" (`react-hooks/refs`). Instead use
+`useMemo(() => items.map((_, i) => makeCallback(i, stableSetState)), [items.length])`, with the
+callback-constructing function defined at module scope (not inline in the component) to avoid
+`sonarjs/no-nested-functions`, and depend on the item *count* rather than the array itself
+(silence the resulting `react-hooks/exhaustive-deps` warning with a one-line reason).
+
 ## Readonly props (required, not optional)
 
 Every component function that destructures its props directly in the signature must type that

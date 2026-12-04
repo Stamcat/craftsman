@@ -1,0 +1,128 @@
+@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/mixins" as m;
+
+@layer cf-component {
+    .menubar {
+        display: flex;
+        align-items: center;
+        gap: #{u.width("gutter", 0.25)};
+        @include m.padding-block(#{u.width("gutter", 0.25)});
+        @include m.padding-inline(#{u.width("gutter", 0.25)});
+        background-color: #{u.color("white")};
+        border: 1px solid #{u.color("gray200")};
+        border-radius: 8px;
+
+        &__menu {
+            position: relative;
+        }
+
+        &__trigger {
+            display: inline-flex;
+            align-items: center;
+            border: none;
+            background: none;
+            border-radius: 6px;
+            @include m.padding-block(#{u.width("gutter", 0.35)});
+            @include m.padding-inline(#{u.width("gutter", 0.6)});
+            cursor: pointer;
+            font: inherit;
+            font-size: 14px;
+            color: #{u.color("gray800")};
+
+            &:hover {
+                background-color: #{u.color("gray100")};
+            }
+
+            &--open {
+                background-color: #{u.color("gray100")};
+            }
+
+            &:disabled {
+                color: #{u.color("gray400")};
+                cursor: not-allowed;
+            }
+        }
+
+        &__list {
+            position: absolute;
+            min-width: 180px;
+            background-color: #{u.color("white")};
+            border: 1px solid #{u.color("gray200")};
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            @include m.padding-block(#{u.width("gutter", 0.25)});
+            margin: 0;
+            list-style: none;
+            z-index: 1;
+        }
+
+        &__separator {
+            height: 1px;
+            background-color: #{u.color("gray200")};
+            @include m.margin-block(#{u.width("gutter", 0.25)});
+        }
+
+        &__heading {
+            @include m.padding-block(#{u.width("gutter", 0.3)});
+            @include m.padding-inline(#{u.width("gutter", 0.75)});
+            color: #{u.color("gray500")};
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        &__item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: #{u.width("gutter", 0.5)};
+            @include m.padding-block(#{u.width("gutter", 0.4)});
+            @include m.padding-inline(#{u.width("gutter", 0.75)});
+            color: #{u.color("gray800")};
+            font-size: 14px;
+            cursor: pointer;
+            user-select: none;
+
+            &--active {
+                background-color: #{u.color("gray100")};
+            }
+
+            &--danger {
+                color: #{u.color("red600")};
+            }
+
+            &--disabled {
+                color: #{u.color("gray400")};
+                cursor: not-allowed;
+            }
+        }
+
+        &__label {
+            flex: 1;
+        }
+
+        &__icon {
+            display: inline-flex;
+            align-items: center;
+            color: #{u.color("gray500")};
+        }
+
+        &__indicator {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 14px;
+            color: #{u.color("blue600")};
+        }
+
+        &__shortcut {
+            color: #{u.color("gray400")};
+            font-size: 12px;
+        }
+
+        &__caret {
+            color: #{u.color("gray400")};
+        }
+    }
+}
