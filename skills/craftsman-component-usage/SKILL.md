@@ -50,6 +50,9 @@ import { Popover } from "@stamcat/craftsman/Popover";
 import { Notice } from "@stamcat/craftsman/Notice";
 import { SortableList } from "@stamcat/craftsman/SortableList";
 import { Tag } from "@stamcat/craftsman/Tag";
+import { Tabs } from "@stamcat/craftsman/Tabs";
+import { Sidebar } from "@stamcat/craftsman/Sidebar";
+import { Slider } from "@stamcat/craftsman/Slider";
 ```
 
 The root `@stamcat/craftsman` export is a barrel re-exporting every component. It is a valid, optional convenience, but importing from it pulls the whole component set into a consuming app's module graph and can hurt tree shaking, increasing bundle size. Prefer the individual `@stamcat/craftsman/{Component}` subpaths shown above for both AI-generated and hand-written code.
@@ -141,6 +144,9 @@ Each entry links to the `AGENTS.md` co-located with that component's source for 
 | Notice | [../../src/components/Notice/AGENTS.md](../../src/components/Notice/AGENTS.md) |
 | SortableList | [../../src/components/SortableList/AGENTS.md](../../src/components/SortableList/AGENTS.md) |
 | Tag | [../../src/components/Tag/AGENTS.md](../../src/components/Tag/AGENTS.md) |
+| Tabs | [../../src/components/Tabs/AGENTS.md](../../src/components/Tabs/AGENTS.md) |
+| Sidebar | [../../src/components/Sidebar/AGENTS.md](../../src/components/Sidebar/AGENTS.md) |
+| Slider | [../../src/components/Slider/AGENTS.md](../../src/components/Slider/AGENTS.md) |
 
 Not yet part of the documented public export surface: `Progress` (source exists but is incomplete — see Known Limitations).
 

@@ -1,0 +1,54 @@
+@use "../../styles/utilities/_functions" as u;
+
+@layer cf-component {
+    .slider {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: #{u.width("gutter")};
+        touch-action: none;
+        user-select: none;
+
+        &--disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        &__track {
+            position: relative;
+            width: 100%;
+            height: 4px;
+            border-radius: 2px;
+            background-color: #{u.color("gray400")};
+        }
+
+        &__range {
+            position: absolute;
+            inset-block: 0;
+            border-radius: inherit;
+            background-color: #{u.color("blue500")};
+        }
+
+        &__thumb {
+            position: absolute;
+            top: 50%;
+            width: #{u.width("gutter")};
+            height: #{u.width("gutter")};
+            border-radius: 50%;
+            background-color: #{u.color("white")};
+            border: 2px solid #{u.color("blue500")};
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+
+            :dir(rtl) & {
+                transform: translate(50%, -50%);
+            }
+
+            &:focus-visible {
+                outline: 2px solid #{u.color("blue500")};
+                outline-offset: 2px;
+            }
+        }
+    }
+}

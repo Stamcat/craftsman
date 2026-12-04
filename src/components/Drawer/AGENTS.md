@@ -8,6 +8,8 @@ import { Drawer } from "@stamcat/craftsman/Drawer";
 
 Like `Modal`, `Drawer` is a single component, fully controlled by the parent, with no compound subcomponents and no React Context.
 
+Not for a persistent app-shell nav rail that collapses to icons rather than disappearing — use `Sidebar` for that; see `Sidebar/AGENTS.md`'s comparison table.
+
 Props:
 
 - Inherits all native `<div>` props (except `title`, which is overridden below).
