@@ -3,21 +3,25 @@
 
 @layer cf-component {
     .tag {
-        --tag-size: 1;
+        // :not(.token) excludes Prism/react-syntax-highlighter's JSX "tag" token class (e.g.
+        // Storybook's "Show code" panel), which collides with this component's own .tag class name.
+        &:not(.token) {
+            --tag-size: 1;
 
-        display: inline-flex;
-        align-items: center;
-        gap: #{u.width("gutter", 0.25)};
-        @include m.padding-block(calc(2px * var(--tag-size)));
-        @include m.padding-inline(calc(8px * var(--tag-size)));
-        border: 1px solid transparent;
-        border-radius: #{u.width("gutter", 0.5)};
-        background-color: #{u.color("gray200")};
-        color: #{u.color("gray700")};
-        font-size: max(10px, calc(12px * var(--tag-size)));
-        font-weight: 600;
-        line-height: 1.4;
-        white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: #{u.width("gutter", 0.25)};
+            @include m.padding-block(calc(2px * var(--tag-size)));
+            @include m.padding-inline(calc(8px * var(--tag-size)));
+            border: 1px solid transparent;
+            border-radius: #{u.width("gutter", 0.5)};
+            background-color: #{u.color("gray200")};
+            color: #{u.color("gray700")};
+            font-size: max(10px, calc(12px * var(--tag-size)));
+            font-weight: 600;
+            line-height: 1.4;
+            white-space: nowrap;
+        }
 
         &--info {
             background-color: #{u.color("blue50")};
@@ -71,13 +75,13 @@
         }
     }
 
-    .tag-icon {
+    .tag-icon:not(.token) {
         display: inline-flex;
         flex: 0 0 auto;
         font-size: calc(12px * var(--tag-size));
     }
 
-    .tag-remove {
+    .tag-remove:not(.token) {
         display: inline-flex;
         flex: 0 0 auto;
         align-items: center;

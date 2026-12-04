@@ -108,7 +108,9 @@
         border: 0;
     }
 
-    code {
+    // :not(pre code) excludes standard pre>code nesting (Storybook's own auto-generated
+    // "Show code" source panel) — Craftsman's own code-block convention is the reverse, <code><pre>
+    code:not(pre code) {
         @extend %code;
     }
     button {
