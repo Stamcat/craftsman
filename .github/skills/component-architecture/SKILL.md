@@ -60,6 +60,28 @@ tell a *consuming app* how to use a published component; this skill (and its sib
   `React.ComponentPropsWithoutRef<"element">` and extend only with the new props the component
   adds — don't redeclare native props by hand.
 
+## Accessible strings must be overridable props (i18n)
+
+Never hardcode an English string passed to `aria-label`, `aria-description`, or any other
+user-facing accessibility/text attribute — it must come from a prop so a consuming app can supply
+a translated value. Two accepted shapes, by number of strings the component needs:
+
+- **One string** (e.g. `NavigationMenu`'s nav landmark, `Modal`'s dialog label): a single optional
+  prop — `ariaLabel?: string` (or `"aria-label"?: string` when inheriting straight from the native
+  attribute, see `Progress`) — defaulted with `??` at the point of use:
+  `aria-label={ariaLabel ?? "Main"}`.
+- **Multiple strings** (e.g. `Pagination`'s first/prev/next/last, `Sidebar`'s collapse/expand
+  toggle, `SortableList`'s per-item label): a single optional `labels?: { ... }` object prop, one
+  key per string, each defaulted independently with `??` where it's consumed (see `Pagination`,
+  `Carousel`, `TimePicker`, `Sidebar`, `SelectWheel`, `InputOTP`, `DateTimePicker`,
+  `SortableList`/`ListItem`). Prefer a small `resolveLabels()`/`resolveToggleLabel()`-style module-level
+  helper when more than one derived label needs the same fallback logic, rather than repeating
+  `labels?.x ?? "..."` inline at every call site.
+
+Pick `ariaLabel` only when the component truly has exactly one overridable string today — if a
+second one is ever added, migrate to `labels?: {...}` rather than stacking more single-purpose
+`xLabel?: string` props side by side.
+
 ## Size-scaling pattern
 
 For any component that needs a numeric scale/size prop (`Button.size`, `Toggle.width`,
