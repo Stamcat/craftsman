@@ -96,8 +96,8 @@ export const LabelPositions: Story = {
 
 export const FullWidth: Story = {
     args: {
-        inputStyle: { width: "100%" }
-    }
+        inputStyle: { width: "100%" },
+    },
 };
 
 export const CustomWidth: Story = {
@@ -108,7 +108,7 @@ export const CustomWidth: Story = {
     parameters: {
         docs: {
             description: {
-                story: "The `width` prop accepts any CSS length (`\"50%\"`, `\"320px\"`) and sets it via the `--input-width` CSS variable.",
+                story: 'The `width` prop accepts any CSS length (`"50%"`, `"320px"`) and sets it via the `--input-width` CSS variable.',
             },
         },
     },
@@ -118,14 +118,8 @@ const ControlledSelect = (args: React.ComponentProps<typeof Select>) => {
     const [value, setValue] = useState("");
     return (
         <>
-            <Select
-                {...args}
-                value={value}
-                onChange={(e) => setValue(e.currentTarget.value)}
-            />
-            <small style={{ marginTop: "0.5rem", display: "block" }}>
-                Selected: {value || "none"}
-            </small>
+            <Select {...args} value={value} onChange={(e) => setValue(e.currentTarget.value)} />
+            <small style={{ marginTop: "0.5rem", display: "block" }}>Selected: {value || "none"}</small>
         </>
     );
 };

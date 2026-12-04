@@ -14,7 +14,7 @@ export type PopoverProps = {
     onOpenChange?: (open: boolean) => void;
     anchorStyles?: React.CSSProperties;
     contentStyles?: React.CSSProperties;
-}
+};
 
 /**
  * Popover uses floating-ui to anchor richer, interactive content to any element.
@@ -40,19 +40,29 @@ export const Popover: React.FC<PopoverProps> = (props) => {
     const lastFocusedRef = useRef<HTMLElement | null>(null);
 
     const setOpen = (next: boolean) => {
-        if (!isControlled) { setUncontrolledOpen(next); }
+        if (!isControlled) {
+            setUncontrolledOpen(next);
+        }
         props.onOpenChange?.(next);
     };
 
     useEffect(() => {
-        if (!open) { return undefined; }
+        if (!open) {
+            return undefined;
+        }
         const handlePointerDown = (e: PointerEvent) => {
-            if (referenceEl?.contains(e.target as Node)) { return; }
-            if (floatingEl?.contains(e.target as Node)) { return; }
+            if (referenceEl?.contains(e.target as Node)) {
+                return;
+            }
+            if (floatingEl?.contains(e.target as Node)) {
+                return;
+            }
             setOpen(false);
         };
         const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === "Escape") { setOpen(false); }
+            if (e.key === "Escape") {
+                setOpen(false);
+            }
         };
         document.addEventListener("pointerdown", handlePointerDown);
         document.addEventListener("keydown", handleKeyDown);
@@ -60,7 +70,7 @@ export const Popover: React.FC<PopoverProps> = (props) => {
             document.removeEventListener("pointerdown", handlePointerDown);
             document.removeEventListener("keydown", handleKeyDown);
         };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- handlers are recreated each render; re-binding only on open/referenceEl/floatingEl is intentional
     }, [open, referenceEl, floatingEl]);
 
     useEffect(() => {
@@ -72,9 +82,21 @@ export const Popover: React.FC<PopoverProps> = (props) => {
         }
     }, [open, floatingEl]);
 
-    const handleMouseEnter = () => { if (trigger === "hover") { setOpen(true); } };
-    const handleMouseLeave = () => { if (trigger === "hover") { setOpen(false); } };
-    const handleClick = () => { if (trigger === "click") { setOpen(!open); } };
+    const handleMouseEnter = () => {
+        if (trigger === "hover") {
+            setOpen(true);
+        }
+    };
+    const handleMouseLeave = () => {
+        if (trigger === "hover") {
+            setOpen(false);
+        }
+    };
+    const handleClick = () => {
+        if (trigger === "click") {
+            setOpen(!open);
+        }
+    };
     const handleAnchorKeyDown = (e: React.KeyboardEvent) => {
         if (trigger === "click" && (e.key === "Enter" || e.key === " ")) {
             e.preventDefault();
@@ -96,8 +118,9 @@ export const Popover: React.FC<PopoverProps> = (props) => {
                 aria-haspopup="dialog"
                 aria-expanded={open}
                 aria-controls={open ? contentId : undefined}
-                style={props.anchorStyles}
-            >{props.anchor}</div>
+                style={props.anchorStyles}>
+                {props.anchor}
+            </div>
             {open && (
                 <div
                     id={contentId}
@@ -107,11 +130,10 @@ export const Popover: React.FC<PopoverProps> = (props) => {
                     tabIndex={-1}
                     ref={setFloatingEl}
                     data-placement={placement}
-                    style={{ ...floatingStyles, ...props.contentStyles }}
-                >
+                    style={{ ...floatingStyles, ...props.contentStyles }}>
                     {props.content}
                 </div>
             )}
         </div>
-    )
-}
+    );
+};

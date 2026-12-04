@@ -1,0 +1,107 @@
+@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/mixins" as m;
+
+@layer cf-component {
+    .tag {
+        --tag-size: 1;
+
+        display: inline-flex;
+        align-items: center;
+        gap: #{u.width("gutter", 0.25)};
+        @include m.padding-block(calc(2px * var(--tag-size)));
+        @include m.padding-inline(calc(8px * var(--tag-size)));
+        border: 1px solid transparent;
+        border-radius: #{u.width("gutter", 0.5)};
+        background-color: #{u.color("gray200")};
+        color: #{u.color("gray700")};
+        font-size: max(10px, calc(12px * var(--tag-size)));
+        font-weight: 600;
+        line-height: 1.4;
+        white-space: nowrap;
+
+        &--info {
+            background-color: #{u.color("blue50")};
+            color: #{u.color("blue600")};
+        }
+
+        &--success {
+            background-color: #{u.color("green50")};
+            color: #{u.color("green600")};
+        }
+
+        &--warning {
+            background-color: #{u.color("orange50")};
+            color: #{u.color("orange600")};
+        }
+
+        &--error {
+            background-color: #{u.color("red50")};
+            color: #{u.color("red600")};
+        }
+
+        &--outline {
+            background-color: transparent;
+            border-color: #{u.color("gray300")};
+            color: #{u.color("gray700")};
+        }
+
+        &--disabled {
+            opacity: 0.5;
+        }
+
+        &--add {
+            cursor: pointer;
+            background-color: transparent;
+            border: 1px dashed #{u.color("gray300")};
+            font: inherit;
+
+            &:hover:not(:disabled) {
+                background-color: #{u.color("gray200")};
+            }
+
+            &:focus-visible {
+                outline: 2px solid #{u.color("blue500")};
+                outline-offset: 2px;
+            }
+
+            &:disabled {
+                cursor: not-allowed;
+                opacity: 0.5;
+            }
+        }
+    }
+
+    .tag-icon {
+        display: inline-flex;
+        flex: 0 0 auto;
+        font-size: calc(12px * var(--tag-size));
+    }
+
+    .tag-remove {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        margin-inline-end: calc(-4px * var(--tag-size));
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: inherit;
+        font-size: calc(13px * var(--tag-size));
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            opacity: 0.7;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #{u.color("blue500")};
+            outline-offset: 1px;
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+    }
+}

@@ -22,19 +22,17 @@ export const ScaleAndSemantics: Story = {
             <h6>Heading 6: Supporting label hierarchy</h6>
 
             <p>
-                This paragraph demonstrates body copy with <strong>strong emphasis</strong>,
-                <em> italic emphasis</em>, <u>underlined text</u>, and <mark>highlighted text</mark>.
-                It should remain easy to read at normal line length.
+                This paragraph demonstrates body copy with <strong>strong emphasis</strong>,<em> italic emphasis</em>,{" "}
+                <u>underlined text</u>, and <mark>highlighted text</mark>. It should remain easy to read at normal line
+                length.
             </p>
 
             <p>
-                You can also combine inline elements such as <code>inline code</code>,
-                <kbd>kbd</kbd>, and <small>small helper text</small> in running content.
+                You can also combine inline elements such as <code>inline code</code>,<kbd>kbd</kbd>, and{" "}
+                <small>small helper text</small> in running content.
             </p>
 
-            <blockquote>
-                Good typography removes friction. Great typography guides attention.
-            </blockquote>
+            <blockquote>Good typography removes friction. Great typography guides attention.</blockquote>
 
             <hr />
 
@@ -52,9 +50,11 @@ export const ScaleAndSemantics: Story = {
             </ol>
 
             <h3>Code Block HTML</h3>
-            <code><pre>{`function greet(name: string) {
+            <code>
+                <pre>{`function greet(name: string) {
   return \`Hello, \${name}\`;
-}`}</pre></code>
+}`}</pre>
+            </code>
         </article>
     ),
 };
@@ -70,20 +70,18 @@ export const LongFormArticle: Story = {
             </header>
 
             <p>
-                A typography system should be opinionated enough to enforce consistency and
-                flexible enough to support product-specific expression. Start by defining
-                semantic intent first, then map intent to visual style.
+                A typography system should be opinionated enough to enforce consistency and flexible enough to support
+                product-specific expression. Start by defining semantic intent first, then map intent to visual style.
             </p>
 
             <p>
-                Avoid introducing one-off sizes for individual screens. Instead, establish a
-                compact scale and reuse it across headings, body text, labels, and helper
-                content. The visual rhythm should feel intentional rather than accidental.
+                Avoid introducing one-off sizes for individual screens. Instead, establish a compact scale and reuse it
+                across headings, body text, labels, and helper content. The visual rhythm should feel intentional rather
+                than accidental.
             </p>
 
             <p>
-                Finally, validate contrast and spacing in realistic content scenarios, not just
-                isolated design mocks.
+                Finally, validate contrast and spacing in realistic content scenarios, not just isolated design mocks.
             </p>
         </article>
     ),

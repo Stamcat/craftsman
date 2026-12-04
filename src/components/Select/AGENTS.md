@@ -6,6 +6,11 @@ Import:
 import { Select } from "@stamcat/craftsman/Select";
 ```
 
+Use `Select` to pick one value for a form field or filter from a short, fixed list of options. If the
+options list is long enough that typing to filter helps, use `Combobox` instead. If what you actually
+need is a menu of actions (Rename, Delete, Sign out...) rather than a value, use `Dropdown`
+(click-triggered) or `ContextMenu` (right-click-triggered) instead — don't repurpose `Select` for that.
+
 Props:
 
 - Inherits all native `<select>` props.

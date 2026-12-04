@@ -34,11 +34,11 @@ function buildComponentThemeOverrides(components?: ComponentThemeOverrides): str
         .filter((value): value is string => Boolean(value));
 }
 
-function buildWidthOverrides(widths?: Theme["widths"]): string | undefined {
-    if (!widths || Object.keys(widths).length === 0) {
+function buildWidthOverrides(widthOverrides?: Theme["widths"]): string | undefined {
+    if (!widthOverrides || Object.keys(widthOverrides).length === 0) {
         return undefined;
     }
-    const vars = Object.entries(widths)
+    const vars = Object.entries(widthOverrides)
         .map(([key, value]) => `--w-${key}: ${value}px;`)
         .join(" ");
     return `:root { ${vars} }`;

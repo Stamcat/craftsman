@@ -15,13 +15,25 @@ type SelectWheelDisplayProps = {
 };
 
 export const SelectWheelDisplay: React.FC<SelectWheelDisplayProps> = (props) => {
-    const { options, value, onChange, staticLabel, loop = false, visible = false, disabled, floatingRef, style } = props;
+    const {
+        options,
+        value,
+        onChange,
+        staticLabel,
+        loop = false,
+        visible = false,
+        disabled,
+        floatingRef,
+        style,
+    } = props;
 
     const selectedIndex = options.findIndex((opt) => opt.value === value);
 
     const handleSelect = (index: number) => {
         const option = options[index];
-        if (!option) { return; }
+        if (!option) {
+            return;
+        }
         onChange?.(option.value);
     };
 

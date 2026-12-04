@@ -10,14 +10,21 @@ export const parseTimeString = (val: unknown): [number, number] => {
 
 export const padTime = (n: number) => String(n).padStart(2, "0");
 
-export const toDisplayHour = (hours: number, is12h: boolean): number =>
-    is12h ? (hours % 12 === 0 ? 12 : hours % 12) : hours;
+export const toDisplayHour = (hours: number, is12h: boolean): number => {
+    if (!is12h) {
+        return hours;
+    }
+    return hours % 12 === 0 ? 12 : hours % 12;
+};
 
 export const to24Hour = (display: number, isPM: boolean, is12h: boolean): number => {
     if (!is12h) {
         return display;
     }
-    return display === 12 ? (isPM ? 12 : 0) : isPM ? display + 12 : display;
+    if (display === 12) {
+        return isPM ? 12 : 0;
+    }
+    return isPM ? display + 12 : display;
 };
 
 export const resolveLocale = (locale?: Intl.LocalesArgument): string => {

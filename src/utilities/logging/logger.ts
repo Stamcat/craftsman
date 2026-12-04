@@ -12,7 +12,11 @@ const serializeError = (error: unknown): LogEvent["error"] => {
         return null;
     }
     if (error instanceof Error) {
-        return { name: error.name, message: redactText(error.message), stack: error.stack ? redactText(error.stack) : null };
+        return {
+            name: error.name,
+            message: redactText(error.message),
+            stack: error.stack ? redactText(error.stack) : null,
+        };
     }
     return { name: "UnknownError", message: redactText(String(error)), stack: null };
 };

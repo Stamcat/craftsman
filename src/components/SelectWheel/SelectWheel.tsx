@@ -28,6 +28,11 @@ export type SelectWheelProps = LabeledInput & {
     /** Wraps the wheel from the last option back to the first and vice versa. Default: false */
     loop?: boolean;
     disabled?: boolean;
+    /** Overrides for this component's user-facing strings; all default to English. */
+    labels?: {
+        show?: string;
+        hide?: string;
+    };
 };
 
 /**
@@ -35,6 +40,9 @@ export type SelectWheelProps = LabeledInput & {
  * the wheel used by `TimePicker`. Pair with `staticLabel` to show a trailing unit
  * alongside the selected value, e.g. "180 pounds".
  */
+const resolveToggleLabel = (visible: boolean, labels: SelectWheelProps["labels"]) =>
+    visible ? (labels?.hide ?? "Hide options") : (labels?.show ?? "Show options");
+
 export const SelectWheel: React.FC<SelectWheelProps> = (props) => {
     const {
         label,
@@ -52,6 +60,7 @@ export const SelectWheel: React.FC<SelectWheelProps> = (props) => {
         staticLabel,
         loop = false,
         disabled,
+        labels,
     } = props;
 
     const generatedId = useId();
@@ -73,24 +82,35 @@ export const SelectWheel: React.FC<SelectWheelProps> = (props) => {
 
     // derived state
     const selectedOption = options.find((opt) => opt.value === value);
-    const displayValue = selectedOption && !isEmpty(staticLabel)
-        ? `${selectedOption.label} ${staticLabel}`
-        : selectedOption?.label ?? "";
+    const displayValue =
+        selectedOption && !isEmpty(staticLabel)
+            ? `${selectedOption.label} ${staticLabel}`
+            : (selectedOption?.label ?? "");
 
     // actions
     useEffect(() => {
-        if (!visible) { return undefined; }
+        if (!visible) {
+            return undefined;
+        }
         const handlePointerDown = (e: PointerEvent) => {
-            if (referenceEl?.contains(e.target as Node)) { return; }
-            if (floatingEl?.contains(e.target as Node)) { return; }
+            if (referenceEl?.contains(e.target as Node)) {
+                return;
+            }
+            if (floatingEl?.contains(e.target as Node)) {
+                return;
+            }
             setVisible(false);
         };
         document.addEventListener("pointerdown", handlePointerDown);
-        return () => { document.removeEventListener("pointerdown", handlePointerDown); };
+        return () => {
+            document.removeEventListener("pointerdown", handlePointerDown);
+        };
     }, [visible, referenceEl, floatingEl]);
 
     const onFocusField = () => {
-        if (disabled) { return; }
+        if (disabled) {
+            return;
+        }
         setVisible(true);
     };
 
@@ -101,14 +121,20 @@ export const SelectWheel: React.FC<SelectWheelProps> = (props) => {
     };
 
     return (
+        // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- keydown only dismisses the widget; focus stays on the inner input
         <div
             className={clsx("selectWheel", className)}
             ref={setReferenceEl}
             onKeyDown={onKeyDownField}
-            data-value-suffix={staticLabel}
-        >
+            data-value-suffix={staticLabel}>
             {name && <input type="hidden" name={name} value={value ?? ""} readOnly />}
-            <InputWrapper label={label} labelPosition={labelPosition} error={error} required={required} width={width} style={style}>
+            <InputWrapper
+                label={label}
+                labelPosition={labelPosition}
+                error={error}
+                required={required}
+                width={width}
+                style={style}>
                 <div className="selectWheel__field">
                     <input
                         id={inputId}
@@ -122,11 +148,10 @@ export const SelectWheel: React.FC<SelectWheelProps> = (props) => {
                         type="button"
                         variant="text"
                         onClick={() => setVisible((v) => !v)}
-                        aria-label={visible ? "Hide options" : "Show options"}
+                        aria-label={resolveToggleLabel(visible, labels)}
                         aria-pressed={visible}
                         disabled={disabled}
-                        className="input-view-toggle"
-                    >
+                        className="input-view-toggle">
                         {visible ? <FaChevronUp size={14} /> : <FaChevronDown size={14} />}
                     </Button>
                 </div>

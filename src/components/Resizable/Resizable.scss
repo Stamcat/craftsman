@@ -1,0 +1,66 @@
+@use "../../styles/utilities/_functions" as u;
+
+@layer cf-component {
+    .resizable {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+
+        &--horizontal {
+            flex-direction: row;
+        }
+
+        &--vertical {
+            flex-direction: column;
+        }
+
+        &__panel {
+            flex-grow: 0;
+            flex-shrink: 0;
+            overflow: auto;
+            min-width: 0;
+            min-height: 0;
+        }
+
+        &__handle {
+            flex: 0 0 auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #{u.color("gray200")};
+
+            &:hover,
+            &:focus-visible {
+                background-color: #{u.color("blue400")};
+                outline: none;
+            }
+        }
+
+        &--horizontal &__handle {
+            width: 4px;
+            cursor: col-resize;
+        }
+
+        &--vertical &__handle {
+            height: 4px;
+            cursor: row-resize;
+        }
+
+        &__handle-grip {
+            background-color: #{u.color("gray400")};
+            border-radius: 2px;
+        }
+
+        &--horizontal &__handle-grip {
+            width: 2px;
+            height: 24px;
+        }
+
+        &--vertical &__handle-grip {
+            width: 24px;
+            height: 2px;
+        }
+    }
+}

@@ -51,8 +51,6 @@ export const tealTheme: Theme = {
     },
 };
 
-
-
 export const appThemes: AppTheme = {
     default: {
         root: {
@@ -152,4 +150,3 @@ export const appThemes: AppTheme = {
         },
     },
 };
-

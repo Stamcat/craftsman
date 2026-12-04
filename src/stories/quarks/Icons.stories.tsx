@@ -1,15 +1,30 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { width } from "../../styles/utilities/layout";
 import { Button, Modal } from "../../components";
-import { IconAmazonPay, IconAmex, IconApplePay, IconDiscover, IconGooglePay, IconMaestro, IconMastercard, IconPayPal, IconSepa, IconShopPay, IconSquare, IconUnionPay, IconVenmo, IconVisa } from "../../components/Icons";
+import {
+    IconAmazonPay,
+    IconAmex,
+    IconApplePay,
+    IconDiscover,
+    IconGooglePay,
+    IconMaestro,
+    IconMastercard,
+    IconPayPal,
+    IconSepa,
+    IconShopPay,
+    IconSquare,
+    IconUnionPay,
+    IconVenmo,
+    IconVisa,
+} from "../../components/Icons";
 import React, { useEffect, useRef, useState } from "react";
 import type { IconType } from "react-icons";
 import { color } from "../../styles/utilities/color";
 import { PACKAGE_NAME } from "../utilities/packageName";
 /**
- * This is mostly vibe coded trash. don't look at this file as an example of how to do anything. 
+ * This is mostly vibe coded trash. don't look at this file as an example of how to do anything.
  * Only look at the storybook directly
- * 
+ *
  */
 const IMPLEMENTATION_EXAMPLE = `import { FaAccessibleIcon } from "react-icons/fa";
 
@@ -64,9 +79,21 @@ const meta: Meta = {
                 <section>
                     <h1>Icons</h1>
                     <p>
-                        Craftsman implements <a href="https://react-icons.github.io/" target="_blank">react-icons</a> directly and without alteration. Each icon-set story uses namespace imports and dynamic export discovery, so no per-icon imports are required.<br />
-                        The <strong>Payment Card Icons</strong> story documents Craftsman's own local icons (payment brand marks), not a third-party set.<br />
-                        The <strong>Country Flags</strong> story is a separate package, <a href="https://www.npmjs.com/package/country-flag-icons" target="_blank">country-flag-icons</a>, shown here for convenience.
+                        Craftsman implements{" "}
+                        <a href="https://react-icons.github.io/" target="_blank">
+                            react-icons
+                        </a>{" "}
+                        directly and without alteration. Each icon-set story uses namespace imports and dynamic export
+                        discovery, so no per-icon imports are required.
+                        <br />
+                        The <strong>Payment Card Icons</strong> story documents Craftsman's own local icons (payment
+                        brand marks), not a third-party set.
+                        <br />
+                        The <strong>Country Flags</strong> story is a separate package,{" "}
+                        <a href="https://www.npmjs.com/package/country-flag-icons" target="_blank">
+                            country-flag-icons
+                        </a>
+                        , shown here for convenience.
                     </p>
                     <blockquote>
                         <strong>Warning:</strong> These libraries may be slow to load on your local machine.
@@ -76,17 +103,14 @@ const meta: Meta = {
                     </header>
 
                     <code>
-                        <pre>
-                            {IMPLEMENTATION_EXAMPLE}
-                        </pre>
+                        <pre>{IMPLEMENTATION_EXAMPLE}</pre>
                     </code>
-
                 </section>
             ),
             description: {
-                component: "Craftsman implements react-icons directly and without alteration."
-            }
-        }
+                component: "Craftsman implements react-icons directly and without alteration.",
+            },
+        },
     },
 };
 
@@ -186,18 +210,19 @@ const IconCard = ({ name, Icon, importPath, onSelect }: IconCardProps) => {
     return (
         <div style={cardStyle}>
             <div style={swatchPreviewStyle} ref={ref}>
-                {inView && <Button
-                    variant="text"
-                    onClick={onPressSelect}
-                    value={name}
-                    styles={{ color: color("text") }}
-                    data-icon-path={importPath}
-                    aria-label={`Show import and usage for ${name}`}
-                >
-                    <IconRenderBoundary>
-                        <Icon size={28} aria-label={name} />
-                    </IconRenderBoundary>
-                </Button>}
+                {inView && (
+                    <Button
+                        variant="text"
+                        onClick={onPressSelect}
+                        value={name}
+                        styles={{ color: color("text") }}
+                        data-icon-path={importPath}
+                        aria-label={`Show import and usage for ${name}`}>
+                        <IconRenderBoundary>
+                            <Icon size={28} aria-label={name} />
+                        </IconRenderBoundary>
+                    </Button>
+                )}
             </div>
             <footer style={cardFooterStyle}>
                 <Button
@@ -205,8 +230,7 @@ const IconCard = ({ name, Icon, importPath, onSelect }: IconCardProps) => {
                     onClick={onPressSelect}
                     value={name}
                     data-icon-path={importPath}
-                    aria-label={`Show import and usage for ${name}`}
-                >
+                    aria-label={`Show import and usage for ${name}`}>
                     <small style={iconNameStyle}>{name}</small>
                 </Button>
             </footer>
@@ -235,7 +259,10 @@ type IconModuleLoader = () => Promise<Record<string, unknown>>;
 
 const getIcons = (icons: Record<string, unknown>, prefix: string, importPath: string): IconLoadResult => {
     const entries = Object.entries(icons)
-        .filter(([name, value]) => name.startsWith(prefix) && /^[A-Za-z][A-Za-z0-9]+$/.test(name) && typeof value === "function")
+        .filter(
+            ([name, value]) =>
+                name.startsWith(prefix) && /^[A-Za-z][A-Za-z0-9]+$/.test(name) && typeof value === "function",
+        )
         .sort(([a], [b]) => a.localeCompare(b))
         .map(([name, Icon]) => ({
             name,
@@ -299,7 +326,6 @@ const paymentIconEntries: IconEntry[] = [
     { name: "IconSepa", Icon: IconSepa as unknown as IconType, importPath: PAYMENT_ICONS_PATH },
     { name: "IconUnionPay", Icon: IconUnionPay as unknown as IconType, importPath: PAYMENT_ICONS_PATH },
     { name: "IconAmazonPay", Icon: IconAmazonPay as unknown as IconType, importPath: PAYMENT_ICONS_PATH },
-
 ];
 
 const getPaymentIconUsageSnippet = (name: string, iconPath: string) => {
@@ -356,7 +382,9 @@ const IconGallery = ({ icons, total, error, getSnippet = getUsageSnippet }: Gall
     return (
         <div style={pageStyle}>
             <div style={toolbarStyle}>
-                <span>Showing {visible.length} of {total} icons</span>
+                <span>
+                    Showing {visible.length} of {total} icons
+                </span>
             </div>
             <div style={gridStyle}>
                 {visible.map(({ name, Icon, importPath }) => (
@@ -379,8 +407,7 @@ const IconGallery = ({ icons, total, error, getSnippet = getUsageSnippet }: Gall
             <Modal
                 header={iconUsage.name || "Icon Usage"}
                 visible={iconUsage.visible}
-                onDismiss={() => setIconUsage((prev) => ({ ...prev, visible: false }))}
-            >
+                onDismiss={() => setIconUsage((prev) => ({ ...prev, visible: false }))}>
                 <code>
                     <pre>{getSnippet(iconUsage.name, iconUsage.iconPath)}</pre>
                 </code>
@@ -389,7 +416,12 @@ const IconGallery = ({ icons, total, error, getSnippet = getUsageSnippet }: Gall
     );
 };
 
-const LazyIconGallery = ({ loader, resolve, importPath, getSnippet }: {
+const LazyIconGallery = ({
+    loader,
+    resolve,
+    importPath,
+    getSnippet,
+}: {
     loader: IconModuleLoader;
     resolve: (mod: Record<string, unknown>, importPath: string) => IconLoadResult;
     importPath: string;
@@ -418,18 +450,32 @@ const LazyIconGallery = ({ loader, resolve, importPath, getSnippet }: {
 };
 
 const createIconSetStory = (loader: IconModuleLoader, prefix: string, importPath: string): Story => ({
-    render: () => <LazyIconGallery loader={loader} resolve={(mod, path) => getIcons(mod, prefix, path)} importPath={importPath} />,
+    render: () => (
+        <LazyIconGallery loader={loader} resolve={(mod, path) => getIcons(mod, prefix, path)} importPath={importPath} />
+    ),
 });
 
 const createFlagSetStory = (loader: IconModuleLoader, importPath: string): Story => ({
-    render: () => <LazyIconGallery loader={loader} resolve={getFlags} importPath={importPath} getSnippet={getFlagUsageSnippet} />,
+    render: () => (
+        <LazyIconGallery loader={loader} resolve={getFlags} importPath={importPath} getSnippet={getFlagUsageSnippet} />
+    ),
 });
 
 export const PaymentCardIcons: Story = {
-    render: () => <IconGallery icons={paymentIconEntries} total={paymentIconEntries.length} error={null} getSnippet={getPaymentIconUsageSnippet} />,
+    render: () => (
+        <IconGallery
+            icons={paymentIconEntries}
+            total={paymentIconEntries.length}
+            error={null}
+            getSnippet={getPaymentIconUsageSnippet}
+        />
+    ),
 };
 
-export const CountryFlags: Story = createFlagSetStory(() => import("country-flag-icons/react/3x2"), "country-flag-icons/react/3x2");
+export const CountryFlags: Story = createFlagSetStory(
+    () => import("country-flag-icons/react/3x2"),
+    "country-flag-icons/react/3x2",
+);
 export const AntDesign: Story = createIconSetStory(() => import("react-icons/ai"), "Ai", "react-icons/ai");
 export const BoxIcons: Story = createIconSetStory(() => import("react-icons/bi"), "Bi", "react-icons/bi");
 export const BootstrapIcons: Story = createIconSetStory(() => import("react-icons/bs"), "Bs", "react-icons/bs");
@@ -463,5 +509,11 @@ export const VSCodeIcons: Story = createIconSetStory(() => import("react-icons/v
 export const WeatherIcons: Story = createIconSetStory(() => import("react-icons/wi"), "Wi", "react-icons/wi");
 
 export const Palette: Story = {
-    render: () => <LazyIconGallery loader={() => import("react-icons/ai")} resolve={(mod, path) => getIcons(mod, "Ai", path)} importPath="react-icons/ai" />,
+    render: () => (
+        <LazyIconGallery
+            loader={() => import("react-icons/ai")}
+            resolve={(mod, path) => getIcons(mod, "Ai", path)}
+            importPath="react-icons/ai"
+        />
+    ),
 };

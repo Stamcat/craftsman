@@ -17,8 +17,7 @@ type TimePickerDisplayProps = {
     style?: React.CSSProperties;
 };
 
-const wheelIndex = (hasValue: boolean, index: number): number | undefined =>
-    hasValue ? index : undefined;
+const wheelIndex = (hasValue: boolean, index: number): number | undefined => (hasValue ? index : undefined);
 
 export const TimePickerDisplay: React.FC<TimePickerDisplayProps> = (props) => {
     const { value, onChange, locale, format, labels, visible = false, floatingRef, style } = props;
@@ -30,7 +29,7 @@ export const TimePickerDisplay: React.FC<TimePickerDisplayProps> = (props) => {
     const hourOffset = timeFormat === 12 ? 1 : 0;
     const amPmLabels = timeFormat === 12 ? getAmPmLabels(resolvedLocale) : null;
     const amPmIndex = hours >= 12 ? 1 : 0;
-    const hourIndex = timeFormat === 12 ? (hours % 12 + 11) % 12 : hours;
+    const hourIndex = timeFormat === 12 ? ((hours % 12) + 11) % 12 : hours;
 
     const handleHourSelect = (index: number) => {
         const h = to24Hour(index + hourOffset, hours >= 12, timeFormat === 12);
@@ -44,7 +43,9 @@ export const TimePickerDisplay: React.FC<TimePickerDisplayProps> = (props) => {
     const handleAmPmSelect = (index: number) => {
         const isPM = index === 1;
         const currentIsPM = hours >= 12;
-        if (isPM === currentIsPM) { return; }
+        if (isPM === currentIsPM) {
+            return;
+        }
         const next = isPM ? hours + 12 : hours - 12;
         onChange?.(`${padTime(next)}:${padTime(minutes)}`);
     };

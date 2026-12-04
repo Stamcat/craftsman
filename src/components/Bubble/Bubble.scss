@@ -1,0 +1,131 @@
+@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/mixins" as m;
+
+@layer cf-component {
+    .bubble-row {
+        position: relative;
+        display: flex;
+        width: 100%;
+
+        &--start {
+            justify-content: flex-start;
+        }
+
+        &--end {
+            justify-content: flex-end;
+        }
+    }
+
+    .bubble-anchor {
+        position: relative;
+        display: inline-flex;
+        max-width: 80%;
+
+        &--ghost {
+            max-width: none;
+        }
+    }
+
+    .bubble {
+        max-width: 100%;
+        @include m.padding-block(#{u.width("gutter", 0.6)});
+        @include m.padding-inline(#{u.width("gutter", 0.85)});
+        border: 1px solid transparent;
+        border-radius: #{u.width("gutter", 0.75)};
+        background-color: #{u.color("gray200")};
+        color: #{u.color("gray800")};
+        font-size: 14px;
+        line-height: 1.45;
+        text-align: start;
+
+        &--default {
+            background-color: #{u.color("blue600")};
+            color: #{u.color("white")};
+        }
+
+        &--secondary {
+            background-color: #{u.color("gray200")};
+            color: #{u.color("gray800")};
+        }
+
+        &--muted {
+            background-color: #{u.color("gray100")};
+            color: #{u.color("gray700")};
+        }
+
+        &--tinted {
+            background-color: #{u.color("blue50")};
+            color: #{u.color("blue600")};
+        }
+
+        &--outline {
+            background-color: transparent;
+            border-color: #{u.color("gray300")};
+            color: #{u.color("gray800")};
+        }
+
+        &--ghost {
+            max-width: none;
+            @include m.padding-block(0);
+            @include m.padding-inline(0);
+            border: none;
+            background-color: transparent;
+            color: #{u.color("gray800")};
+        }
+
+        &--destructive {
+            background-color: #{u.color("red600")};
+            color: #{u.color("white")};
+        }
+
+        &:where(button, a) {
+            cursor: pointer;
+            font: inherit;
+            text-decoration: none;
+
+            &:focus-visible {
+                outline: 2px solid #{u.color("blue500")};
+                outline-offset: 2px;
+            }
+        }
+    }
+
+    .bubble-reactions {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: #{u.width("gutter", 0.15)};
+        padding: 2px 6px;
+        border-radius: #{u.width("gutter", 1)};
+        background-color: #{u.color("white")};
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+        font-size: 13px;
+        line-height: 1;
+
+        &--top {
+            inset-block-start: -10px;
+        }
+
+        &--bottom {
+            inset-block-end: -10px;
+        }
+
+        &--start {
+            inset-inline-start: 6px;
+        }
+
+        &--end {
+            inset-inline-end: 6px;
+        }
+    }
+
+    .bubble-group {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+
+        .bubble-row + .bubble-row {
+            margin-block-start: 2px;
+        }
+    }
+}

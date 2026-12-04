@@ -37,7 +37,7 @@ export const Success: Story = {
     },
 };
 
-export const Error: Story = {
+export const ErrorState: Story = {
     args: {
         type: "error",
         title: "Something went wrong",
@@ -77,8 +77,7 @@ export const WithButtons: Story = {
         message: "Would you like to retry?",
         buttons: (
             <>
-                <Button variant="text">Dismiss</Button> | 
-                <Button variant="text">Retry</Button>
+                <Button variant="text">Dismiss</Button> |<Button variant="text">Retry</Button>
             </>
         ),
     },
@@ -86,13 +85,7 @@ export const WithButtons: Story = {
 
 const DismissibleNotice = (args: NoticeProps) => {
     const [visible, setVisible] = useState(true);
-    return (
-        <Notice
-            {...args}
-            visible={visible}
-            onDismiss={() => setVisible(false)}
-        />
-    );
+    return <Notice {...args} visible={visible} onDismiss={() => setVisible(false)} />;
 };
 
 export const Dismissible: Story = {
@@ -101,4 +94,3 @@ export const Dismissible: Story = {
         dismissible: true,
     },
 };
-

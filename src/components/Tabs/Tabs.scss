@@ -1,0 +1,77 @@
+@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/mixins" as m;
+
+@layer cf-component {
+    .tabs {
+        display: flex;
+
+        &--horizontal {
+            flex-direction: column;
+        }
+
+        &--vertical {
+            flex-direction: row;
+        }
+
+        &__list {
+            display: flex;
+            gap: #{u.width("gutter", 0.5)};
+            border-bottom: 1px solid #{u.color("gray400")};
+        }
+
+        &--vertical &__list {
+            flex-direction: column;
+            border-bottom: none;
+            border-right: 1px solid #{u.color("gray400")};
+        }
+
+        &__trigger {
+            @include m.padding-block(#{u.width("gutter", 0.5)});
+            @include m.padding-inline(#{u.width("gutter")});
+            background-color: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: #{u.color("gray600")};
+            cursor: pointer;
+            white-space: nowrap;
+
+            &:disabled {
+                cursor: not-allowed;
+                color: #{u.color("gray400")};
+            }
+
+            &:focus-visible {
+                outline: 2px solid #{u.color("blue500")};
+                outline-offset: -2px;
+            }
+
+            &[data-active="true"] {
+                color: #{u.color("blue500")};
+                border-bottom-color: #{u.color("blue500")};
+            }
+        }
+
+        &--vertical &__trigger {
+            border-bottom: none;
+            border-right: 2px solid transparent;
+            text-align: start;
+
+            &[data-active="true"] {
+                border-right-color: #{u.color("blue500")};
+            }
+        }
+
+        &__panel {
+            @include m.padding-block(#{u.width("gutter")});
+
+            &:focus-visible {
+                outline: 2px solid #{u.color("blue500")};
+                outline-offset: -2px;
+            }
+
+            &[hidden] {
+                display: none;
+            }
+        }
+    }
+}

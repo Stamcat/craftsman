@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import React, { useState } from "react";
 import { Button } from "../../components/Button/Button";
 import { Popover } from "../../components/Popover/Popover";
@@ -70,7 +70,9 @@ function ControlledDemo() {
             content={
                 <div style={{ padding: "0.5rem" }}>
                     <p style={{ margin: "0 0 0.5rem" }}>Controlled by parent state.</p>
-                    <Button variant="primary" onClick={() => setOpen(false)}>Save &amp; close</Button>
+                    <Button variant="primary" onClick={() => setOpen(false)}>
+                        Save &amp; close
+                    </Button>
                 </div>
             }
             open={open}
@@ -87,7 +89,12 @@ export const Placements: Story = {
     render: () => (
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", padding: "3rem" }}>
             {(["top", "bottom", "left", "right"] as const).map((p) => (
-                <Popover key={p} anchor={<Button variant="default">{p}</Button>} content={`Placement: ${p}`} placement={p} />
+                <Popover
+                    key={p}
+                    anchor={<Button variant="default">{p}</Button>}
+                    content={`Placement: ${p}`}
+                    placement={p}
+                />
             ))}
         </div>
     ),

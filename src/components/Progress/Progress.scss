@@ -1,0 +1,61 @@
+@use "../../styles/utilities/_functions" as u;
+
+@layer cf-component {
+    .progress {
+        --progress-color: #{u.color("blue500")};
+        --progress-track-color: #{u.color("gray250")};
+        --progress-height: #{u.width("gutter", 0.5)};
+        --progress-value: 0%;
+
+        display: flex;
+        align-items: center;
+        gap: #{u.width("gutter", 0.5)};
+        width: 100%;
+
+        &__track {
+            flex: 1;
+            height: var(--progress-height);
+            border-radius: #{u.width("gutter", 0.25)};
+            background: var(--progress-track-color);
+            overflow: hidden;
+        }
+
+        &__fill {
+            height: 100%;
+            width: var(--progress-value);
+            background: var(--progress-color);
+            border-radius: inherit;
+            transition: width 0.2s ease;
+        }
+
+        &__label {
+            font-size: 0.8em;
+            color: var(--progress-track-color);
+            white-space: nowrap;
+        }
+
+        &--indeterminate {
+            .progress__fill {
+                width: 40%;
+                animation: progress-indeterminate 1.4s ease-in-out infinite;
+            }
+        }
+    }
+
+    @keyframes progress-indeterminate {
+        0% {
+            transform: translateX(-100%);
+        }
+
+        100% {
+            transform: translateX(350%);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .progress--indeterminate .progress__fill {
+            animation: none;
+            width: var(--progress-value, 100%);
+        }
+    }
+}

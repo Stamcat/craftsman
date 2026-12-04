@@ -3,7 +3,10 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import clsx from "clsx";
 import { InputWrapper, type LabeledInput } from "../Input/InputWrapper";
-import { DateTimePicker as ReactDateTimePicker, type DateTimePickerProps as ReactDateTimePickerProps } from "react-datetime-picker";
+import {
+    DateTimePicker as ReactDateTimePicker,
+    type DateTimePickerProps as ReactDateTimePickerProps,
+} from "react-datetime-picker";
 import "./DateTimePicker.scss";
 import "../DatePicker/ReactCalendar.scss";
 import { FaRegCalendar, FaX } from "react-icons/fa6";
@@ -12,15 +15,18 @@ import { resolveLocale } from "../TimePicker/utilities";
 import { formatTime } from "../../utilities/validations";
 import { isMobile } from "react-device-detect";
 
-export type DateTimePickerProps = ReactDateTimePickerProps & LabeledInput & {
-    id?: string;
-    style?: React.CSSProperties;
-    format?: 24 | 12;
-    labels?: {
-        hour?: string;
-        minute?: string;
+export type DateTimePickerProps = ReactDateTimePickerProps &
+    LabeledInput & {
+        id?: string;
+        style?: React.CSSProperties;
+        format?: 24 | 12;
+        labels?: {
+            hour?: string;
+            minute?: string;
+            /** Live-region announcement when the time wheel opens. Defaults to "Time picker opened". */
+            opened?: string;
+        };
     };
-};
 /**
  * This component shamelessly and directly implements <a href='https://projects.wojtekmaj.pl/react-datetime-picker/'>react-datetime-picker</a>.
  */
@@ -54,7 +60,9 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
 
     // actions
     useEffect(() => {
-        if (!clockOpen) { return undefined; }
+        if (!clockOpen) {
+            return undefined;
+        }
         const handlePointerDown = (event: PointerEvent) => {
             const target = event.target as Node;
             if (wrapperRef.current?.contains(target)) {
@@ -76,7 +84,7 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
         }
 
         // no date selected yet - focus the date field so the calendar opens instead of the time wheel
-        const dateInput = wrapperRef.current?.querySelector<HTMLInputElement>("input[name=\"day\"]");
+        const dateInput = wrapperRef.current?.querySelector<HTMLInputElement>('input[name="day"]');
         dateInput?.focus();
     };
 
@@ -106,7 +114,11 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
     };
 
     return (
+        // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- keydown only dismisses the widget; focus stays on the inner input
         <div ref={wrapperRef} className="dateTimePicker" onKeyDown={onKeyDownTime}>
+            <span className="dateTimePicker__live-region" aria-live="polite" aria-atomic="true">
+                {clockOpen ? (labels?.opened ?? "Time picker opened") : undefined}
+            </span>
             <InputWrapper
                 id={inputId}
                 onFocus={onFocusTime}
@@ -117,12 +129,12 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
                 required={required}
                 style={style}
                 width={width}
-                value={value instanceof Date ? value.toISOString() : undefined}
-            >
+                value={value instanceof Date ? value.toISOString() : undefined}>
                 <ReactDateTimePicker
                     isClockOpen={false}
                     onClockOpen={openTimeWidget}
-                    onClockClose={() => { }}
+                    // eslint-disable-next-line @typescript-eslint/no-empty-function -- isClockOpen={false} means this library callback is intentionally unused
+                    onClockClose={() => {}}
                     onCalendarOpen={() => setClockOpen(false)}
                     calendarIcon={<FaRegCalendar size={16} />}
                     clearIcon={<FaX size={14} />}
@@ -146,4 +158,3 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
         </div>
     );
 };
-

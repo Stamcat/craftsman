@@ -6,8 +6,8 @@ import { LuSearch } from "react-icons/lu";
 
 const meta: Meta<typeof Input> = {
     title: "Atoms/Input/Input",
-	component: Input,
-	tags: ["autodocs"],
+    component: Input,
+    tags: ["autodocs"],
     parameters: {
         layout: "padded",
         design: {
@@ -15,14 +15,14 @@ const meta: Meta<typeof Input> = {
             url: "https://www.figma.com/design/2PzMyf40EctUIlY8UyN4Ue/Craftsman-Design-System?node-id=25-104",
         },
     },
-	args: {
-		type: "text",
+    args: {
+        type: "text",
         id: "testInput",
-		placeholder: "Type here",
+        placeholder: "Type here",
         label: "Favorite Cat",
         labelPosition: "top",
         required: false,
-	},
+    },
     argTypes: {
         type: {
             control: "select",
@@ -59,7 +59,7 @@ export const Required: Story = {
 export const FullWidth: Story = {
     args: {
         label: "Last Name",
-        inputStyle: { width: "100%" }
+        inputStyle: { width: "100%" },
     },
 };
 
@@ -71,7 +71,7 @@ export const CustomWidth: Story = {
     parameters: {
         docs: {
             description: {
-                story: "The `width` prop accepts any CSS length (`\"50%\"`, `\"320px\"`, `\"20rem\"`) and sets it via the `--input-width` CSS variable, so it's inherited by the field without needing `inputStyle`.",
+                story: 'The `width` prop accepts any CSS length (`"50%"`, `"320px"`, `"20rem"`) and sets it via the `--input-width` CSS variable, so it\'s inherited by the field without needing `inputStyle`.',
             },
         },
     },
@@ -87,7 +87,7 @@ export const PreAdornment: Story = {
     args: {
         label: "Search",
         labelPosition: "inside",
-        preAdornment: <LuSearch />
+        preAdornment: <LuSearch />,
     },
 };
 

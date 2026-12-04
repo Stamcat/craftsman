@@ -13,19 +13,32 @@ The package is built with component-level entry points only.
 
 ```tsx
 import { Accordion } from "@stamcat/craftsman/Accordion";
+import { Avatar } from "@stamcat/craftsman/Avatar";
+import { Breadcrumb } from "@stamcat/craftsman/Breadcrumb";
+import { Bubble } from "@stamcat/craftsman/Bubble";
 import { Button } from "@stamcat/craftsman/Button";
+import { Calendar } from "@stamcat/craftsman/Calendar";
+import { Combobox } from "@stamcat/craftsman/Combobox";
+import { ContextMenu } from "@stamcat/craftsman/ContextMenu";
 import { Carousel } from "@stamcat/craftsman/Carousel";
 import { Checkbox } from "@stamcat/craftsman/Checkbox";
+import { Command } from "@stamcat/craftsman/Command";
+import { Dropdown } from "@stamcat/craftsman/Dropdown";
 import { DatePicker } from "@stamcat/craftsman/DatePicker";
 import { DateRangePicker } from "@stamcat/craftsman/DateRangePicker";
 import { Input } from "@stamcat/craftsman/Input";
+import { InputWrapper } from "@stamcat/craftsman/InputWrapper";
+import { InputOTP } from "@stamcat/craftsman/InputOTP";
 import { InputNumber } from "@stamcat/craftsman/InputNumber";
 import { InputPassword } from "@stamcat/craftsman/InputPassword";
 import { InputPhone } from "@stamcat/craftsman/InputPhone";
 import { Loader } from "@stamcat/craftsman/Loader";
+import { Menubar } from "@stamcat/craftsman/Menubar";
+import { NavigationMenu } from "@stamcat/craftsman/NavigationMenu";
 import { Modal } from "@stamcat/craftsman/Modal";
 import { Pagination } from "@stamcat/craftsman/Pagination";
 import { RadioButton } from "@stamcat/craftsman/RadioButton";
+import { Resizable } from "@stamcat/craftsman/Resizable";
 import { Select } from "@stamcat/craftsman/Select";
 import { Text } from "@stamcat/craftsman/Text";
 import { Textarea } from "@stamcat/craftsman/Textarea";
@@ -36,6 +49,11 @@ import { Tooltip } from "@stamcat/craftsman/Tooltip";
 import { Popover } from "@stamcat/craftsman/Popover";
 import { Notice } from "@stamcat/craftsman/Notice";
 import { SortableList } from "@stamcat/craftsman/SortableList";
+import { Tag } from "@stamcat/craftsman/Tag";
+import { Tabs } from "@stamcat/craftsman/Tabs";
+import { Sidebar } from "@stamcat/craftsman/Sidebar";
+import { Slider } from "@stamcat/craftsman/Slider";
+import { Progress } from "@stamcat/craftsman/Progress";
 ```
 
 The root `@stamcat/craftsman` export is a barrel re-exporting every component. It is a valid, optional convenience, but importing from it pulls the whole component set into a consuming app's module graph and can hurt tree shaking, increasing bundle size. Prefer the individual `@stamcat/craftsman/{Component}` subpaths shown above for both AI-generated and hand-written code.
@@ -90,15 +108,28 @@ Each entry links to the `AGENTS.md` co-located with that component's source for 
 | Component | Docs |
 |---|---|
 | Accordion | [../../src/components/Accordion/AGENTS.md](../../src/components/Accordion/AGENTS.md) |
+| Avatar | [../../src/components/Avatar/AGENTS.md](../../src/components/Avatar/AGENTS.md) |
+| Breadcrumb | [../../src/components/Breadcrumb/AGENTS.md](../../src/components/Breadcrumb/AGENTS.md) |
+| Bubble | [../../src/components/Bubble/AGENTS.md](../../src/components/Bubble/AGENTS.md) |
 | Button | [../../src/components/Button/AGENTS.md](../../src/components/Button/AGENTS.md) |
+| Calendar | [../../src/components/Calendar/AGENTS.md](../../src/components/Calendar/AGENTS.md) |
+| Combobox | [../../src/components/Combobox/AGENTS.md](../../src/components/Combobox/AGENTS.md) |
+| ContextMenu | [../../src/components/ContextMenu/AGENTS.md](../../src/components/ContextMenu/AGENTS.md) |
+| Command | [../../src/components/Command/AGENTS.md](../../src/components/Command/AGENTS.md) |
+| Dropdown | [../../src/components/Dropdown/AGENTS.md](../../src/components/Dropdown/AGENTS.md) |
 | Input | [../../src/components/Input/AGENTS.md](../../src/components/Input/AGENTS.md) |
+| InputWrapper | [../../src/components/Input/AGENTS.md](../../src/components/Input/AGENTS.md) |
+| InputOTP | [../../src/components/InputOTP/AGENTS.md](../../src/components/InputOTP/AGENTS.md) |
 | InputPassword | [../../src/components/InputPassword/AGENTS.md](../../src/components/InputPassword/AGENTS.md) |
 | Checkbox | [../../src/components/Checkbox/AGENTS.md](../../src/components/Checkbox/AGENTS.md) |
 | RadioButton | [../../src/components/RadioButton/AGENTS.md](../../src/components/RadioButton/AGENTS.md) |
+| Resizable | [../../src/components/Resizable/AGENTS.md](../../src/components/Resizable/AGENTS.md) |
 | Modal | [../../src/components/Modal/AGENTS.md](../../src/components/Modal/AGENTS.md) |
 | Pagination | [../../src/components/Pagination/AGENTS.md](../../src/components/Pagination/AGENTS.md) |
 | Carousel | [../../src/components/Carousel/AGENTS.md](../../src/components/Carousel/AGENTS.md) |
 | Loader | [../../src/components/Loader/AGENTS.md](../../src/components/Loader/AGENTS.md) |
+| Menubar | [../../src/components/Menubar/AGENTS.md](../../src/components/Menubar/AGENTS.md) |
+| NavigationMenu | [../../src/components/NavigationMenu/AGENTS.md](../../src/components/NavigationMenu/AGENTS.md) |
 | Textarea | [../../src/components/Textarea/AGENTS.md](../../src/components/Textarea/AGENTS.md) |
 | Select | [../../src/components/Select/AGENTS.md](../../src/components/Select/AGENTS.md) |
 | InputPhone | [../../src/components/InputPhone/AGENTS.md](../../src/components/InputPhone/AGENTS.md) |
@@ -113,8 +144,11 @@ Each entry links to the `AGENTS.md` co-located with that component's source for 
 | Toggle | [../../src/components/Toggle/AGENTS.md](../../src/components/Toggle/AGENTS.md) |
 | Notice | [../../src/components/Notice/AGENTS.md](../../src/components/Notice/AGENTS.md) |
 | SortableList | [../../src/components/SortableList/AGENTS.md](../../src/components/SortableList/AGENTS.md) |
-
-Not yet part of the documented public export surface: `Progress` (source exists but is incomplete — see Known Limitations).
+| Tag | [../../src/components/Tag/AGENTS.md](../../src/components/Tag/AGENTS.md) |
+| Tabs | [../../src/components/Tabs/AGENTS.md](../../src/components/Tabs/AGENTS.md) |
+| Sidebar | [../../src/components/Sidebar/AGENTS.md](../../src/components/Sidebar/AGENTS.md) |
+| Slider | [../../src/components/Slider/AGENTS.md](../../src/components/Slider/AGENTS.md) |
+| Progress | [../../src/components/Progress/AGENTS.md](../../src/components/Progress/AGENTS.md) |
 
 ## Code Block Rendering
 
@@ -278,7 +312,6 @@ Usage:
 
 1. The README now covers installation, theming, and getting-started usage; treat this skill and the per-component `AGENTS.md` files as the source of truth for deeper agent usage.
 2. Theme utilities exist in source but are not guaranteed public package exports.
-3. `Progress` exists in source but is incomplete and intentionally omitted from documentation for now.
 
 ## Safe Fallback Strategy for Agents
 

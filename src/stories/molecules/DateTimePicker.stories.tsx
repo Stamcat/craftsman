@@ -11,9 +11,7 @@ const formatDateTimeValue = (value: DateTimePickerProps["value"]): string => {
 };
 
 const DateTimeValuePreview = ({ value }: { value: DateTimePickerProps["value"] }) => (
-    <div style={{ marginTop: "10px", fontSize: "14px" }}>
-        Current value: {formatDateTimeValue(value)}
-    </div>
+    <div style={{ marginTop: "10px", fontSize: "14px" }}>Current value: {formatDateTimeValue(value)}</div>
 );
 
 const meta: Meta<typeof DateTimePicker> = {
@@ -21,7 +19,11 @@ const meta: Meta<typeof DateTimePicker> = {
     component: DateTimePicker,
     tags: ["autodocs"],
     decorators: [
-        (Story) => <div style={{ minHeight: "400px" }}><Story /></div>,
+        (Story) => (
+            <div style={{ minHeight: "400px" }}>
+                <Story />
+            </div>
+        ),
     ],
     parameters: {
         layout: "padded",
@@ -100,7 +102,13 @@ const WithErrorStory = (args: React.ComponentProps<typeof DateTimePicker>) => {
     const [value, setValue] = useState<DateTimePickerProps["value"]>(null);
     return (
         <>
-            <DateTimePicker {...args} label="Scheduled At" error="Please select a valid date and time." value={value} onChange={setValue} />
+            <DateTimePicker
+                {...args}
+                label="Scheduled At"
+                error="Please select a valid date and time."
+                value={value}
+                onChange={setValue}
+            />
             <DateTimeValuePreview value={value} />
         </>
     );
@@ -111,7 +119,16 @@ export const WithError: Story = {
 };
 
 export const Disabled: Story = {
-    render: (args) => <DateTimePicker {...args} label="Locked Date" value={new Date("2026-06-01T14:00:00")} onChange={() => {}} disabled />,
+    render: (args) => (
+        <DateTimePicker
+            {...args}
+            label="Locked Date"
+            value={new Date("2026-06-01T14:00:00")}
+            // eslint-disable-next-line @typescript-eslint/no-empty-function -- disabled control never fires onChange
+            onChange={() => {}}
+            disabled
+        />
+    ),
 };
 
 export const CustomWidth: Story = {
@@ -121,7 +138,7 @@ export const CustomWidth: Story = {
     parameters: {
         docs: {
             description: {
-                story: "The `width` prop accepts any CSS length (`\"50%\"`, `\"320px\"`) and sets it via the `--input-width` CSS variable.",
+                story: 'The `width` prop accepts any CSS length (`"50%"`, `"320px"`) and sets it via the `--input-width` CSS variable.',
             },
         },
     },

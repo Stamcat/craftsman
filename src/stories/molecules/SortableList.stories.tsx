@@ -28,7 +28,14 @@ function ControlledStringList(props: Partial<SortableListProps<string>>) {
             getKey={(item) => item}
             onReorder={setItems}
             renderItem={({ item, isDragging }) => (
-                <div className={isDragging ? "dragging" : undefined} style={{ padding: "8px 12px", background: "var(--gray50)", border: "1px solid var(--gray400)", borderRadius: 4 }}>
+                <div
+                    className={isDragging ? "dragging" : undefined}
+                    style={{
+                        padding: "8px 12px",
+                        background: "var(--gray50)",
+                        border: "1px solid var(--gray400)",
+                        borderRadius: 4,
+                    }}>
                     {item}
                 </div>
             )}
@@ -116,9 +123,18 @@ function DragHandleList() {
                 <div
                     className={isDragging ? "dragging" : undefined}
                     data-drop-edge={dropEdge ?? undefined}
-                    style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", background: "var(--white)", border: "1px solid var(--gray400)", borderRadius: 4 }}
-                >
-                    <span ref={dragHandleRef} style={{ cursor: "grab" }} aria-label="Drag handle">⠿</span>
+                    style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 8,
+                        padding: "8px 12px",
+                        background: "var(--white)",
+                        border: "1px solid var(--gray400)",
+                        borderRadius: 4,
+                    }}>
+                    <span ref={dragHandleRef} style={{ cursor: "grab" }} aria-label="Drag handle">
+                        ⠿
+                    </span>
                     <div style={{ flexGrow: 1 }}>
                         <strong>{item.title}</strong>
                         <div style={{ color: "var(--gray600)", fontSize: 12 }}>{item.owner}</div>
@@ -219,8 +235,12 @@ function TaskCard({ item, isDragging }: { item: Task; isDragging: boolean }) {
     return (
         <div
             className={isDragging ? "dragging" : undefined}
-            style={{ padding: "8px 12px", background: "var(--white)", border: "1px solid var(--gray400)", borderRadius: 4 }}
-        >
+            style={{
+                padding: "8px 12px",
+                background: "var(--white)",
+                border: "1px solid var(--gray400)",
+                borderRadius: 4,
+            }}>
             <strong>{item.title}</strong>
             <div style={{ color: "var(--gray600)", fontSize: 12 }}>{item.owner}</div>
         </div>
@@ -239,7 +259,9 @@ function TwoListBoard() {
                     items={backlog}
                     getKey={(item) => item.id}
                     onReorder={setBacklog}
-                    onReceive={(item, atIndex) => setBacklog((current) => [...current.slice(0, atIndex), item, ...current.slice(atIndex)])}
+                    onReceive={(item, atIndex) =>
+                        setBacklog((current) => [...current.slice(0, atIndex), item, ...current.slice(atIndex)])
+                    }
                     renderItem={({ item, isDragging }) => <TaskCard item={item} isDragging={isDragging} />}
                 />
             </div>
@@ -249,7 +271,9 @@ function TwoListBoard() {
                     items={inProgress}
                     getKey={(item) => item.id}
                     onReorder={setInProgress}
-                    onReceive={(item, atIndex) => setInProgress((current) => [...current.slice(0, atIndex), item, ...current.slice(atIndex)])}
+                    onReceive={(item, atIndex) =>
+                        setInProgress((current) => [...current.slice(0, atIndex), item, ...current.slice(atIndex)])
+                    }
                     renderItem={({ item, isDragging }) => <TaskCard item={item} isDragging={isDragging} />}
                 />
             </div>
@@ -301,4 +325,3 @@ export const TwoLists: Story = {
     },
     render: () => <TwoListBoard />,
 };
-

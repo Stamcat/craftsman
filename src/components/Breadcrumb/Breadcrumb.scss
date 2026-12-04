@@ -1,0 +1,62 @@
+@use "../../styles/utilities/_functions" as u;
+
+@layer cf-component {
+    .breadcrumb {
+        display: block;
+    }
+
+    .breadcrumb-list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: #{u.width("gutter", 0.25)};
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 14px;
+        color: #{u.color("gray700")};
+    }
+
+    .breadcrumb-item {
+        display: flex;
+        align-items: center;
+        gap: #{u.width("gutter", 0.25)};
+    }
+
+    .breadcrumb-link,
+    .breadcrumb-text,
+    .breadcrumb-page {
+        display: inline-flex;
+        align-items: center;
+        gap: #{u.width("gutter", 0.25)};
+    }
+
+    .breadcrumb-link {
+        color: #{u.color("gray700")};
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            color: #{u.color("blue500")};
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #{u.color("blue500")};
+            outline-offset: 2px;
+        }
+    }
+
+    .breadcrumb-page {
+        color: #{u.color("gray700")};
+        font-weight: 600;
+    }
+
+    .breadcrumb-separator {
+        color: #{u.color("gray400")};
+    }
+
+    .breadcrumb-ellipsis {
+        color: #{u.color("gray400")};
+    }
+}

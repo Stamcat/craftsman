@@ -68,12 +68,15 @@ export type WidthUnit = "px" | "rem" | "em" | "number";
 export const width = (w: LayoutWidthsType, multiplier: number = 1, unit: WidthUnit = "px"): string => {
     const value = widths[w as BuiltInWidthKey] ?? `var(--w-${w})`;
 
-    const numberExpr =
-        w === "column"
-            ? `((${value} / 1px) * ${multiplier}) + ((${widths.gutter} / 1px) * ${multiplier - 1})`
-            : multiplier === 1
-              ? `${value} / 1px`
-              : `(${value} / 1px) * ${multiplier}`;
+    let numberExpr: string;
+
+    if (w === "column") {
+        numberExpr = `((${value} / 1px) * ${multiplier}) + ((${widths.gutter} / 1px) * ${multiplier - 1})`;
+    } else if (multiplier === 1) {
+        numberExpr = `${value} / 1px`;
+    } else {
+        numberExpr = `(${value} / 1px) * ${multiplier}`;
+    }
 
     if (unit === "number") {
         return `calc(${numberExpr})`;

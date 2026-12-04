@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import React from "react";
 import { Button } from "../../components/Button/Button";
 import { Tooltip } from "../../components/Tooltip/Tooltip";
@@ -56,7 +56,12 @@ export const Placements: Story = {
     render: () => (
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", padding: "3rem" }}>
             {(["top", "bottom", "left", "right"] as const).map((p) => (
-                <Tooltip key={p} anchor={<Button variant="default">{p}</Button>} content={`Placement: ${p}`} placement={p} />
+                <Tooltip
+                    key={p}
+                    anchor={<Button variant="default">{p}</Button>}
+                    content={`Placement: ${p}`}
+                    placement={p}
+                />
             ))}
         </div>
     ),

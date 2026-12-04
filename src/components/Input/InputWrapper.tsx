@@ -32,7 +32,11 @@ export type LabeledInput = {
     width?: string;
 };
 
-export type InputWrapperProps = React.ComponentProps<"input" | "textarea" | "select"> & LabeledInput;
+export type InputWrapperProps = React.ComponentProps<"input" | "textarea" | "select"> &
+    LabeledInput & {
+        /** Optional helper text rendered below the control, alongside (not instead of) `error`. For non-error guidance, e.g. "Must be at least 8 characters." */
+        description?: React.ReactNode;
+    };
 
 /**
  * For accessibility, we recommend using assigning an ID to every Input element.
@@ -43,6 +47,7 @@ export const InputWrapper: React.FC<InputWrapperProps> = ({
     labelPosition = "top",
     required = false,
     error,
+    description,
     className,
     style,
     children,
@@ -51,15 +56,18 @@ export const InputWrapper: React.FC<InputWrapperProps> = ({
     onLabelClick,
     labelStyle,
     labelClassName,
-    width
+    width,
 }) => {
     const isControlled = value !== undefined;
+    const isInvalid = !isEmpty(error);
     const [uncontrolledHasInput, setUncontrolledHasInput] = useState(!isEmpty(defaultValue));
     const hasInput = isControlled ? !isEmpty(value) : uncontrolledHasInput;
 
     // reads the live DOM value so uncontrolled fields (defaultValue only, no onChange) update as the user types
     const handleFieldInput: React.FormEventHandler<HTMLDivElement> = (event) => {
-        if (isControlled) { return; }
+        if (isControlled) {
+            return;
+        }
         const target = event.target as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
         setUncontrolledHasInput(!isEmpty(target.value));
     };
@@ -69,17 +77,22 @@ export const InputWrapper: React.FC<InputWrapperProps> = ({
             data-label-position={labelPosition}
             data-required={required}
             data-has-input={hasInput}
+            data-invalid={isInvalid}
             className={clsx("input-wrapper", className)}
-            style={{ ...style, ...(width ? { "--input-width": width } as React.CSSProperties : undefined) }}
+            style={{ ...style, ...(width ? ({ "--input-width": width } as React.CSSProperties) : undefined) }}
             onInput={handleFieldInput}
-            onChange={handleFieldInput}
-        >
-
+            onChange={handleFieldInput}>
+            {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- native <label> already forwards activation to its associated control via keyboard */}
             <label onClick={onLabelClick} className={labelClassName} style={labelStyle}>
-                {!isEmpty(label) && <div className={clsx("input-label", labelPosition === "hidden" && "input-label--visually-hidden")}>{label}</div>}
+                {!isEmpty(label) && (
+                    <div className={clsx("input-label", labelPosition === "hidden" && "input-label--visually-hidden")}>
+                        {label}
+                    </div>
+                )}
                 {children}
             </label>
-            {!isEmpty(error) && <div className="input-error">{error}</div>}
+            {!isEmpty(description) && <div className="input-description">{description}</div>}
+            {isInvalid && <div className="input-error">{error}</div>}
         </div>
     );
 };

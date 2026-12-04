@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Carousel } from "../../components/Carousel/Carousel";
 import stam from "../assets/stam2.jpg";
 import kaluah from "../assets/kaluah.jpg";
@@ -7,10 +7,18 @@ import "./Carousel.scss";
 import { CarouselPageType } from "../../styles";
 
 const SLIDES = [
-    <figure><img src={stam} alt="Stam" loading="lazy" /><figcaption>Stam</figcaption></figure>,
-    <figure><img src={kaluah} alt="Kaluah" loading="lazy" /><figcaption>Kaluah</figcaption></figure>,
-    <figure><img src={tito} alt="Tito" loading="lazy" /><figcaption>Tito</figcaption></figure>,
-
+    <figure>
+        <img src={stam} alt="Stam" loading="lazy" />
+        <figcaption>Stam</figcaption>
+    </figure>,
+    <figure>
+        <img src={kaluah} alt="Kaluah" loading="lazy" />
+        <figcaption>Kaluah</figcaption>
+    </figure>,
+    <figure>
+        <img src={tito} alt="Tito" loading="lazy" />
+        <figcaption>Tito</figcaption>
+    </figure>,
 ];
 
 const meta: Meta<typeof Carousel> = {
@@ -65,4 +73,3 @@ export const FreeScroll: Story = {
         loop: true,
     },
 };
-

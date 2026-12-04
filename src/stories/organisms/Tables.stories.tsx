@@ -15,7 +15,7 @@ const meta: Meta = {
         docs: {
             description: {
                 component:
-                    'Craftsman does not wrap ag-grid-community with a custom component. We use ag-grid-community (and ag-grid-react) directly, exactly as documented upstream at https://www.ag-grid.com/react-data-grid/ — for advanced data visualization tables such as large sortable/filterable datasets.<br /><br />These stories showcase only the free Community feature set (client-side sorting, filtering, pagination, row selection, cell rendering, CSV export). AG Grid also offers Enterprise-only features (row grouping, pivoting, master/detail, server-side row model, Excel export, etc.) — those require a separate commercial license from AG Grid. It is the consumer\'s responsibility to obtain and configure an Enterprise license before enabling any Enterprise module.',
+                    "Craftsman does not wrap ag-grid-community with a custom component. We use ag-grid-community (and ag-grid-react) directly, exactly as documented upstream at https://www.ag-grid.com/react-data-grid/ — for advanced data visualization tables such as large sortable/filterable datasets.<br /><br />These stories showcase only the free Community feature set (client-side sorting, filtering, pagination, row selection, cell rendering, CSV export). AG Grid also offers Enterprise-only features (row grouping, pivoting, master/detail, server-side row model, Excel export, etc.) — those require a separate commercial license from AG Grid. It is the consumer's responsibility to obtain and configure an Enterprise license before enabling any Enterprise module.",
             },
         },
     },
@@ -50,7 +50,9 @@ function TableDemo({ title, code, children }: DemoProps) {
         <section style={sectionStyle}>
             <h3>{title}</h3>
             <div style={gridWrapperStyle}>{children}</div>
-            <code><pre>{code}</pre></code>
+            <code>
+                <pre>{code}</pre>
+            </code>
         </section>
     );
 }
@@ -117,11 +119,7 @@ function BasicGridDemo() {
 
 // ---- Row Selection ----
 
-const selectionColumnDefs: ColDef<Product>[] = [
-    { field: "name" },
-    { field: "category" },
-    { field: "price" },
-];
+const selectionColumnDefs: ColDef<Product>[] = [{ field: "name" }, { field: "category" }, { field: "price" }];
 
 const selectionCode = `<AgGridReact
     theme={themeQuartz}

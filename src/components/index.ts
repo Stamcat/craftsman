@@ -1,9 +1,25 @@
 export { Accordion } from "./Accordion/Accordion";
+export { Avatar, AvatarGroup } from "./Avatar/Avatar";
+export { Breadcrumb } from "./Breadcrumb/Breadcrumb";
+export { Bubble, BubbleGroup } from "./Bubble/Bubble";
 export { Button } from "./Button/Button";
+export { Calendar } from "./Calendar/Calendar";
+export { Combobox } from "./Combobox/Combobox";
+export { ContextMenu } from "./ContextMenu/ContextMenu";
+export { Command } from "./Command/Command";
+export { Dropdown } from "./Dropdown/Dropdown";
 export { Input } from "./Input/Input";
+// Multi-identifier export line (intentionally): keeps InputWrapper out of buildPackage's single-identifier
+// subpath auto-detection, since its real file lives at Input/InputWrapper.tsx, not InputWrapper/InputWrapper.tsx.
+// Its subpath export is wired manually in exports.ts instead — see PACKAGE_EXPORTS["./InputWrapper"].
+export { InputWrapper, type InputWrapperProps, type LabeledInput } from "./Input/InputWrapper";
+export { InputOTP } from "./InputOTP/InputOTP";
 export { InputPassword } from "./InputPassword/InputPassword";
 export { Loader } from "./Loader/Loader";
+export { Menubar } from "./Menubar/Menubar";
+export { NavigationMenu } from "./NavigationMenu/NavigationMenu";
 export { RadioButton } from "./RadioButton/RadioButton";
+export { Resizable } from "./Resizable/Resizable";
 export { Checkbox } from "./Checkbox/Checkbox";
 export { Textarea } from "./Textarea/Textarea";
 export { Text } from "./Text/Text";
@@ -24,4 +40,10 @@ export { Popover } from "./Popover/Popover";
 export { Notice } from "./Notice/Notice";
 export { SortableList } from "./SortableList/SortableList";
 export { Skeleton } from "./Skeleton/Skeleton";
+export { Tag } from "./Tag/Tag";
+export { Tabs } from "./Tabs/Tabs";
+export { Sidebar } from "./Sidebar/Sidebar";
+export { Slider } from "./Slider/Slider";
+export { Progress } from "./Progress/Progress";
 export * from "./Icons";
+export { Drawer } from "./Drawer/Drawer";

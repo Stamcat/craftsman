@@ -118,9 +118,8 @@ const preview: Preview = {
         },
 
         a11y: {
-            // 'todo' - show a11y violations in the test UI only
-            // 'error' - fail CI on a11y violations
-            // 'off' - skip a11y checks entirely
+            // eslint-disable-next-line sonarjs/todo-tag -- documents a literal config value, not a pending task
+            // Options: "todo" (test UI only), "error" (fail CI), "off" (skip checks entirely)
             test: "todo",
         },
     },
