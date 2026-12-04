@@ -17,6 +17,7 @@
   "kbd": "Deferring until a real-world usecase for this is identified",
   "label": "Use html",
   "questionnaire": "this is an applications responsibility to handle state management",
+  "radio-group": "Already handled with RadioButton - native HTML radio grouping via shared name gives roving keyboard nav for free; see RadioButton/AGENTS.md",
   "table": "For simple tables, just use <table> html. For advanced tables and large datasets, refer to organisms/tables for ag-grid-community examples"
 
 }

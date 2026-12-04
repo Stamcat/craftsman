@@ -38,6 +38,7 @@ import { NavigationMenu } from "@stamcat/craftsman/NavigationMenu";
 import { Modal } from "@stamcat/craftsman/Modal";
 import { Pagination } from "@stamcat/craftsman/Pagination";
 import { RadioButton } from "@stamcat/craftsman/RadioButton";
+import { Resizable } from "@stamcat/craftsman/Resizable";
 import { Select } from "@stamcat/craftsman/Select";
 import { Text } from "@stamcat/craftsman/Text";
 import { Textarea } from "@stamcat/craftsman/Textarea";
@@ -118,6 +119,7 @@ Each entry links to the `AGENTS.md` co-located with that component's source for 
 | InputPassword | [../../src/components/InputPassword/AGENTS.md](../../src/components/InputPassword/AGENTS.md) |
 | Checkbox | [../../src/components/Checkbox/AGENTS.md](../../src/components/Checkbox/AGENTS.md) |
 | RadioButton | [../../src/components/RadioButton/AGENTS.md](../../src/components/RadioButton/AGENTS.md) |
+| Resizable | [../../src/components/Resizable/AGENTS.md](../../src/components/Resizable/AGENTS.md) |
 | Modal | [../../src/components/Modal/AGENTS.md](../../src/components/Modal/AGENTS.md) |
 | Pagination | [../../src/components/Pagination/AGENTS.md](../../src/components/Pagination/AGENTS.md) |
 | Carousel | [../../src/components/Carousel/AGENTS.md](../../src/components/Carousel/AGENTS.md) |

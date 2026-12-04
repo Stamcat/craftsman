@@ -45,6 +45,7 @@ import { NavigationMenu } from "@stamcat/craftsman/NavigationMenu";
 import { Modal } from "@stamcat/craftsman/Modal";
 import { Pagination } from "@stamcat/craftsman/Pagination";
 import { RadioButton } from "@stamcat/craftsman/RadioButton";
+import { Resizable } from "@stamcat/craftsman/Resizable";
 import { Select } from "@stamcat/craftsman/Select";
 import { SelectWheel } from "@stamcat/craftsman/SelectWheel";
 import { Text } from "@stamcat/craftsman/Text";

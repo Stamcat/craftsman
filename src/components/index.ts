@@ -19,6 +19,7 @@ export { Loader } from "./Loader/Loader";
 export { Menubar } from "./Menubar/Menubar";
 export { NavigationMenu } from "./NavigationMenu/NavigationMenu";
 export { RadioButton } from "./RadioButton/RadioButton";
+export { Resizable } from "./Resizable/Resizable";
 export { Checkbox } from "./Checkbox/Checkbox";
 export { Textarea } from "./Textarea/Textarea";
 export { Text } from "./Text/Text";
