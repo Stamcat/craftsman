@@ -58,7 +58,7 @@ import { Popover } from "@stamcat/craftsman/Popover";
 import { Notice } from "@stamcat/craftsman/Notice";
 import { SortableList } from "@stamcat/craftsman/SortableList";
 import { Skeleton } from "@stamcat/craftsman/Skeleton";
-import { Tag } from "@stamcat/craftsman/Tag";
+import { Badge } from "@stamcat/craftsman/Badge";
 import { Tabs } from "@stamcat/craftsman/Tabs";
 import { Sidebar } from "@stamcat/craftsman/Sidebar";
 import { Slider } from "@stamcat/craftsman/Slider";
