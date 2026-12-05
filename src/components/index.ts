@@ -40,7 +40,7 @@ export { Popover } from "./Popover/Popover";
 export { Notice } from "./Notice/Notice";
 export { SortableList } from "./SortableList/SortableList";
 export { Skeleton } from "./Skeleton/Skeleton";
-export { Tag } from "./Tag/Tag";
+export { Badge } from "./Badge/Badge";
 export { Tabs } from "./Tabs/Tabs";
 export { Sidebar } from "./Sidebar/Sidebar";
 export { Slider } from "./Slider/Slider";

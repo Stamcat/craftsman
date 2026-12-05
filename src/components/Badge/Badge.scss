@@ -2,26 +2,22 @@
 @use "../../styles/utilities/mixins" as m;
 
 @layer cf-component {
-    .tag {
-        // :not(.token) excludes Prism/react-syntax-highlighter's JSX "tag" token class (e.g.
-        // Storybook's "Show code" panel), which collides with this component's own .tag class name.
-        &:not(.token) {
-            --tag-size: 1;
+    .badge {
+        --badge-size: 1;
 
-            display: inline-flex;
-            align-items: center;
-            gap: #{u.width("gutter", 0.25)};
-            @include m.padding-block(calc(2px * var(--tag-size)));
-            @include m.padding-inline(calc(8px * var(--tag-size)));
-            border: 1px solid transparent;
-            border-radius: #{u.width("gutter", 0.5)};
-            background-color: #{u.color("gray200")};
-            color: #{u.color("gray700")};
-            font-size: max(10px, calc(12px * var(--tag-size)));
-            font-weight: 600;
-            line-height: 1.4;
-            white-space: nowrap;
-        }
+        display: inline-flex;
+        align-items: center;
+        gap: #{u.width("gutter", 0.25)};
+        @include m.padding-block(calc(2px * var(--badge-size)));
+        @include m.padding-inline(calc(8px * var(--badge-size)));
+        border: 1px solid transparent;
+        border-radius: #{u.width("gutter", 0.5)};
+        background-color: #{u.color("gray200")};
+        color: #{u.color("gray700")};
+        font-size: max(10px, calc(12px * var(--badge-size)));
+        font-weight: 600;
+        line-height: 1.4;
+        white-space: nowrap;
 
         &--info {
             background-color: #{u.color("blue50")};
@@ -75,23 +71,23 @@
         }
     }
 
-    .tag-icon:not(.token) {
+    .badge-icon {
         display: inline-flex;
         flex: 0 0 auto;
-        font-size: calc(12px * var(--tag-size));
+        font-size: calc(12px * var(--badge-size));
     }
 
-    .tag-remove:not(.token) {
+    .badge-remove {
         display: inline-flex;
         flex: 0 0 auto;
         align-items: center;
         justify-content: center;
-        margin-inline-end: calc(-4px * var(--tag-size));
+        margin-inline-end: calc(-4px * var(--badge-size));
         padding: 0;
         border: none;
         background: transparent;
         color: inherit;
-        font-size: calc(13px * var(--tag-size));
+        font-size: calc(13px * var(--badge-size));
         cursor: pointer;
 
         &:hover:not(:disabled) {

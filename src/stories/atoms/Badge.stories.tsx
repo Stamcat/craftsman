@@ -1,24 +1,24 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { FaTag } from "react-icons/fa6";
-import { Tag } from "../../components/Tag/Tag";
+import { Badge } from "../../components/Badge/Badge";
 
-const RemovableTagList = () => {
+const RemovableBadgeList = () => {
     const [tags, setTags] = useState(["React", "TypeScript", "SCSS"]);
     return (
         <div style={{ display: "flex", gap: 8 }}>
             {tags.map((tag) => (
-                <Tag key={tag} variant="outline" onRemove={() => setTags(tags.filter((t) => t !== tag))}>
+                <Badge key={tag} variant="outline" onRemove={() => setTags(tags.filter((t) => t !== tag))}>
                     {tag}
-                </Tag>
+                </Badge>
             ))}
         </div>
     );
 };
 
-const meta: Meta<typeof Tag> = {
-    title: "Atoms/Tag",
-    component: Tag,
+const meta: Meta<typeof Badge> = {
+    title: "Atoms/Badge",
+    component: Badge,
     tags: ["autodocs"],
     argTypes: {
         variant: {
@@ -30,37 +30,37 @@ const meta: Meta<typeof Tag> = {
         },
     },
     args: {
-        children: "Tag",
+        children: "Badge",
         variant: "default",
     },
 };
 
 export default meta;
-type Story = StoryObj<typeof Tag>;
+type Story = StoryObj<typeof Badge>;
 
 export const Basic: Story = {};
 
 export const Variants: Story = {
     render: (args) => (
         <div style={{ display: "flex", gap: 8 }}>
-            <Tag {...args} variant="default">
+            <Badge {...args} variant="default">
                 Default
-            </Tag>
-            <Tag {...args} variant="info">
+            </Badge>
+            <Badge {...args} variant="info">
                 Info
-            </Tag>
-            <Tag {...args} variant="success">
+            </Badge>
+            <Badge {...args} variant="success">
                 Success
-            </Tag>
-            <Tag {...args} variant="warning">
+            </Badge>
+            <Badge {...args} variant="warning">
                 Warning
-            </Tag>
-            <Tag {...args} variant="error">
+            </Badge>
+            <Badge {...args} variant="error">
                 Error
-            </Tag>
-            <Tag {...args} variant="outline">
+            </Badge>
+            <Badge {...args} variant="outline">
                 Outline
-            </Tag>
+            </Badge>
         </div>
     ),
 };
@@ -73,7 +73,7 @@ export const WithIcon: Story = {
 };
 
 export const Removable: Story = {
-    render: () => <RemovableTagList />,
+    render: () => <RemovableBadgeList />,
 };
 
 export const AddTrigger: Story = {
