@@ -2,7 +2,7 @@
 
 ## [0.1.25-beta.0](https://github.com/Stamcat/craftsman/compare/v0.1.24...v0.1.25-beta.0) (2026-12-07)
 
-All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
+All notable changes to this project will be documented in this file. See [release-it](https://github.com/release-it/release-it) for commit guidelines.
 
 ## [0.1.24](https://github.com/Stamcat/craftsman/compare/v0.1.23...v0.1.24) (2026-12-05)
 
