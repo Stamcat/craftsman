@@ -10,6 +10,7 @@ export type PaginationProps = {
     onChange: (e: React.MouseEvent<HTMLButtonElement>) => void;
     className?: string;
     style?: React.CSSProperties;
+    "data-testid"?: string;
     /** Overrides for this component's user-facing strings; all default to English. */
     labels?: {
         nav?: string;
@@ -34,6 +35,7 @@ export const Pagination: React.FC<PaginationProps> = ({
     onChange,
     className,
     style,
+    "data-testid": dataTestId,
     showPages = 5,
     labels,
 }) => {
@@ -58,7 +60,11 @@ export const Pagination: React.FC<PaginationProps> = ({
     const jumpForwardIndex = (currentGroup + 1) * showPages;
 
     return (
-        <nav className={clsx("pagination", className)} style={style} aria-label={labels?.nav ?? "Pagination"}>
+        <nav
+            className={clsx("pagination", className)}
+            style={style}
+            data-testid={dataTestId}
+            aria-label={labels?.nav ?? "Pagination"}>
             <button
                 className="text"
                 value={0}

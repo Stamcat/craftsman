@@ -56,7 +56,8 @@ export const Badge: React.FC<BadgeProps> = (props) => {
                 className={clsx("badge", `badge--${variant}`, "badge--add", className)}
                 style={resolvedStyle}
                 onClick={onAdd}
-                disabled={disabled}>
+                disabled={disabled}
+                {...rest}>
                 <span className="badge-icon" aria-hidden="true">
                     {icon ?? <IoAddOutline />}
                 </span>

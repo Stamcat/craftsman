@@ -29,6 +29,7 @@ export type SortableListProps<T> = {
     disabled?: boolean;
     className?: string;
     style?: React.CSSProperties;
+    "data-testid"?: string;
     /** Identity for this list among a group of cross-list-enabled SortableLists; auto-generated if omitted. */
     listId?: string;
     /** Called when an item is dropped in from a different SortableList; return `items` unchanged to reject it. */
@@ -54,6 +55,7 @@ export const SortableList = <T,>({
     disabled,
     className,
     style,
+    "data-testid": dataTestId,
     listId,
     onReceive,
     labels,
@@ -133,7 +135,7 @@ export const SortableList = <T,>({
     }, [items, getKey, onReorder, disabled, resolvedListId, onReceive]);
 
     return (
-        <ul className={clsx("sortable-list", className)} style={style}>
+        <ul className={clsx("sortable-list", className)} style={style} data-testid={dataTestId}>
             <li className="sortable-list__live-region" aria-live="polite" aria-atomic="true">
                 {announcement}
             </li>

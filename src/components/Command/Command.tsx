@@ -31,6 +31,7 @@ export type CommandProps = {
     autoFocus?: boolean;
     className?: string;
     style?: React.CSSProperties;
+    "data-testid"?: string;
 };
 
 type CommandRow =
@@ -127,6 +128,7 @@ export const Command: React.FC<Readonly<CommandProps>> = ({
     autoFocus = true,
     className,
     style,
+    "data-testid": dataTestId,
 }) => {
     const inputId = useId();
     const listId = `${inputId}-listbox`;
@@ -142,7 +144,7 @@ export const Command: React.FC<Readonly<CommandProps>> = ({
     }, []);
 
     return (
-        <div className={clsx("command", className)} style={style}>
+        <div className={clsx("command", className)} style={style} data-testid={dataTestId}>
             <div className="command__input-wrapper">
                 <FaMagnifyingGlass size={14} className="command__search-icon" aria-hidden="true" />
                 <input

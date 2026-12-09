@@ -7,7 +7,7 @@ import "./InputOTP.scss";
 
 export type InputOTPProps = Pick<
     LabeledInput,
-    "label" | "labelPosition" | "error" | "required" | "labelStyle" | "labelClassName" | "onLabelClick"
+    "label" | "labelPosition" | "error" | "required" | "labelStyle" | "labelClassName" | "onLabelClick" | "data-testid"
 > & {
     /** Number of character boxes. Default: 6. */
     length?: number;
@@ -72,6 +72,7 @@ export const InputOTP: React.FC<Readonly<InputOTPProps>> = ({
     name,
     className,
     labels,
+    "data-testid": dataTestId,
 }) => {
     const generatedId = useId();
     const inputId = id || generatedId;
@@ -160,7 +161,8 @@ export const InputOTP: React.FC<Readonly<InputOTPProps>> = ({
             style={style}
             labelStyle={labelStyle}
             labelClassName={labelClassName}
-            onLabelClick={onLabelClick}>
+            onLabelClick={onLabelClick}
+            data-testid={dataTestId}>
             <fieldset className="input-otp__boxes" aria-label={labels?.group ?? "One-time code"}>
                 {chars.map((char, index) => (
                     <input

@@ -14,6 +14,7 @@ export type PopoverProps = {
     onOpenChange?: (open: boolean) => void;
     anchorStyles?: React.CSSProperties;
     contentStyles?: React.CSSProperties;
+    "data-testid"?: string;
 };
 
 /**
@@ -105,7 +106,7 @@ export const Popover: React.FC<PopoverProps> = (props) => {
     };
 
     return (
-        <div className={clsx("popover")}>
+        <div className={clsx("popover")} data-testid={props["data-testid"]}>
             <div
                 className={clsx("popover__anchor")}
                 ref={setReferenceEl}

@@ -101,6 +101,38 @@ See the [craftsman-style-utilities skill](../craftsman-style-utilities/SKILL.md#
 4. Prefer standard React props first; use custom props only when required.
 5. Prefer individual component imports (`@stamcat/craftsman/Button`) over the root barrel import (`@stamcat/craftsman`) to improve tree shaking and keep consuming app bundles small.
 
+## Testing Hooks (`data-testid`)
+
+Every component in this package accepts an optional `data-testid` prop for Playwright/unit-test selectors (`getByTestId`, `screen.getByTestId`, etc.). Prefer it over brittle selectors based on class names, text content, or DOM structure.
+
+```tsx
+import { Button } from "@stamcat/craftsman/Button";
+
+<Button data-testid="submit-button">Submit</Button>;
+```
+
+```ts
+// Playwright
+await page.getByTestId("submit-button").click();
+```
+
+```tsx
+// Testing Library
+screen.getByTestId("submit-button");
+```
+
+Rules for where the id lands in the DOM:
+
+- For most components, `data-testid` is applied to the single root element you'd expect to query (the button, the nav, the list, the dialog's content div, etc.).
+- For components that wrap a real native form control with label/error chrome (`Input`, `Textarea`, `Select`, `Combobox`, `SelectWheel`, `InputNumber`, `InputPassword`), `data-testid` is applied to the actual interactive control (the `<input>`/`<select>`), not the outer `InputWrapper` chrome — query it the same way you'd query a plain `<input>`.
+- `InputOTP` is the one exception among inputs: it renders multiple per-character boxes, so `data-testid` is applied to its single `InputWrapper` root instead of an individual box.
+- `Popover` and `Tooltip` apply it to their outer always-rendered wrapper (not the floating/anchor sub-elements, which only exist while open).
+- `Dropdown` applies it to its outer wrapper (not the inner trigger button).
+- `DatePicker`, `DateRangePicker`, `DateTimePicker`, and `TimePicker` forward it to their underlying `react-date-picker`/`@wojtekmaj` library root div automatically — no Craftsman-specific behavior to know here.
+- `SortableList` applies it to the root `<ul>`; query individual items by your own item data, not a per-item `data-testid` (none is generated per row).
+
+If a component you're using doesn't yet expose `data-testid` in its prop type, that's a bug — file it rather than resorting to text/class selectors.
+
 ## Component Index
 
 Each entry links to the `AGENTS.md` co-located with that component's source for props, behavior notes, and examples.

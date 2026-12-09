@@ -240,6 +240,7 @@ export const Combobox: React.FC<ComboboxProps> = ({
     className,
     style,
     width,
+    "data-testid": dataTestId,
 }) => {
     const generatedId = useId();
     const inputId = id || generatedId;
@@ -284,6 +285,7 @@ export const Combobox: React.FC<ComboboxProps> = ({
                     placeholder={placeholder}
                     disabled={disabled}
                     value={query}
+                    data-testid={dataTestId}
                     aria-expanded={open}
                     aria-controls={listId}
                     aria-autocomplete="list"
