@@ -10,6 +10,7 @@ use the library-internal rules under [.github/skills/](.github/skills/) instead:
 Full guidance has been split out for progressive loading:
 
 - **Global guidelines** (exports, hard rules, code block rendering, style utilities, theme authoring, `isEmpty`, code gen patterns, fallback strategy): see the [craftsman-component-usage skill](skills/craftsman-component-usage/SKILL.md).
+- **Testing hooks** (`data-testid` support for Playwright/unit tests, which DOM node receives it per component): see the [Testing Hooks section](skills/craftsman-component-usage/SKILL.md#testing-hooks-data-testid) of that same skill.
 - **Component-specific guidelines** (props, behavior notes, examples): each component has its own `AGENTS.md` co-located with its source, for example [src/components/Button/AGENTS.md](src/components/Button/AGENTS.md).
 - **Device/browser detection** (prefer `react-device-detect` over custom user-agent/viewport checks): see the [craftsman-device-detection skill](skills/craftsman-device-detection/SKILL.md).
 

@@ -61,6 +61,7 @@ export const SelectWheel: React.FC<SelectWheelProps> = (props) => {
         loop = false,
         disabled,
         labels,
+        "data-testid": dataTestId,
     } = props;
 
     const generatedId = useId();
@@ -142,6 +143,7 @@ export const SelectWheel: React.FC<SelectWheelProps> = (props) => {
                         readOnly
                         disabled={disabled}
                         value={displayValue}
+                        data-testid={dataTestId}
                         onFocus={onFocusField}
                     />
                     <Button

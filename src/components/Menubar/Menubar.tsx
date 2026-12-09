@@ -44,6 +44,7 @@ export type MenubarProps = {
     menus: MenubarMenu[];
     className?: string;
     style?: React.CSSProperties;
+    "data-testid"?: string;
 };
 
 type MenuRow =
@@ -575,7 +576,7 @@ const useMenubarState = (menus: MenubarMenu[]) => {
  * separators, icons, shortcuts, and one level of submenu nesting). Use `Dropdown` instead for a
  * single action menu anchored to one trigger, not a row of several.
  */
-export const Menubar: React.FC<Readonly<MenubarProps>> = ({ menus, className, style }) => {
+export const Menubar: React.FC<Readonly<MenubarProps>> = ({ menus, className, style, "data-testid": dataTestId }) => {
     const menuId = useId();
     const {
         openMenuIndex,
@@ -598,7 +599,7 @@ export const Menubar: React.FC<Readonly<MenubarProps>> = ({ menus, className, st
     } = useMenubarState(menus);
 
     return (
-        <div role="menubar" className={clsx("menubar", className)} style={style}>
+        <div role="menubar" className={clsx("menubar", className)} style={style} data-testid={dataTestId}>
             {menus.map((menu, index) => {
                 const open = openMenuIndex === index;
                 return (

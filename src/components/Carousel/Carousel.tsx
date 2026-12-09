@@ -17,6 +17,7 @@ export type CarouselProps = Omit<EmblaOptionsType, "slides"> & {
     slides?: React.ReactNode[];
     className?: string;
     style?: React.CSSProperties;
+    "data-testid"?: string;
     buttons?: boolean;
     pagination?: CarouselPageType;
     /** Overrides for this component's user-facing strings; all default to English. */
@@ -57,6 +58,7 @@ export const Carousel: React.FC<CarouselProps> = (props) => {
         slides = [],
         className,
         style,
+        "data-testid": dataTestId,
         buttons = true,
         pagination = "dots",
         direction,
@@ -115,7 +117,7 @@ export const Carousel: React.FC<CarouselProps> = (props) => {
         emblaApi?.scrollTo(index);
     };
     return (
-        <div className={clsx("carousel", className)} style={style} ref={containerRef}>
+        <div className={clsx("carousel", className)} style={style} data-testid={dataTestId} ref={containerRef}>
             <span className="carousel__live-region" aria-live="polite" aria-atomic="true">
                 {slides.length > 0 ? resolvedLabels.slideStatus(currentIndex + 1, slides.length) : undefined}
             </span>

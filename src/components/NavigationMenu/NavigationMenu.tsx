@@ -36,6 +36,7 @@ export type NavigationMenuProps = {
     ariaLabel?: string;
     className?: string;
     style?: React.CSSProperties;
+    "data-testid"?: string;
 };
 
 const isLinkArray = (content: NavigationMenuItem["content"]): content is NavigationMenuLink[] => Array.isArray(content);
@@ -135,6 +136,7 @@ export const NavigationMenu: React.FC<Readonly<NavigationMenuProps>> = ({
     ariaLabel = "Main",
     className,
     style,
+    "data-testid": dataTestId,
 }) => {
     const baseId = useId();
     const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -225,7 +227,11 @@ export const NavigationMenu: React.FC<Readonly<NavigationMenuProps>> = ({
     }, [openIndex, triggerEls, floatingEl]);
 
     return (
-        <nav aria-label={ariaLabel} className={clsx("navigation-menu", className)} style={style}>
+        <nav
+            aria-label={ariaLabel}
+            className={clsx("navigation-menu", className)}
+            style={style}
+            data-testid={dataTestId}>
             <ul className="navigation-menu__list">
                 {items.map((item, index) => {
                     const panelId = `${baseId}-${index}`;

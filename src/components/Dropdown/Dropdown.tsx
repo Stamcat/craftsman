@@ -40,6 +40,7 @@ export type DropdownProps = {
     onOpenChange?: (open: boolean) => void;
     className?: string;
     style?: React.CSSProperties;
+    "data-testid"?: string;
 };
 
 type MenuRow =
@@ -340,6 +341,7 @@ export const Dropdown: React.FC<Readonly<DropdownProps>> = ({
     onOpenChange,
     className,
     style,
+    "data-testid": dataTestId,
 }) => {
     const menuId = useId();
     const {
@@ -356,7 +358,7 @@ export const Dropdown: React.FC<Readonly<DropdownProps>> = ({
     } = useDropdownState(items, placement, controlledOpen, onOpenChange);
 
     return (
-        <div className={clsx("dropdown", className)} style={style}>
+        <div className={clsx("dropdown", className)} style={style} data-testid={dataTestId}>
             <button
                 ref={setTriggerEl}
                 type="button"

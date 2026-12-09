@@ -38,6 +38,7 @@ export type ContextMenuProps = {
     items: ContextMenuItem[];
     className?: string;
     style?: React.CSSProperties;
+    "data-testid"?: string;
 };
 
 type MenuRow =
@@ -488,7 +489,13 @@ const useContextMenuState = (items: ContextMenuItem[]) => {
  * checkboxes, radio groups, headings, separators, icons, shortcuts, and one level of submenu nesting.
  * Not for a menu anchored to a fixed trigger element (e.g. a "⋮" button) — compose `Popover` for that instead.
  */
-export const ContextMenu: React.FC<ContextMenuProps> = ({ children, items, className, style }) => {
+export const ContextMenu: React.FC<ContextMenuProps> = ({
+    children,
+    items,
+    className,
+    style,
+    "data-testid": dataTestId,
+}) => {
     const menuId = useId();
     const containerRef = useRef<HTMLDivElement>(null);
     const {
@@ -512,6 +519,7 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({ children, items, class
             ref={containerRef}
             className={clsx("context-menu", className)}
             style={style}
+            data-testid={dataTestId}
             onContextMenu={handleContextMenu}>
             {children}
             {open && (
