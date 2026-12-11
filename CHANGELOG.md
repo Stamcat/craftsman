@@ -1,5 +1,7 @@
 # Changelog
 
+## [0.1.26](https://github.com/Stamcat/craftsman/compare/v0.1.25...v0.1.26) (2026-12-11)
+
 ## [0.1.25](https://github.com/Stamcat/craftsman/compare/v0.1.25-beta.0...v0.1.25) (2026-12-09)
 
 ## [0.1.25-beta.0](https://github.com/Stamcat/craftsman/compare/v0.1.24...v0.1.25-beta.0) (2026-12-07)
