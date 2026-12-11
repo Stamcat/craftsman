@@ -26,6 +26,7 @@ export type ResizableProps = {
     onLayoutChange?: (sizes: number[]) => void;
     className?: string;
     style?: React.CSSProperties;
+    "data-testid"?: string;
 };
 
 const KEYBOARD_STEP = 2;
@@ -60,6 +61,7 @@ export const Resizable: React.FC<Readonly<ResizableProps>> = ({
     onLayoutChange,
     className,
     style,
+    "data-testid": dataTestId,
 }) => {
     const baseId = useId();
     const containerRef = useRef<HTMLDivElement>(null);
@@ -136,7 +138,11 @@ export const Resizable: React.FC<Readonly<ResizableProps>> = ({
     };
 
     return (
-        <div ref={containerRef} className={clsx("resizable", `resizable--${orientation}`, className)} style={style}>
+        <div
+            ref={containerRef}
+            className={clsx("resizable", `resizable--${orientation}`, className)}
+            style={style}
+            data-testid={dataTestId}>
             {panels.map((panel, index) => (
                 <Fragment key={panel.id ?? `panel-${index}`}>
                     <div

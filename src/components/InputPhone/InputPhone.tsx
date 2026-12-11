@@ -25,6 +25,7 @@ export const InputPhone: React.FC<InputProps> = ({
     className,
     inputStyle,
     width,
+    "data-testid": dataTestId,
     ...props
 }) => {
     const generatedId = useId();
@@ -52,6 +53,7 @@ export const InputPhone: React.FC<InputProps> = ({
             required={required}
             style={style}
             width={width}
+            data-testid={dataTestId}
             onLabelClick={handleLabelClick}>
             <PhoneInput defaultCountry={defaultCountry} inputStyle={inputStyle} {...props} ref={phoneInputRef} />
         </InputWrapper>

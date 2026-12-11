@@ -21,6 +21,7 @@ export interface ModalProps extends React.ComponentPropsWithoutRef<"div"> {
     footer?: React.ReactNode;
     /** Accessible name for the dialog. Defaults to `header` when it's a string, otherwise falls back to "Dialog". */
     ariaLabel?: string;
+    "data-testid"?: string;
 }
 
 type ModalState = {
@@ -120,6 +121,7 @@ export class Modal extends React.PureComponent<ModalProps, ModalState> {
             <div className={classNames} style={this.props.style}>
                 <div
                     className={clsx("content", modalType)}
+                    data-testid={this.props["data-testid"]}
                     data-is-closing={this.state.isClosing}
                     role="dialog"
                     aria-modal="true"

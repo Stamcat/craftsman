@@ -30,6 +30,8 @@ export type LabeledInput = {
     labelClassName?: string;
     /** Optional - Sets the field's width, accepts any CSS length e.g. "50%" or "50px" */
     width?: string;
+    /** Optional - Applied to the field's wrapping element, for components (e.g. DatePicker, Combobox, SelectWheel) whose interactive element isn't a plain native input/select/textarea. */
+    "data-testid"?: string;
 };
 
 export type InputWrapperProps = React.ComponentProps<"input" | "textarea" | "select"> &
@@ -57,6 +59,7 @@ export const InputWrapper: React.FC<InputWrapperProps> = ({
     labelStyle,
     labelClassName,
     width,
+    "data-testid": dataTestId,
 }) => {
     const isControlled = value !== undefined;
     const isInvalid = !isEmpty(error);
@@ -78,6 +81,7 @@ export const InputWrapper: React.FC<InputWrapperProps> = ({
             data-required={required}
             data-has-input={hasInput}
             data-invalid={isInvalid}
+            data-testid={dataTestId}
             className={clsx("input-wrapper", className)}
             style={{ ...style, ...(width ? ({ "--input-width": width } as React.CSSProperties) : undefined) }}
             onInput={handleFieldInput}

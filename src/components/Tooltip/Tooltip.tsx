@@ -12,6 +12,7 @@ export type TooltipProps = {
     showContent?: "hover" | "click";
     anchorStyles?: React.CSSProperties;
     contentStyles?: React.CSSProperties;
+    "data-testid"?: string;
 };
 
 /**
@@ -84,7 +85,7 @@ export const Tooltip: React.FC<TooltipProps> = (props) => {
     };
 
     return (
-        <div className={clsx("tooltip")}>
+        <div className={clsx("tooltip")} data-testid={props["data-testid"]}>
             {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions -- intentionally focusable trigger so hover-only tooltips remain keyboard-reachable regardless of the anchor content's own semantics */}
             <div
                 className={clsx("tooltip__anchor")}

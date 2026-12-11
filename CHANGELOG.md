@@ -1,5 +1,7 @@
 # Changelog
 
+## [0.1.25](https://github.com/Stamcat/craftsman/compare/v0.1.25-beta.0...v0.1.25) (2026-12-09)
+
 ## [0.1.25-beta.0](https://github.com/Stamcat/craftsman/compare/v0.1.24...v0.1.25-beta.0) (2026-12-07)
 
 All notable changes to this project will be documented in this file. See [release-it](https://github.com/release-it/release-it) for commit guidelines.
