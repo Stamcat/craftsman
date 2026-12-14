@@ -30,7 +30,7 @@ export default nextConfig;
 
 ## Getting started
 
-1. Import the package's global styles once at the root of your app.
+1. Import `@stamcat/craftsman/styles.css` once at the root of your app, before any component renders.
 2. Wrap your app in `ThemeProvider`, optionally passing a theme object to customize CSS variables.
 3. Import components from their individual entry points and use them like any other React component.
 
@@ -38,7 +38,7 @@ export default nextConfig;
 import { ThemeProvider } from "@stamcat/craftsman/styles";
 import { Button } from "@stamcat/craftsman/Button";
 import { Input } from "@stamcat/craftsman/Input";
-import "@stamcat/craftsman/styles/globalStyles.scss";
+import "@stamcat/craftsman/styles.css";
 
 const appTheme = {
 	root: {
@@ -58,11 +58,11 @@ export default function App() {
 
 ### RSC-safe setup
 
-Use this pattern in React Server Component architectures (for example Next.js App Router). Render `ThemeProvider` at the root with your theme object, and import global styles once at the application root.
+Use this pattern in React Server Component architectures (for example Next.js App Router). Render `ThemeProvider` at the root with your theme object, and import `styles.css` once at the application root.
 
 ```tsx
 import { ThemeProvider } from "@stamcat/craftsman/styles";
-import "@stamcat/craftsman/styles/globalStyles.scss";
+import "@stamcat/craftsman/styles.css";
 
 const appTheme = {
 	root: {
@@ -112,13 +112,25 @@ Each component has its own package entry point, e.g. `@stamcat/craftsman/Button`
 | Tooltip | `@stamcat/craftsman/Tooltip` |
 | Popover | `@stamcat/craftsman/Popover` |
 
+## Component styles
+
+Import the package's one consolidated stylesheet once, at your app root, before any component renders:
+
+```tsx
+import "@stamcat/craftsman/styles.css";
+```
+
+This applies **regardless of whether your app uses a bundler** — the same explicit-import pattern used by Radix UI, MUI, and Mantine. `styles.css` bundles every component's compiled CSS plus the global reset/base/dark-mode styles (what used to be the separate `styles/globalStyles.scss` import) into one file, so a single import is all that's required. A bundler can no longer tree-shake unused component CSS out of your bundle the way it previously could when each component's compiled JS carried its own `import './Component.css'` side effect — importing `styles.css` pulls in all component styles at once. If per-component CSS tree-shaking matters for your bundle size, file an issue — it isn't supported today.
+
+If you need to customize Sass variables (breakpoints, widths — see `@stamcat/craftsman/styles/config`) before compiling the global styles yourself, `@stamcat/craftsman/styles/globalStyles.scss` is still published as raw Sass for that workflow. It's an alternative to the global-styles portion of `styles.css`, not an additional required import — don't import both.
+
 ## Styling notes
 
 - `ThemeProvider` injects theme CSS variables and component override rules.
-- Global styles should be loaded once at app root.
+- `styles.css` should be loaded once at app root.
 - Base defaults are emitted in the `cf-base` layer and theme overrides in `cf-theme`.
 - For equal specificity, `cf-theme` overrides `cf-base`.
 - `theme.components.input` targets only non-radio and non-checkbox inputs.
 - `theme.root` and `theme.components.*` support JS style objects and raw CSS/Sass strings.
 - For Sass file workflows, import compiled CSS text via `*.scss?inline` and pass that string into the theme object.
-- Global styles ship a neutral-scale dark palette (`--white`/`--black`/`--text`/`--gray*`) applied automatically via `@media (prefers-color-scheme: dark)`, or manually by setting `data-theme="dark"` / `data-theme="light"` on `<html>` (or an ancestor) to override the OS preference. Brand/accent colors are untouched.
+- The dark palette (`--white`/`--black`/`--text`/`--gray*`) in `styles.css` applies automatically via `@media (prefers-color-scheme: dark)`, or manually by setting `data-theme="dark"` / `data-theme="light"` on `<html>` (or an ancestor) to override the OS preference. Brand/accent colors are untouched.

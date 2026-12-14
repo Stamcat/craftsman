@@ -1,5 +1,6 @@
 import fse from "fs-extra";
 import path from "path";
+import { compile } from "sass-embedded";
 import { EXPORTS, PACKAGE_EXPORTS } from "../exports";
 
 // DO NOT DELETE THIS FILE
@@ -209,6 +210,82 @@ const copyDir = (srcRelPath: string, destRelPath: string) => {
     });
 };
 
+const collectFiles = (dir: string, predicate: (filename: string) => boolean, acc: string[] = []) => {
+    for (const entry of fse.readdirSync(dir)) {
+        const fullPath = path.join(dir, entry);
+        if (fse.lstatSync(fullPath).isDirectory()) {
+            collectFiles(fullPath, predicate, acc);
+        } else if (predicate(fullPath)) {
+            acc.push(fullPath);
+        }
+    }
+    return acc;
+};
+
+// vite-plugin-lib-inject-css extracts each component's compiled CSS next to its .esm.js; Node's
+// native ESM/CJS loader has no handler for `.css` imports, so these are consolidated into a single
+// dist/styles.css (see exports.ts) instead of being imported directly by the compiled component JS.
+// globalStyles.scss is compiled in and prepended too, so consumers need exactly one CSS import
+// instead of a plain-CSS import plus a separately-compiled Sass side-effect import. The raw .scss
+// (and _config.scss) stay published separately for consumers who want to override Sass variables
+// (see src/styles/_config.scss) and recompile themselves instead of using the default dist/styles.css.
+const consolidateCompiledStyles = () => {
+    const distDir = path.join(process.cwd(), "dist");
+
+    if (!fse.existsSync(distDir)) {
+        console.log("no dist dir, skipping style consolidation");
+        return;
+    }
+
+    const cssFiles = collectFiles(distDir, (f) => f.endsWith(".css")).sort();
+
+    if (cssFiles.length === 0) {
+        console.log("no compiled css files found, skipping style consolidation");
+        return;
+    }
+
+    const globalStylesPath = path.join(process.cwd(), "src", "styles", "global", "globalStyles.scss");
+    const compiledGlobalStyles = fse.existsSync(globalStylesPath) ? compile(globalStylesPath).css.trim() : "";
+
+    // globalStyles.scss's own `@layer cf-base, cf-component, cf-theme;` order statement must land
+    // before any `@layer cf-component { ... }` block, so it goes first; the component stylesheets
+    // after it only declare `@layer cf-component` blocks with no competing order statement
+    const combined = [compiledGlobalStyles, ...cssFiles.map((f) => fse.readFileSync(f, "utf-8").trim())]
+        .filter(Boolean)
+        .join("\n\n");
+    fse.writeFileSync(path.join(distDir, "styles.css"), `${combined}\n`);
+    cssFiles.forEach((f) => fse.removeSync(f));
+
+    console.log(`consolidated globalStyles.scss + ${cssFiles.length} compiled stylesheet(s) into dist/styles.css`);
+};
+
+// the side-effect import left behind by vite-plugin-lib-inject-css; bundlers resolve it at build
+// time, but Node's native loader throws ERR_UNKNOWN_FILE_EXTENSION on a raw `.css` import
+const CSS_IMPORT_STATEMENT = /import\s*['"][^'"]+\.css['"];?/g;
+const EMPTY_CSS_COMMENT = /\/\*\s*empty css[\s\S]*?\*\//g;
+
+const stripCompiledCssImports = () => {
+    const distDir = path.join(process.cwd(), "dist");
+
+    if (!fse.existsSync(distDir)) {
+        return;
+    }
+
+    const jsFiles = collectFiles(distDir, (f) => f.endsWith(".js") || f.endsWith(".mjs"));
+    let strippedCount = 0;
+
+    for (const file of jsFiles) {
+        const source = fse.readFileSync(file, "utf-8");
+        const stripped = source.replace(CSS_IMPORT_STATEMENT, "").replace(EMPTY_CSS_COMMENT, "");
+        if (stripped !== source) {
+            fse.writeFileSync(file, stripped);
+            strippedCount += 1;
+        }
+    }
+
+    console.log(`stripped compiled css imports from ${strippedCount} file(s)`);
+};
+
 export class PackageBuilder {
     static main() {
         console.log("Beginning Build");
@@ -220,5 +297,9 @@ export class PackageBuilder {
         copyFile("AGENTS.md");
         // ships alongside root AGENTS.md so its relative skill links resolve
         copyDir("skills", "skills");
+        // must run after copyExtension (which recopies the raw .scss sources, not the compiled
+        // .css) so only vite's compiled-CSS output and its side-effect imports are touched
+        consolidateCompiledStyles();
+        stripCompiledCssImports();
     }
 }

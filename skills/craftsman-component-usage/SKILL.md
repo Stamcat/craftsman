@@ -58,6 +58,16 @@ import { Progress } from "@stamcat/craftsman/Progress";
 
 The root `@stamcat/craftsman` export is a barrel re-exporting every component. It is a valid, optional convenience, but importing from it pulls the whole component set into a consuming app's module graph and can hurt tree shaking, increasing bundle size. Prefer the individual `@stamcat/craftsman/{Component}` subpaths shown above for both AI-generated and hand-written code.
 
+## Component CSS
+
+Component stylesheets are not bundled into each component's compiled JS. Every consuming app must import the one consolidated stylesheet once at its root, regardless of bundler use — the same pattern Radix UI, MUI, and Mantine use:
+
+```tsx
+import "@stamcat/craftsman/styles.css";
+```
+
+`styles.css` bundles every component's compiled CSS plus the global reset/base/dark-mode styles into one file — this is the only CSS import most consumers need; don't also import `styles/globalStyles.scss` alongside it. It is not tree-shakeable per component — importing it pulls in all component styles even if the app only uses a few components. `ThemeProvider` does not inject this CSS automatically; it only injects per-theme CSS variable overrides (the `cf-theme` layer).
+
 ## Next.js consumers
 
 Next.js skips its build pipeline for `node_modules` by default, but Craftsman ships untranspiled (raw `.scss` sources, no per-target down-leveling). Any Next.js app consuming this package must add it to `transpilePackages` in `next.config.ts`/`next.config.js`:

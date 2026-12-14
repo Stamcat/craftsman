@@ -20,6 +20,11 @@ export const PACKAGE_EXPORTS = {
     [`./${EXPORTS.Styles}/globalStyles.scss`]: {
         default: `./src/${EXPORTS.Styles}/global/globalStyles.scss`,
     },
+    // consolidated output of every component's compiled CSS (see scripts/buildPackage.ts);
+    // must be imported explicitly by every consumer, bundled or not (see README.md)
+    "./styles.css": {
+        default: "./styles.css",
+    },
     [`./${EXPORTS.Styles}/config`]: {
         default: `./src/${EXPORTS.Styles}/_config.scss`,
     },
