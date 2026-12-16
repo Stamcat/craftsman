@@ -49,11 +49,11 @@ export const Progress: React.FC<Readonly<ProgressProps>> = ({
             aria-valuenow={clamped}
             aria-label={ariaLabel ?? (isDeterminate ? undefined : "Loading")}
             {...rest}>
-            <div className="progress-track">
-                <div className="progress-fill" />
+            <div className="progress__track">
+                <div className="progress__fill" />
             </div>
             {showValueLabel && percent !== undefined && (
-                <span className="progress-label" aria-hidden="true">
+                <span className="progress__label" aria-hidden="true">
                     {Math.round(percent)}%
                 </span>
             )}

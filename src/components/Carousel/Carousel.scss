@@ -5,7 +5,7 @@
     .carousel {
         position: relative;
 
-        &-live-region {
+        &__live-region {
             position: absolute;
             width: 1px;
             height: 1px;
@@ -17,21 +17,21 @@
             border: 0;
         }
 
-        &-viewport {
+        &__viewport {
             overflow: hidden;
         }
 
-        &-container {
+        &__container {
             display: flex;
             touch-action: pan-y pinch-zoom;
         }
 
-        &-slide {
+        &__slide {
             flex: 0 0 100%;
             min-width: 0;
         }
 
-        &-controls {
+        &__controls {
             display: inline-flex;
             justify-content: space-between;
             flex-flow: row nowrap;
@@ -40,12 +40,12 @@
             width: 100%;
         }
 
-        &-dots button {
+        &__dots button {
             @include m.margin-block(0);
             @include m.margin-inline(#{u.width("gutter", 0.125)});
         }
 
-        &-chevron {
+        &__chevron {
             :dir(rtl) & {
                 transform: scaleX(-1);
             }

@@ -36,7 +36,7 @@
             @extend %ios-picker-display;
         }
 
-        &:not([data-value-suffix]) &-display .ios-picker-scene {
+        &:not([data-value-suffix]) &-display .ios-picker__scene {
             position: relative;
 
             &::before {

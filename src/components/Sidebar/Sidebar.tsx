@@ -61,11 +61,11 @@ const SidebarItem: React.FC<SidebarItemProps> = ({ item, itemId, collapsed, dept
     const hasChildren = !isEmptyItems(item.items);
 
     return (
-        <li className="sidebar-item-wrapper" data-depth={depth}>
+        <li className="sidebar__item-wrapper" data-depth={depth}>
             <Tag
                 type={Tag === "button" ? "button" : undefined}
                 href={item.href}
-                className="sidebar-item"
+                className="sidebar__item"
                 data-active={item.active}
                 disabled={Tag === "button" ? item.disabled : undefined}
                 aria-disabled={Tag === "a" ? item.disabled : undefined}
@@ -73,14 +73,14 @@ const SidebarItem: React.FC<SidebarItemProps> = ({ item, itemId, collapsed, dept
                 title={collapsed && typeof item.label === "string" ? item.label : undefined}
                 onClick={item.disabled ? undefined : item.onClick}>
                 {item.icon ? (
-                    <span className="sidebar-item-icon" aria-hidden="true">
+                    <span className="sidebar__item-icon" aria-hidden="true">
                         {item.icon}
                     </span>
                 ) : null}
-                <span className="sidebar-item-label">{item.label}</span>
+                <span className="sidebar__item-label">{item.label}</span>
             </Tag>
             {hasChildren && !collapsed ? (
-                <ul className="sidebar-group">
+                <ul className="sidebar__group">
                     {(item.items ?? []).map((child, index) => (
                         <SidebarItem
                             key={resolveId(child, index, itemId)}
@@ -150,11 +150,11 @@ export const Sidebar: React.FC<Readonly<SidebarProps>> = ({
             }
             {...rest}>
             {collapsible || header ? (
-                <div className="sidebar-header">
+                <div className="sidebar__header">
                     {collapsible ? (
                         <button
                             type="button"
-                            className="sidebar-toggle"
+                            className="sidebar__toggle"
                             aria-expanded={!isCollapsed}
                             aria-label={resolveToggleLabel(isCollapsed, labels)}
                             onClick={toggleCollapsed}>
@@ -164,8 +164,8 @@ export const Sidebar: React.FC<Readonly<SidebarProps>> = ({
                     {header ? resolveSlot(header, isCollapsed) : null}
                 </div>
             ) : null}
-            <nav className="sidebar-nav">
-                <ul className="sidebar-group">
+            <nav className="sidebar__nav">
+                <ul className="sidebar__group">
                     {items.map((item, index) => {
                         const itemId = resolveId(item, index, generatedId);
                         return (
@@ -174,7 +174,7 @@ export const Sidebar: React.FC<Readonly<SidebarProps>> = ({
                     })}
                 </ul>
             </nav>
-            {footer ? <div className="sidebar-footer">{resolveSlot(footer, isCollapsed)}</div> : null}
+            {footer ? <div className="sidebar__footer">{resolveSlot(footer, isCollapsed)}</div> : null}
         </aside>
     );
 };

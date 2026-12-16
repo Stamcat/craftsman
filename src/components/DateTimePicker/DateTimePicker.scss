@@ -5,7 +5,7 @@
 @use "../DatePicker/datePickerShared";
 
 @layer cf-component {
-    .date-time-picker-live-region {
+    .date-time-picker__live-region {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -24,7 +24,7 @@
         @extend %border-box;
     }
 
-    .date-time-picker-wrapper {
+    .date-time-picker__wrapper {
         @include m.data(label-position, inside) {
             @include m.data(has-input, "false") {
                 &:not(:focus-within) {
@@ -115,13 +115,13 @@
     .date-time-picker {
         display: inline-block;
 
-        &-time-display {
+        &__time-display {
             margin-top: 8px;
             display: flex;
         }
     }
 
-    .date-time-picker-wrapper {
+    .date-time-picker__wrapper {
         display: inline-block;
     }
 }

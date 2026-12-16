@@ -118,29 +118,29 @@ export const Carousel: React.FC<CarouselProps> = (props) => {
     };
     return (
         <div className={clsx("carousel", className)} style={style} data-testid={dataTestId} ref={containerRef}>
-            <span className="carousel-live-region" aria-live="polite" aria-atomic="true">
+            <span className="carousel__live-region" aria-live="polite" aria-atomic="true">
                 {slides.length > 0 ? resolvedLabels.slideStatus(currentIndex + 1, slides.length) : undefined}
             </span>
-            <div className="carousel-viewport" ref={emblaRef}>
-                <div className="carousel-container">
+            <div className="carousel__viewport" ref={emblaRef}>
+                <div className="carousel__container">
                     {slides.map((slide, index) => (
-                        <div className="carousel-slide" key={`slide-${index}`}>
+                        <div className="carousel__slide" key={`slide-${index}`}>
                             {slide}
                         </div>
                     ))}
                 </div>
             </div>
 
-            <div className="carousel-controls">
+            <div className="carousel__controls">
                 {buttons && (
-                    <div className="carousel-buttons">
+                    <div className="carousel__buttons">
                         <Button
                             variant="text"
                             onClick={onPressPrev}
                             disabled={!canPrev}
                             name="prev"
                             aria-label={resolvedLabels.previous}>
-                            <FaAngleLeft size={24} aria-hidden="true" className="carousel-chevron" />
+                            <FaAngleLeft size={24} aria-hidden="true" className="carousel__chevron" />
                         </Button>
                         <Button
                             variant="text"
@@ -148,12 +148,12 @@ export const Carousel: React.FC<CarouselProps> = (props) => {
                             disabled={!canNext}
                             name="next"
                             aria-label={resolvedLabels.next}>
-                            <FaAngleRight size={24} aria-hidden="true" className="carousel-chevron" />
+                            <FaAngleRight size={24} aria-hidden="true" className="carousel__chevron" />
                         </Button>
                     </div>
                 )}
                 {pagination === "dots" && (
-                    <div className="carousel-dots">
+                    <div className="carousel__dots">
                         {slides.map((_, idx) => {
                             return (
                                 <Button

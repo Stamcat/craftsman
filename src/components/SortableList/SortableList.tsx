@@ -136,7 +136,7 @@ export const SortableList = <T,>({
 
     return (
         <ul className={clsx("sortable-list", className)} style={style} data-testid={dataTestId}>
-            <li className="sortable-list-live-region" aria-live="polite" aria-atomic="true">
+            <li className="sortable-list__live-region" aria-live="polite" aria-atomic="true">
                 {announcement}
             </li>
             {items.map((item, index) => (

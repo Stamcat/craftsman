@@ -163,7 +163,7 @@ export const InputOTP: React.FC<Readonly<InputOTPProps>> = ({
             labelClassName={labelClassName}
             onLabelClick={onLabelClick}
             data-testid={dataTestId}>
-            <fieldset className="input-otp-boxes" aria-label={labels?.group ?? "One-time code"}>
+            <fieldset className="input-otp__boxes" aria-label={labels?.group ?? "One-time code"}>
                 {chars.map((char, index) => (
                     <input
                         key={index}
@@ -179,7 +179,7 @@ export const InputOTP: React.FC<Readonly<InputOTPProps>> = ({
                         disabled={disabled}
                         value={char}
                         aria-label={(labels?.digit ?? ((i, len) => `Digit ${i} of ${len}`))(index + 1, length)}
-                        className={clsx("input", "input-otp-box", { "input-otp-box--filled": !!char })}
+                        className={clsx("input", "input-otp__box", { "input-otp__box--filled": !!char })}
                         onChange={(e) => handleBoxChange(index, e.target.value)}
                         onKeyDown={(e) => handleKeyDown(index, e)}
                         onPaste={(e) => handlePaste(index, e)}

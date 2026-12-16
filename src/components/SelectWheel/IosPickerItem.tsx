@@ -124,8 +124,8 @@ export const IosPickerItem = (props: IosPickerItemProps) => {
 
     useLayoutEffect(() => {
         const scene = rootNodeRef.current;
-        const viewport = scene?.querySelector<HTMLDivElement>(".ios-picker-viewport");
-        const sampleSlide = scene?.querySelector<HTMLDivElement>(".ios-picker-slide");
+        const viewport = scene?.querySelector<HTMLDivElement>(".ios-picker__viewport");
+        const sampleSlide = scene?.querySelector<HTMLDivElement>(".ios-picker__slide");
         if (!scene || !viewport || !sampleSlide) {
             return;
         }
@@ -173,18 +173,18 @@ export const IosPickerItem = (props: IosPickerItemProps) => {
             aria-valuetext={currentValueText}
             tabIndex={disabled ? -1 : 0}
             onKeyDown={onKeyDown}>
-            <div className="ios-picker-scene" ref={rootNodeRef}>
-                <div className={`ios-picker-viewport ios-picker-viewport--perspective-${perspective}`} ref={emblaRef}>
-                    <div className="ios-picker-container">
+            <div className="ios-picker__scene" ref={rootNodeRef}>
+                <div className={`ios-picker__viewport ios-picker__viewport--perspective-${perspective}`} ref={emblaRef}>
+                    <div className="ios-picker__container">
                         {Array.from({ length: slideCount }, (_, index) => (
-                            <div className="ios-picker-slide" key={index}>
+                            <div className="ios-picker__slide" key={index}>
                                 {slides ? slides[index] : index + offset}
                             </div>
                         ))}
                     </div>
                 </div>
             </div>
-            <div className="ios-picker-label">{label}</div>
+            <div className="ios-picker__label">{label}</div>
         </div>
     );
 };
