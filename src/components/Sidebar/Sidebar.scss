@@ -32,6 +32,7 @@
         &__footer {
             @include m.padding-block(#{u.width("gutter", 0.75)});
             @include m.padding-inline(#{u.width("gutter")});
+
             flex: 0 0 auto;
             white-space: nowrap;
         }
@@ -63,8 +64,10 @@
             align-items: center;
             gap: #{u.width("gutter", 0.5)};
             width: 100%;
+
             @include m.padding-block(#{u.width("gutter", 0.5)});
             @include m.padding-inline(#{u.width("gutter")});
+
             background-color: transparent;
             border: none;
             color: inherit;

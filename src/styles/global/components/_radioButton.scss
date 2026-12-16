@@ -9,7 +9,9 @@
         display: inline-grid;
         place-content: center;
         padding: 0;
+
         --radio-size: 1;
+
         width: calc(#{u.width("gutter")} * var(--radio-size));
         height: calc(#{u.width("gutter")} * var(--radio-size));
         border: 1px solid var(--blue600);

@@ -7,8 +7,10 @@
         display: flex;
         flex-direction: column;
         gap: #{u.width("gutter", 0.5)};
+
         @include m.padding-block(#{u.width("gutter")});
         @include m.padding-inline(#{u.width("gutter")});
+
         border: 1px solid var(--gray400);
         border-inline-start-width: 3px;
         background-color: var(--white);
@@ -21,7 +23,6 @@
         }
 
         &.success {
-            border-color: var(--green500);
             background-color: var(--green50);
             border-color: var(--green500);
         }
@@ -36,6 +37,7 @@
             border-color: var(--gray500);
             background-color: var(--gray50);
         }
+
         button.text {
             color: inherit;
         }
@@ -58,6 +60,7 @@
     .notice-text {
         flex-grow: 1;
         margin-top: #{u.width("gutter", 0.25)};
+
         span {
             display: block;
         }

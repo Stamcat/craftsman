@@ -7,7 +7,6 @@
 @use "./components/input";
 @use "./components/select";
 @use "../utilities/functions" as u;
-
 @layer cf-base, cf-component, cf-theme;
 
 @layer cf-theme {
@@ -39,7 +38,7 @@
         --gray900: #F3F2F2; // gray150
         --gray950: #F7F9F9; // gray100
         --gray980: #FCFDFD; // gray50
-        --gray999: #FFFFFF; // gray10
+        --gray999: #FFF; // gray10
     }
 
     // Automatic: follows the OS/browser color-scheme preference, unless the app opts out via data-theme="light".
@@ -65,7 +64,7 @@
     :root {
         color-scheme: light dark;
         font-synthesis: none;
-        text-rendering: optimizeLegibility;
+        text-rendering: optimizelegibility;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
@@ -93,11 +92,14 @@
         margin: 0;
         padding: 0;
     }
+
     ul {
         list-style: none;
     }
+
     body {
         @include t.body-typography;
+
         background-color: var(--white);
         -webkit-overflow-scrolling: touch;
         overscroll-behavior: contain;
@@ -113,15 +115,18 @@
     code:not(pre code) {
         @extend %code;
     }
+
     button {
         @extend %button-reset;
     }
+
     .button {
         @extend %button-styles;
     }
 
     input {
         @extend %input-base;
+
         &[type="checkbox"] {
             @extend %checkbox;
         }
@@ -130,10 +135,12 @@
             @extend %radio;
         }
     }
+
     figure {
         margin: 0;
         
     }
+
     textarea {
         @extend %input-base;
     }
@@ -141,14 +148,18 @@
     a {
         @extend %text-link;
     }
+
     select,
     ::picker(select) {
         appearance: base-select;
+
         @extend %input-base;    
     }
+
     select {
         @extend %select-styles;
     }
+
      // TODO: These h* declarations need to be moved somewhere not-terrible
     h1 {
         @include t.h1;
@@ -177,6 +188,7 @@
     p {
         @include t.p;
     }
+
     small {
         @include t.small;
     }

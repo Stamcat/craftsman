@@ -7,6 +7,7 @@
     inset-inline-start: #{u.width("gutter", 0.125)};
     font-size: #{u.width("text", 0.75)};
 }
+
 // This is in base layer because many components implement it.
 @layer cf-base {
     %input-adornment {
@@ -18,11 +19,13 @@
         display: inline-flex;
         align-items: center;
     }
+
     .input-wrapper {
         label {
             .input-label {
                 margin-bottom: #{u.width("gutter", 0.25)};
             }
+
             .input-label--visually-hidden {
                 position: absolute;
                 width: 1px;
@@ -63,6 +66,7 @@
                     margin-inline-end: #{u.width("gutter", 0.75)};
                 }
             }
+
             &.textarea {
                 label {
                     align-items: flex-start;
@@ -100,6 +104,7 @@
             --react-international-phone-height: 50px;
             --react-international-phone-border-radius: 8px;
             --react-international-phone-border-color: #c0c0c0ff;
+
             position: relative;
 
             .input-label {
@@ -107,8 +112,10 @@
                 background-color: var(--white);
                 z-index: 1;
                 width: fit-content;
+
                 @include m.padding-block(0);
                 @include m.padding-inline(5px);
+
                 top: #{u.width(gutter, 0.45)};
                 inset-inline-start: #{u.width(gutter, 0.25)};
                 pointer-events: none;
@@ -133,6 +140,7 @@
             &:focus-within {
                 .input-label {
                     @include inside-input-label-floating;
+
                     color: var(--blue500);
                 }
 
@@ -168,11 +176,13 @@
             }
         }
     }
+
     .input-field {
         position: relative;
         display: inline-flex;
         align-items: center;
         width: var(--input-width, auto);
+
         // this is ai slop that caused bugs with radio button and checkbox
         // > .input {
             // width: auto;
@@ -185,6 +195,7 @@
                 padding-inline-end: #{u.width("gutter", 1.5)};
             }
         }
+
         &[data-has-pre-adornment="true"] {
             > .input {
                 padding-inline-start: #{u.width("gutter", 1.75)};
@@ -195,10 +206,13 @@
 
     .input-end-adornment {
         @extend %input-adornment;
+
         inset-inline-end: #{u.width("gutter", 0.5)};
     }
+
     .input-pre-adornment {
         @extend %input-adornment;
+
         inset-inline-start: #{u.width("gutter", 0.5)};
     }
 
@@ -207,11 +221,13 @@
         font-size: #{u.width("text", 0.75)};
         color: var(--red600);
     }
+
     .input-description {
         margin-top: #{u.width("gutter", 0.25)};
         font-size: #{u.width("text", 0.75)};
         color: var(--gray500);
     }
+
     .input-view-toggle {
         padding: 0;
         display: inline-flex;

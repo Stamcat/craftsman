@@ -10,15 +10,17 @@
         background-color: #{u.color("white")};
         border: 1px solid #{u.color("gray200")};
         border-radius: 8px;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
         overflow: hidden;
 
         &__input-wrapper {
             display: flex;
             align-items: center;
             gap: #{u.width("gutter", 0.5)};
+
             @include m.padding-block(#{u.width("gutter", 0.5)});
             @include m.padding-inline(#{u.width("gutter", 0.75)});
+
             border-bottom: 1px solid #{u.color("gray200")};
         }
 
@@ -51,6 +53,7 @@
         &__empty {
             @include m.padding-block(#{u.width("gutter", 0.5)});
             @include m.padding-inline(#{u.width("gutter", 0.75)});
+
             color: #{u.color("gray600")};
             font-size: #{u.width("text", 0.875)};
         }
@@ -58,12 +61,14 @@
         &__separator {
             height: 1px;
             background-color: #{u.color("gray200")};
+
             @include m.margin-block(#{u.width("gutter", 0.25)});
         }
 
         &__heading {
             @include m.padding-block(#{u.width("gutter", 0.3)});
             @include m.padding-inline(#{u.width("gutter", 0.75)});
+
             color: #{u.color("gray500")};
             font-size: 11px;
             font-weight: 700;
@@ -75,8 +80,10 @@
             display: flex;
             align-items: center;
             gap: #{u.width("gutter", 0.5)};
+
             @include m.padding-block(#{u.width("gutter", 0.5)});
             @include m.padding-inline(#{u.width("gutter", 0.75)});
+
             border-radius: 6px;
             color: #{u.color("gray800")};
             font-size: #{u.width("text", 0.875)};

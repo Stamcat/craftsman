@@ -65,33 +65,27 @@
 
 // Logical-property shorthands — write inline/block start+end in one declaration.
 @mixin margin-inline($start, $end: $start) {
-    margin-inline-start: $start;
-    margin-inline-end: $end;
+    margin-inline: $start $end;
 }
 
 @mixin margin-block($start, $end: $start) {
-    margin-block-start: $start;
-    margin-block-end: $end;
+    margin-block: $start $end;
 }
 
 @mixin padding-inline($start, $end: $start) {
-    padding-inline-start: $start;
-    padding-inline-end: $end;
+    padding-inline: $start $end;
 }
 
 @mixin padding-block($start, $end: $start) {
-    padding-block-start: $start;
-    padding-block-end: $end;
+    padding-block: $start $end;
 }
 
 @mixin inset-inline($start, $end: $start) {
-    inset-inline-start: $start;
-    inset-inline-end: $end;
+    inset-inline: $start $end;
 }
 
 @mixin inset-block($start, $end: $start) {
-    inset-block-start: $start;
-    inset-block-end: $end;
+    inset-block: $start $end;
 }
 
 // Container queries.

@@ -17,21 +17,27 @@
         display: flex;
         flex-grow: 1;
         flex-shrink: 0;
+
         @extend %input-base;
+
         width: auto;
+
         @include m.padding-block(6px);
         @include m.padding-inline(8px);
     }
     %date-picker-input-group {
         // min-width: calc((4px * 3) + 0.54em * 8 + 0.217em * 2);
         flex-grow: 1;
+
         @include m.padding-block(0);
         @include m.padding-inline(2px);
+
         box-sizing: content-box;
     }
     %date-picker-divider {
         @include m.padding-block(1px);
         @include m.padding-inline(0);
+
         white-space: pre;
     }
     %date-picker-leading-zero-divider {
@@ -46,22 +52,20 @@
         padding: 1px;
         border: 0;
         background: none;
-        color: currentColor;
+        color: currentcolor;
         font: inherit;
         box-sizing: content-box;
-        -webkit-appearance: textfield;
-        -moz-appearance: textfield;
         appearance: textfield;
+
         &[name="year"] {
             min-width: calc(4ch + 2px);
         }
+
         &:disabled {
             background-color: unset;
         }
     }
     %date-picker-input-spinner {
-        -webkit-appearance: none;
-        -moz-appearance: none;
         appearance: none;
         margin: 0;
     }
@@ -71,8 +75,10 @@
     }
     %date-picker-button {
         border: 0;
+
         @include m.padding-block(4px);
         @include m.padding-inline(7px, 4px);
+
         &:hover {
             background: transparent;
         }

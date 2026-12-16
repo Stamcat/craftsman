@@ -44,12 +44,13 @@
             overflow-y: auto;
             background-color: #{u.color("white")};
             border-radius: 8px;
-            box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+            box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
         }
 
         &__empty {
             @include m.padding-block(#{u.width("gutter", 0.5)});
             @include m.padding-inline(#{u.width("gutter", 0.75)});
+
             color: #{u.color("gray600")};
             font-size: #{u.width("text", 0.875)};
         }
@@ -59,8 +60,10 @@
             align-items: center;
             justify-content: space-between;
             gap: #{u.width("gutter", 0.5)};
+
             @include m.padding-block(#{u.width("gutter", 0.5)});
             @include m.padding-inline(#{u.width("gutter", 0.75)});
+
             border-radius: 6px;
             color: #{u.color("gray800")};
             font-size: #{u.width("text", 0.875)};

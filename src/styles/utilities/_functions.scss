@@ -5,7 +5,6 @@
 // Register custom width/spacing keys via `@use ... with ($extra-widths: (sidebar: 280))` before
 // any other craftsman import — merged into $width-defaults below so width(sidebar) stops erroring.
 $extra-widths: () !default;
-
 $width-defaults: map.merge(
 	(
 		text: cfg.$w-text,
@@ -51,12 +50,15 @@ $extra-scales: () !default;
 
 	@return string.unquote("var(--#{$scale-name}-#{$key})");
 }
+
 // internal function
 @function width-var($name) {
 	@if not map.has-key($width-defaults, $name) {
 		@error "Unknown width key `#{$name}`. Register it via `$extra-widths` (see the craftsman-style-utilities skill) or use the key directly in CSS with `var(--w-#{$name})`.";
 	}
+
 	@return string.unquote("var(--w-#{$name})");
+
     // $fallback: map.get($width-defaults, $name);
 	// @return string.unquote("var(--w-#{$name}, #{$fallback}px)");
 }
@@ -65,7 +67,6 @@ $extra-scales: () !default;
 	$value: width-var($name);
 	$gutter: width-var(gutter);
 	$gutter-steps: $multiplier - 1;
-
 	$number-expr: "#{$value} / 1px";
 
 	@if $name == column {
@@ -92,6 +93,7 @@ $extra-scales: () !default;
 
 	@return string.unquote("calc(#{$value} * #{$multiplier})");
 }
+
 // internal function
 @function media($bp) {
 	@if $bp == mobile {

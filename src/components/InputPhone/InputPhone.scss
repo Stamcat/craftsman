@@ -1,6 +1,7 @@
 @use "../../styles/global/components/input";
 @use "../../styles/utilities/_functions" as u;
 @use "../../styles/utilities/mixins" as m;
+
 @layer cf-component {
     .inputPhone {
         &[data-label-position="inside"] {
@@ -33,8 +34,7 @@
                     var(--react-international-phone-border-color, gainsboro)
                 );
             margin: 0;
-            appearance: button;
-            -webkit-appearance: button;
+            appearance: auto;
             background-color: var(
                 --react-international-phone-country-selector-background-color,
                 var(--react-international-phone-background-color, white)
@@ -44,7 +44,7 @@
             user-select: none;
 
             &:hover {
-                background-color: unset; //var(--react-international-phone-country-selector-background-color-hover, whitesmoke);
+                background-color: unset; // var(--react-international-phone-country-selector-background-color-hover, whitesmoke);
             }
 
             &--hide-dropdown {
@@ -112,14 +112,16 @@
             width: 300px;
             max-height: 200px;
             flex-direction: column;
+
             @include m.padding-block(4px);
             @include m.padding-inline(0);
+
             margin: 0;
             background-color: var(
                 --react-international-phone-dropdown-item-background-color,
                 var(--react-international-phone-background-color, white)
             );
-            box-shadow: var(--react-international-phone-dropdown-shadow, 2px 2px 16px rgba(0, 0, 0, 0.25));
+            box-shadow: var(--react-international-phone-dropdown-shadow, 2px 2px 16px rgb(0 0 0 / 25%));
             color: var(
                 --react-international-phone-dropdown-item-text-color,
                 var(--react-international-phone-text-color, #222)
@@ -142,6 +144,7 @@
                 min-height: var(--react-international-phone-dropdown-item-height, 28px);
                 box-sizing: border-box;
                 align-items: center;
+
                 @include m.padding-block(2px);
                 @include m.padding-inline(8px);
 
@@ -199,8 +202,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
+
             @include m.padding-block(0);
             @include m.padding-inline(8px);
+
             border: 1px solid
                 var(
                     --react-international-phone-dial-code-preview-border-color,
@@ -249,8 +254,10 @@
                 min-width: 0;
                 height: var(--react-international-phone-height, 36px);
                 box-sizing: border-box;
+
                 @include m.padding-block(0);
                 @include m.padding-inline(8px);
+
                 border: 1px solid var(--react-international-phone-border-color, gainsboro);
                 border-radius: var(--react-international-phone-border-radius, 4px);
                 margin: 0;

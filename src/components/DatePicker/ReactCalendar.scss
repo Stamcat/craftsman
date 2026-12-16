@@ -5,8 +5,8 @@
 @layer cf-component {
     .react-calendar,
     .react-calendar *,
-    .react-calendar *:before,
-    .react-calendar *:after {
+    .react-calendar *::before,
+    .react-calendar *::after {
         @extend %border-box;
     }
 
@@ -31,6 +31,7 @@
         width: 50%;
         margin: 0.5em;
     }
+
     .react-calendar button {
         margin: 0;
         border: 0;
@@ -91,6 +92,7 @@
     .react-calendar__century-view__decades__decade--neighboringCentury {
         color: #757575;
     }
+
     .react-calendar__tile:disabled {
         background-color: #f0f0f0;
         color: #ababab;
@@ -138,23 +140,28 @@
     .react-calendar--selectRange .react-calendar__tile--hover {
         background-color: #e6e6e6;
     }
+
     .react-calendar {
         border-color: #{u.color("gray400")};
     }
+
     .react-calendar button {
         justify-content: center;
     }
+
     .react-calendar {
         button {
             border-radius: unset;
+
             @include m.padding-block(12px);
-            @include m.padding-inline(0px);
+            @include m.padding-inline(0);
         }
     }
+
     .react-calendar__year-view, .react-calendar__decade-view, .react-calendar__century-view {
         button {
             @include m.padding-block(18px);
-            @include m.padding-inline(0px);
+            @include m.padding-inline(0);
         }
     }
 

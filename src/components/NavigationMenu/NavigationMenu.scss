@@ -24,8 +24,10 @@
             border: none;
             background: none;
             border-radius: 6px;
+
             @include m.padding-block(#{u.width("gutter", 0.4)});
             @include m.padding-inline(#{u.width("gutter", 0.6)});
+
             cursor: pointer;
             font: inherit;
             font-size: 14px;
@@ -70,7 +72,7 @@
             background-color: #{u.color("white")};
             border: 1px solid #{u.color("gray200")};
             border-radius: 8px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
             padding: #{u.width("gutter", 0.5)};
             z-index: 1;
         }
@@ -89,8 +91,10 @@
             flex-direction: column;
             gap: #{u.width("gutter", 0.1)};
             border-radius: 6px;
+
             @include m.padding-block(#{u.width("gutter", 0.4)});
             @include m.padding-inline(#{u.width("gutter", 0.5)});
+
             color: inherit;
             text-decoration: none;
 

@@ -36,7 +36,9 @@
         &.drop-bottom::after {
             content: "";
             position: absolute;
+
             @include m.inset-inline(0);
+
             height: 2px;
             border-radius: 1px;
             background-color: #{u.color("blue500")};

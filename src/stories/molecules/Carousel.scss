@@ -4,9 +4,11 @@
 @layer cf-base {
     .carouselWrapper {
         width: 400px;
+
         img {
             width: 100%;
         }
+
         figcaption {
             position: absolute;
             bottom: 0;

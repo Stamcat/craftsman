@@ -8,8 +8,10 @@
         display: inline-flex;
         align-items: center;
         gap: #{u.width("gutter", 0.25)};
+
         @include m.padding-block(calc(2px * var(--badge-size)));
         @include m.padding-inline(calc(8px * var(--badge-size)));
+
         border: 1px solid transparent;
         border-radius: #{u.width("gutter", 0.5)};
         background-color: #{u.color("gray200")};

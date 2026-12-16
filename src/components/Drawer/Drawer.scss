@@ -41,9 +41,10 @@
 
     .drawer-overlay {
         --drawer-overlay-min-opacity: 0;
+
         position: absolute;
         inset: 0;
-        background: rgba(0, 0, 0, 0.5);
+        background: rgb(0 0 0 / 50%);
         opacity: max(var(--drawer-overlay-min-opacity), 1);
         pointer-events: auto;
         animation: drawer-fade-in 180ms ease-out;
@@ -53,12 +54,13 @@
         --drawer-drag-offset: 0px;
         --drawer-inset: 0px;
         --drawer-bleed-background: var(--white);
+
         position: absolute;
         display: flex;
         flex-direction: column;
         background: var(--white);
         color: var(--gray900);
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+        box-shadow: 0 12px 40px rgb(0 0 0 / 18%);
         outline: none;
         pointer-events: auto;
         touch-action: pan-y;

@@ -42,8 +42,10 @@
             &::before {
                 content: "";
                 position: absolute;
+
                 @include m.inset-block(50%, auto);
                 @include m.inset-inline(0);
+
                 height: 32px;
                 transform: translateY(-50%);
                 background-color: #{u.color("gray200")};
