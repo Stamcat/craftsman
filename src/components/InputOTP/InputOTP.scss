@@ -5,7 +5,7 @@
         display: inline-block;
     }
 
-    .input-otp__boxes {
+    .input-otp-boxes {
         display: inline-flex;
         gap: #{u.width("gutter", 0.5)};
         margin: 0;
@@ -14,7 +14,7 @@
         min-width: 0;
     }
 
-    .input-otp__box {
+    .input-otp-box {
         width: #{u.width("gutter", 2.5)};
         height: #{u.width("gutter", 2.5)};
         padding: 0;

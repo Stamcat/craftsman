@@ -69,7 +69,7 @@
 
     }
 
-    .input-wrapper.datePicker {
+    .input-wrapper.date-picker {
         @include m.data(label-position, inside) {
             @include m.data(has-input, "false") {
                 &:not(:focus-within) {

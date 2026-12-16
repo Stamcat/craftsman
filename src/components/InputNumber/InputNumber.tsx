@@ -55,7 +55,7 @@ export const InputNumber: React.FC<InputNumberProps> = ({
     return (
         <Input
             ref={inputRef}
-            className={clsx("inputNumber", className)}
+            className={clsx("input-number", className)}
             preAdornment={
                 <Button variant="text" onClick={onPressDown} aria-label="Decrease value">
                     {iconIncrement || <IoRemoveCircleOutline size="26" aria-hidden="true" />}

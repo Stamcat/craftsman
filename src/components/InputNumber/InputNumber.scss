@@ -4,7 +4,7 @@
 @use "../../styles/utilities/mixins" as m;
 
 @layer cf-component {
-    .inputNumber {
+    .input-number {
         &.input-wrapper[data-label-position="inside"] .input-label {
             inset-inline-start: 40px;
         }

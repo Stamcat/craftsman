@@ -3,12 +3,12 @@
 @use "./iosPickerDisplay";
 
 @layer cf-component {
-    .selectWheel {
+    .select-wheel {
         position: relative;
         display: inline-flex;
         width: var(--input-width, fit-content);
 
-        &__field {
+        &-field {
             position: relative;
             width: 100%;
 
@@ -32,11 +32,11 @@
             }
         }
 
-        &__display {
+        &-display {
             @extend %ios-picker-display;
         }
 
-        &:not([data-value-suffix]) &__display .ios-picker__scene {
+        &:not([data-value-suffix]) &-display .ios-picker-scene {
             position: relative;
 
             &::before {

@@ -3,7 +3,7 @@
 @use "../../styles/utilities/mixins" as m;
 
 @layer cf-component {
-    .inputPhone {
+    .input-phone {
         &[data-label-position="inside"] {
             .input-label {
                 top: 15px;

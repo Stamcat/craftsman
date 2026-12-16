@@ -12,7 +12,7 @@
         gap: #{u.width("gutter", 0.5)};
         width: 100%;
 
-        &__track {
+        &-track {
             flex: 1;
             height: var(--progress-height);
             border-radius: #{u.width("gutter", 0.25)};
@@ -20,7 +20,7 @@
             overflow: hidden;
         }
 
-        &__fill {
+        &-fill {
             height: 100%;
             width: var(--progress-value);
             background: var(--progress-color);
@@ -28,14 +28,14 @@
             transition: width 0.2s ease;
         }
 
-        &__label {
+        &-label {
             font-size: 0.8em;
             color: var(--progress-track-color);
             white-space: nowrap;
         }
 
         &--indeterminate {
-            .progress__fill {
+            .progress-fill {
                 width: 40%;
                 animation: progress-indeterminate 1.4s ease-in-out infinite;
             }
@@ -53,7 +53,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .progress--indeterminate .progress__fill {
+        .progress--indeterminate .progress-fill {
             animation: none;
             width: var(--progress-value, 100%);
         }

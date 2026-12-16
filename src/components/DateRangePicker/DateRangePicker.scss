@@ -12,7 +12,7 @@
         @extend %border-box;
     }
 
-    .dateRangePicker {
+    .date-range-picker {
         @include m.data(label-position, inside) {
             @include m.data(has-input, "false") {
                 &:not(:focus-within) {

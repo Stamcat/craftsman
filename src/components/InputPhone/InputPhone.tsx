@@ -46,7 +46,7 @@ export const InputPhone: React.FC<InputProps> = ({
     return (
         <InputWrapper
             id={inputId}
-            className={clsx("inputPhone", className)}
+            className={clsx("input-phone", className)}
             label={label}
             labelPosition={labelPosition}
             error={error}

@@ -42,7 +42,7 @@ export const SelectWheelDisplay: React.FC<SelectWheelDisplayProps> = (props) => 
     }
 
     return (
-        <div className="selectWheel__display" ref={floatingRef} style={style}>
+        <div className="select-wheel-display" ref={floatingRef} style={style}>
             <IosPickerItem
                 slideCount={options.length}
                 perspective="center"

@@ -65,7 +65,7 @@
             }
         }
 
-        .ios-picker__scene {
+        .ios-picker-scene {
             width: max-content;
             height: 100%;
             overflow: hidden;
@@ -76,7 +76,7 @@
             touch-action: pan-x;
         }
 
-        .ios-picker__viewport {
+        .ios-picker-viewport {
             height: 32px;
             width: 100%;
             perspective: 1000px;
@@ -85,28 +85,28 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        .ios-picker__viewport--perspective-left {
+        .ios-picker-viewport--perspective-left {
             perspective-origin: calc(50% + 130px) 50%;
             transform: translateX(27px);
         }
 
-        .ios-picker__viewport--perspective-right {
+        .ios-picker-viewport--perspective-right {
             perspective-origin: calc(50% - 130px) 50%;
             transform: translateX(-27px);
         }
 
-        .ios-picker__viewport--perspective-center {
+        .ios-picker-viewport--perspective-center {
             perspective-origin: 50% 50%;
         }
 
-        .ios-picker__container {
+        .ios-picker-container {
             height: 100%;
             width: 100%;
             transform-style: preserve-3d;
             will-change: transform;
         }
 
-        .ios-picker__slide {
+        .ios-picker-slide {
             width: 100%;
             height: 100%;
             text-align: center;
@@ -117,7 +117,7 @@
             opacity: 0;
         }
 
-        .ios-picker__label {
+        .ios-picker-label {
             font-weight: 700;
             white-space: nowrap;
             pointer-events: none;
