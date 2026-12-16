@@ -105,6 +105,7 @@
         $prelude: "#{$name} #{$condition}";
     }
 
+    // stylelint-disable-next-line container-name-pattern -- $prelude is a container condition, not a bare name
     @container #{$prelude} {
         @content;
     }

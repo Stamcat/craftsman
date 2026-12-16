@@ -1,9 +1,9 @@
-@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/functions" as u;
 @use "../../styles/utilities/mixins" as m;
 @use "../../styles/global/components/input";
-@use "../../styles/utilities/_placeholders";
-@use "../DatePicker/_DatePicker";
-@use "../SelectWheel/_iosPickerDisplay";
+@use "../../styles/utilities/placeholders";
+@use "../DatePicker/datePickerShared";
+@use "../SelectWheel/iosPickerDisplay";
 
 @layer cf-component {
     .timePicker__live-region {
@@ -13,7 +13,7 @@
         padding: 0;
         margin: -1px;
         overflow: hidden;
-        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
         white-space: nowrap;
         border: 0;
     }

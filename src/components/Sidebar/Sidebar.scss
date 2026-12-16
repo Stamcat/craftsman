@@ -1,4 +1,4 @@
-@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/functions" as u;
 @use "../../styles/utilities/mixins" as m;
 
 @layer cf-component {
@@ -22,14 +22,14 @@
         &--collapsed {
             width: var(--sidebar-collapsed-width);
 
-            .sidebar__item-label {
+            .sidebar-item-label {
                 opacity: 0;
                 width: 0;
             }
         }
 
-        &__header,
-        &__footer {
+        &-header,
+        &-footer {
             @include m.padding-block(#{u.width("gutter", 0.75)});
             @include m.padding-inline(#{u.width("gutter")});
 
@@ -37,29 +37,29 @@
             white-space: nowrap;
         }
 
-        &__header {
+        &-header {
             display: flex;
             align-items: center;
             gap: #{u.width("gutter", 0.5)};
             border-bottom: 1px solid #{u.color("gray400")};
         }
 
-        &__nav {
+        &-nav {
             flex: 1 1 auto;
             overflow-y: auto;
         }
 
-        &__group {
+        &-group {
             list-style: none;
             margin: 0;
             padding: 0;
         }
 
-        li.sidebar__item-wrapper[data-depth="0"] > .sidebar__group {
+        li.sidebar-item-wrapper[data-depth="0"] > .sidebar-group {
             padding-inline-start: #{u.width("gutter")};
         }
 
-        &__item {
+        &-item {
             display: flex;
             align-items: center;
             gap: #{u.width("gutter", 0.5)};
@@ -92,12 +92,12 @@
             }
         }
 
-        &__item-icon {
+        &-item-icon {
             flex: 0 0 auto;
             display: flex;
         }
 
-        &__item-label {
+        &-item-label {
             overflow: hidden;
             text-overflow: ellipsis;
             transition:
@@ -105,7 +105,7 @@
                 width 150ms ease;
         }
 
-        &__toggle {
+        &-toggle {
             flex: 0 0 auto;
             display: flex;
             align-items: center;

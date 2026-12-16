@@ -1,6 +1,6 @@
-@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/functions" as u;
 @use "../../styles/utilities/mixins" as m;
-@use "./_iosPickerDisplay";
+@use "./iosPickerDisplay";
 
 @layer cf-component {
     .selectWheel {

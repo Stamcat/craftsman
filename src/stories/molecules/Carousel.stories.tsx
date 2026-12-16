@@ -28,7 +28,7 @@ const meta: Meta<typeof Carousel> = {
     args: {
         buttons: true,
         pagination: "dots",
-        className: "carouselWrapper",
+        className: "carousel-story-wrapper",
         slides: SLIDES,
         loop: false,
         align: "center",
