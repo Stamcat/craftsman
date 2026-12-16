@@ -1,6 +1,6 @@
 {
   "name": "@stamcat/craftsman",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "A powerful, lightweight framework for design systems",
   "repository": {
