@@ -22,7 +22,7 @@
   "main": "index.js",
   "homepage": "https://github.com/Stamcat/craftsman#readme",
   "scripts": {
-    "build": "rm -rf dist && tsc --p ./tsconfig-build.json && vite build && tsx ./buildPackage.ts",
+    "build": "npm run styles:tailwind && rm -rf dist && tsc --p ./tsconfig-build.json && vite build && tsx ./buildPackage.ts",
     "build-storybook": "npm run type-check:storybook && storybook build",
     "dev": "vite",
     "figma:export-tokens": "tsx scripts/figmaSync.ts export-tokens",
@@ -43,6 +43,7 @@
     "release:patch": "npm run release -- patch",
     "scan:socket": "socket ci",
     "storybook": "storybook dev -p 6006",
+    "styles:tailwind": "tsx scripts/generateTailwindTheme.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "type-check": "tsc --noEmit",
