@@ -11,7 +11,9 @@
         top: 0.08em;
         margin: 0;
         padding: 0;
+
         --checkbox-size: 1;
+
         height: calc(#{u.width("gutter")} * var(--checkbox-size));
         width: calc(#{u.width("gutter")} * var(--checkbox-size));
         border-radius: 4px;

@@ -20,6 +20,7 @@
           background-color: transparent;
           text-decoration: underline;
           cursor: pointer;
+
           &.disabled, &:disabled {
             cursor: not-allowed;
             color: #{u.color("gray400")};
@@ -29,16 +30,18 @@
   
   %button-styles {
     --btn-size: 1;
+
     color: var(--blue600);
-    border: none;
     cursor: pointer;
     display: inline-flex;
     flex-flow: row wrap;
     align-items: center;
     font-weight: 500;
     transition: 0.125s;
+
     @include m.padding-block(calc(#{u.width(gutter, 0.5)} * var(--btn-size)));
     @include m.padding-inline(calc(#{u.width(gutter, 0.75)} * var(--btn-size)));
+
     border-radius: calc(#{u.width(gutter, 0.75)} * var(--btn-size));
     font-size: max(10px, calc(#{u.width(text)} * var(--btn-size)));
     border: 1px solid var(--blue500);

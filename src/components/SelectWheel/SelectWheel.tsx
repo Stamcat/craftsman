@@ -124,7 +124,7 @@ export const SelectWheel: React.FC<SelectWheelProps> = (props) => {
     return (
         // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- keydown only dismisses the widget; focus stays on the inner input
         <div
-            className={clsx("selectWheel", className)}
+            className={clsx("select-wheel", className)}
             ref={setReferenceEl}
             onKeyDown={onKeyDownField}
             data-value-suffix={staticLabel}>
@@ -136,7 +136,7 @@ export const SelectWheel: React.FC<SelectWheelProps> = (props) => {
                 required={required}
                 width={width}
                 style={style}>
-                <div className="selectWheel__field">
+                <div className="select-wheel-field">
                     <input
                         id={inputId}
                         className="input"

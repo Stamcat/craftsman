@@ -115,14 +115,14 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
 
     return (
         // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- keydown only dismisses the widget; focus stays on the inner input
-        <div ref={wrapperRef} className="dateTimePicker" onKeyDown={onKeyDownTime}>
-            <span className="dateTimePicker__live-region" aria-live="polite" aria-atomic="true">
+        <div ref={wrapperRef} className="date-time-picker" onKeyDown={onKeyDownTime}>
+            <span className="date-time-picker__live-region" aria-live="polite" aria-atomic="true">
                 {clockOpen ? (labels?.opened ?? "Time picker opened") : undefined}
             </span>
             <InputWrapper
                 id={inputId}
                 onFocus={onFocusTime}
-                className={clsx(className, "dateTimePicker__wrapper")}
+                className={clsx(className, "date-time-picker__wrapper")}
                 label={label}
                 labelPosition={labelPosition}
                 error={error}
@@ -143,7 +143,7 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
                     {...props}
                 />
                 {clockOpen && (
-                    <div className="dateTimePicker__time-display">
+                    <div className="date-time-picker__time-display">
                         <TimePickerDisplay
                             value={formatTime(value, locale)}
                             onChange={onChangeTime}

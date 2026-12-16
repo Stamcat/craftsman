@@ -1,4 +1,4 @@
-@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/functions" as u;
 @use "../../styles/utilities/mixins" as m;
 
 @layer cf-component {
@@ -28,6 +28,7 @@
         &__trigger {
             @include m.padding-block(#{u.width("gutter", 0.5)});
             @include m.padding-inline(#{u.width("gutter")});
+
             background-color: transparent;
             border: none;
             border-bottom: 2px solid transparent;

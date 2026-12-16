@@ -1,4 +1,4 @@
-@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/functions" as u;
 @use "../../styles/utilities/mixins" as m;
 
 @layer cf-component {
@@ -9,8 +9,10 @@
             position: relative;
             background-color: var(--tooltip-bg);
             color: #{u.color("white")};
+
             @include m.padding-block(#{u.width("gutter", 0.25)});
             @include m.padding-inline(#{u.width("gutter", 0.5)});
+
             border-radius: 6px;
 
             &::before {

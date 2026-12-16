@@ -1,26 +1,30 @@
 @use "../../styles/global/components/input";
-@use "../../styles/utilities/_functions" as u;
-@use "../../styles/utilities/_placeholders";
+@use "../../styles/utilities/functions" as u;
+@use "../../styles/utilities/placeholders";
 @use "../../styles/utilities/mixins" as m;
 
 @layer cf-component {
-    .inputNumber {
-        &.input-wrapper[data-label-position=inside] .input-label {
+    .input-number {
+        &.input-wrapper[data-label-position="inside"] .input-label {
             inset-inline-start: 40px;
         }
+
         .input-field {
             gap: #{u.width("gutter", 0.5)};
         }
-        .input-field[data-has-end-adornment=true] {
+
+        .input-field[data-has-end-adornment="true"] {
             & > .input {
                 padding-inline-end: #{u.width("gutter", 0.75)};
             }
         }
-        .input-field[data-has-pre-adornment=true] {
+
+        .input-field[data-has-pre-adornment="true"] {
             & > .input {
                 padding-inline-start: #{u.width("gutter", 0.75)};
             }
         }
+
         .input-end-adornment, .input-pre-adornment {
             position: unset;
             transform: unset;

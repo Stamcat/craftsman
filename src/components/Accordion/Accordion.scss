@@ -1,4 +1,4 @@
-@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/functions" as u;
 @use "../../styles/utilities/mixins" as m;
 
 @layer cf-component {
@@ -38,8 +38,10 @@
         justify-content: space-between;
         gap: #{u.width("gutter", 0.5)};
         width: 100%;
+
         @include m.padding-block(#{u.width("gutter", 0.75)});
         @include m.padding-inline(#{u.width("gutter")});
+
         background-color: var(--white);
         border: none;
         text-align: start;

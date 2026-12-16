@@ -1,0 +1,42 @@
+{
+  "extends": [
+    "stylelint-config-standard-scss",
+    "stylelint-config-prettier-scss"
+  ],
+  "rules": {
+    "selector-class-pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z][a-z0-9]*(-[a-z0-9]+)*)?(--[a-z][a-z0-9]*(-[a-z0-9]+)*)?$",
+    "selector-pseudo-class-no-unknown": [true, { "ignorePseudoClasses": ["global", "local"] }]
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/components/TimePicker/TimePicker.scss",
+        "src/components/InputPhone/InputPhone.scss",
+        "src/components/DateTimePicker/DateTimePicker.scss",
+        "src/components/DatePicker/ReactCalendar.scss",
+        "src/components/DateRangePicker/DateRangePicker.scss",
+        "src/components/DatePicker/DatePicker.scss"
+      ],
+      "rules": {
+        "selector-class-pattern": null
+      }
+    },
+    {
+      "files": [
+        "src/styles/_config.scss"
+      ],
+      "rules": {
+        "scss/dollar-variable-pattern": null,
+        "number-max-precision": null
+      }
+    },
+    {
+      "files": [
+        "src/components/Loader/loaders.scss"
+      ],
+      "rules": {
+        "custom-property-pattern": null
+      }
+    }
+  ]
+}

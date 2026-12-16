@@ -135,7 +135,7 @@ export class Modal extends React.PureComponent<ModalProps, ModalState> {
                         {!this.props.hideDismissIcon === true && (
                             <Button
                                 variant="primary"
-                                className={"closeModal"}
+                                className={"close-modal"}
                                 onClick={this.onDismiss}
                                 aria-label="Close">
                                 <LuX fill={color("white")} size={18} aria-hidden="true" />
@@ -143,7 +143,7 @@ export class Modal extends React.PureComponent<ModalProps, ModalState> {
                         )}
                     </header>
                     <section>{this.props.children}</section>
-                    {this.props.footer && <footer className={"actionContainer"}>{this.props.footer}</footer>}
+                    {this.props.footer && <footer className={"action-container"}>{this.props.footer}</footer>}
                 </div>
                 <div
                     className={"background"}

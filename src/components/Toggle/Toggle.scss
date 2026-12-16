@@ -1,4 +1,4 @@
-@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/functions" as u;
 
 // using cf-base since there is no base layer for this to override
 @layer cf-base {
@@ -29,7 +29,6 @@
         .input-end-adornment {
             position: absolute;
             inset: 0;
-            top: 0;
             transform: none;
             pointer-events: none;
         }

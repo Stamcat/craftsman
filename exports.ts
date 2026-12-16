@@ -23,6 +23,9 @@ export const PACKAGE_EXPORTS = {
     [`./${EXPORTS.Styles}/config`]: {
         default: `./src/${EXPORTS.Styles}/_config.scss`,
     },
+    [`./${EXPORTS.Styles}/tailwind`]: {
+        default: `./src/${EXPORTS.Styles}/_tailwind.css`,
+    },
     [`./${EXPORTS.Styles}/utilities/functions`]: {
         default: `./src/${EXPORTS.Styles}/utilities/_functions.scss`,
     },

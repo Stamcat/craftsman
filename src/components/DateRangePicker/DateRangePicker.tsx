@@ -36,7 +36,7 @@ export const DateRangePicker: React.FC<DateRangePickerProps> = ({
     return (
         <InputWrapper
             id={inputId}
-            className={clsx("dateRangePicker", className)}
+            className={clsx("date-range-picker", className)}
             label={label}
             labelPosition={labelPosition}
             error={error}

@@ -1,9 +1,9 @@
-@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/functions" as u;
 @use "../../styles/utilities/mixins" as m;
 @use "../../styles/global/components/input";
-@use "../../styles/utilities/_placeholders";
-@use "../DatePicker/_DatePicker";
-@use "../SelectWheel/_iosPickerDisplay";
+@use "../../styles/utilities/placeholders";
+@use "../DatePicker/datePickerShared";
+@use "../SelectWheel/iosPickerDisplay";
 
 @layer cf-component {
     .timePicker__live-region {
@@ -13,62 +13,69 @@
         padding: 0;
         margin: -1px;
         overflow: hidden;
-        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
         white-space: nowrap;
         border: 0;
     }
 
     .react-time-picker,
     .react-time-picker *,
-    .react-time-picker *:before,
-    .react-time-picker *:after {
+    .react-time-picker *::before,
+    .react-time-picker *::after {
         @extend %border-box;
     }
 
     .react-time-picker {
         @extend %date-picker-styles;
+
         &--disabled {
             @extend %date-picker-disabled;
         }   
+
         &__wrapper {
             @extend %date-picker-wrapper;
             @include m.padding-block(6px);
             @include m.padding-inline(8px);
         }  
+
         &__inputGroup {
             @extend %date-picker-input-group;
         }   
+
         &__inputGroup__divider {
             @extend %date-picker-divider;
         }
+
         &__inputGroup__divider,
         &__inputGroup__leadingZero {
             @extend %date-picker-leading-zero-divider;
         }
+
         &__inputGroup__input {
             @extend %date-picker-group-input;
         }
+
         &__inputGroup__input::-webkit-outer-spin-button,
         &__inputGroup__input::-webkit-inner-spin-button {
             @extend %date-picker-input-spinner;
         }
+
         &__inputGroup__input--hasLeadingZero {
             @extend %date-picker-input-leading-zero;
         }
+
         &__button {
             @extend %date-picker-button;
         }
     }
 
     .react-time-picker__inputGroup__input:invalid {
-        background: rgba(255, 0, 0, 0.1);
+        background: rgb(255 0 0 / 10%);
     }
 
     .react-time-picker__inputGroup__amPm {
         font: inherit;
-        -webkit-appearance: menulist;
-        -moz-appearance: menulist;
-        appearance: menulist;
+        appearance: auto;
     }
 
     .react-time-picker__button:enabled {

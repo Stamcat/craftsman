@@ -101,6 +101,17 @@ Craftsman's global reset/base styles are wrapped in the `cf-base` CSS cascade la
 
 3. Next.js App Router apps using Tailwind still need the `transpilePackages: ["@stamcat/craftsman"]` entry from the Next.js consumers section above.
 
+### Exposing Craftsman colors as Tailwind utilities
+
+Tailwind v4 only generates a utility (e.g. `bg-blue500`) for a variable it can see in its own `@theme` namespace — it has no visibility into Craftsman's `--blue500`-style custom properties on their own. Import the `./styles/tailwind` subpath after `@import "tailwindcss"` to get `--color-*` mappings for every key in `defaultColors`, generated from source so it can't drift:
+
+```css
+@import "tailwindcss";
+@import "@stamcat/craftsman/styles/tailwind";
+```
+
+This unlocks `bg-blue500`, `text-gray900`, `border-red500`, etc. for every color Craftsman ships. If you're on a package version that predates this subpath, hand-write the equivalent `@theme inline { --color-blue500: var(--blue500); ... }` block yourself as a fallback.
+
 See the `craftsman-style-utilities` skill's "Cascade Layers and `ThemeProvider`'s `layered`/`hoist` Options" section for the full mechanics, and [docs/tailwind-comparison.md](docs/tailwind-comparison.md) for which Craftsman authoring capabilities (spacing/color scales, dark mode, logical properties, state variants) already cover common Tailwind utility patterns before reaching for a raw Tailwind class on a Craftsman component.
 
 ## Hard Rules for Agents

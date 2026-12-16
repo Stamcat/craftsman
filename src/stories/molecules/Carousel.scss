@@ -1,21 +1,23 @@
 
-@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/functions" as u;
 
-@layer cf-base {
-    .carouselWrapper {
-        width: 400px;
-        img {
-            width: 100%;
-        }
-        figcaption {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            text-align: center;
-            font-weight: bold;
-            background-color: #{u.color("white", rgba, 0.75)};
-            padding: #{u.width("gutter", 0.5)} 0 #{u.width("gutter")};
-        }
 
+.carousel-story-wrapper {
+    width: 400px;
+
+    img {
+        width: 100%;
     }
+
+    figcaption {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        text-align: center;
+        font-weight: bold;
+        background-color: #{u.color("white", rgba, 0.75)};
+        padding: #{u.width("gutter", 0.5)} 0 #{u.width("gutter")};
+    }
+
 }
+

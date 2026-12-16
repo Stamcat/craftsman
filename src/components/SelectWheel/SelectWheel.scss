@@ -1,14 +1,14 @@
-@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/functions" as u;
 @use "../../styles/utilities/mixins" as m;
-@use "./_iosPickerDisplay";
+@use "./iosPickerDisplay";
 
 @layer cf-component {
-    .selectWheel {
+    .select-wheel {
         position: relative;
         display: inline-flex;
         width: var(--input-width, fit-content);
 
-        &__field {
+        &-field {
             position: relative;
             width: 100%;
 
@@ -32,18 +32,20 @@
             }
         }
 
-        &__display {
+        &-display {
             @extend %ios-picker-display;
         }
 
-        &:not([data-value-suffix]) &__display .ios-picker__scene {
+        &:not([data-value-suffix]) &-display .ios-picker__scene {
             position: relative;
 
             &::before {
                 content: "";
                 position: absolute;
+
                 @include m.inset-block(50%, auto);
                 @include m.inset-inline(0);
+
                 height: 32px;
                 transform: translateY(-50%);
                 background-color: #{u.color("gray200")};

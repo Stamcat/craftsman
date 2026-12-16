@@ -33,7 +33,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
     return (
         <InputWrapper
             id={inputId}
-            className={clsx("datePicker", className)}
+            className={clsx("date-picker", className)}
             label={label}
             labelPosition={labelPosition}
             error={error}

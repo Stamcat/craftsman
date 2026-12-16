@@ -1,28 +1,30 @@
 @use "../../styles/global/components/input";
-@use "../../styles/utilities/_functions" as u;
+@use "../../styles/utilities/functions" as u;
 @use "../../styles/utilities/mixins" as m;
-@use "../../styles/utilities/_placeholders";
-@use "../DatePicker/_DatePicker";
+@use "../../styles/utilities/placeholders";
+@use "../DatePicker/datePickerShared";
+
 @layer cf-component {
-    .dateTimePicker__live-region {
+    .date-time-picker__live-region {
         position: absolute;
         width: 1px;
         height: 1px;
         padding: 0;
         margin: -1px;
         overflow: hidden;
-        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
         white-space: nowrap;
         border: 0;
     }
 
     .react-datetime-picker,
     .react-datetime-picker *,
-    .react-datetime-picker *:before,
-    .react-datetime-picker *:after {
+    .react-datetime-picker *::before,
+    .react-datetime-picker *::after {
         @extend %border-box;
     }
-    .dateTimePicker__wrapper {
+
+    .date-time-picker__wrapper {
         @include m.data(label-position, inside) {
             @include m.data(has-input, "false") {
                 &:not(:focus-within) {
@@ -35,57 +37,68 @@
             }
         }
     }
+
     .react-datetime-picker {
         @extend %date-picker-styles;
+
         &--disabled {
             @extend %date-picker-disabled;
         }
+
         &__wrapper {
             @extend %date-picker-wrapper;
         }
+
         &__inputGroup {
             @extend %date-picker-input-group;
         }
+
         &__inputGroup__divider {
             @extend %date-picker-divider;
         }
+
         &__inputGroup__divider,
         &__inputGroup__leadingZero {
             @extend %date-picker-leading-zero-divider;
         }
+
         &__inputGroup__input {
             @extend %date-picker-group-input;
         }
+
         &__inputGroup__input::-webkit-outer-spin-button,
         &__inputGroup__input::-webkit-inner-spin-button {
             @extend %date-picker-input-spinner;
         }
+
         &__inputGroup__input--hasLeadingZero {
             @extend %date-picker-input-leading-zero;
         }
+
         &__button {
             @extend %date-picker-button;
         }
+
         &__calendar--closed, &__clock--closed {
             display: none;
         }
 
     }
+
     .react-datetime-picker__calendar,
     .react-datetime-picker__clock {
         z-index: 1;
     }
 
     .react-datetime-picker__inputGroup__input:invalid {
-        background: rgba(255, 0, 0, 0.1);
+        background: rgb(255 0 0 / 10%);
     }
 
     .react-datetime-picker__inputGroup__amPm {
         font: inherit;
-        -webkit-appearance: menulist;
-        -moz-appearance: menulist;
-        appearance: menulist;
+        appearance: auto;
     }
+
         .react-datetime-picker__calendar {
         width: 350px;
         max-width: 100vw;
@@ -94,19 +107,21 @@
     .react-datetime-picker__calendar .react-calendar {
         border-width: thin;
     }
+
     .react-date-picker__inputGroup__input:invalid, .react-datetime-picker__inputGroup__input:invalid {
         background: unset;
     }
 
-    .dateTimePicker {
+    .date-time-picker {
         display: inline-block;
+
         &__time-display {
             margin-top: 8px;
             display: flex;
         }
     }
 
-    .dateTimePicker__wrapper {
+    .date-time-picker__wrapper {
         display: inline-block;
     }
 }
